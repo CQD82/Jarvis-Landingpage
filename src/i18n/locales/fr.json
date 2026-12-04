@@ -189,7 +189,7 @@
       {
         "tier": "Connaissances",
         "hardware": "Stockage local",
-        "role": "21 ouvrages de référence hors ligne, une base de connaissances apprenante et un métamoteur sur trois sources"
+        "role": "84 archives hors ligne (dont Wikipédia avec images), une base de connaissances apprenante et un métamoteur sur trois sources"
       },
       {
         "tier": "Cloud",
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Nouveau depuis la mise en service",
     "title": "Ce qui a été ajouté depuis le 10 novembre",
-    "description": "Deux semaines en production, plus de 80 nouveautés — tout en local, sans IA cloud. Voici l’état au 26 novembre.",
+    "description": "Quatre semaines en production, plus de 100 nouveautés — tout en local, sans IA cloud. Voici l’état au 4 décembre.",
     "counter": "{{live}} nouveautés sur {{total}} déjà en service — un décompte distinct, en plus des fonctions de base ci-dessus",
     "comfyCaption": "Généré entièrement en local : image de test de la génération d’images — Stable Diffusion XL sur notre propre GPU, désormais en 16 secondes environ.",
     "note": "Les autres interfaces sont protégées par une connexion à deux facteurs et ne sont volontairement pas montrées ici.",
@@ -763,6 +763,31 @@
             "title": "Questions sur le cluster plus précises",
             "status": "live",
             "desc": "« Combien de nœuds sont en ligne ? » est répondu directement depuis le cluster — y compris les nœuds pas encore prêts."
+          },
+          {
+            "title": "Mode secours sans GPU bien plus malin",
+            "status": "live",
+            "desc": "Un petit modèle sur le nœud permanent répond, les faits viennent directement de l’encyclopédie — le test du mode secours atteint 99 sur 99."
+          },
+          {
+            "title": "Deux modèles en mode secours",
+            "status": "live",
+            "desc": "Les questions de réflexion et les énigmes vont à un modèle plus grand, faits et bavardage restent au petit modèle rapide."
+          },
+          {
+            "title": "Nouvelle voix",
+            "status": "live",
+            "desc": "JARVIS parle avec une nouvelle voix, en anglais pour l’instant ; une voix allemande est prévue."
+          },
+          {
+            "title": "Graphiques de cours, cartes et images dans l’HUD",
+            "status": "live",
+            "desc": "Les questions de cours affichent un graphique, les lieux une carte, les articles jusqu’à trois images."
+          },
+          {
+            "title": "Choix des sources plus précis",
+            "status": "live",
+            "desc": "Les termes ambigus sont résolus par comparaison sémantique, les pages de synthèse écartées."
           }
         ]
       },
@@ -793,6 +818,21 @@
             "title": "Mix de moteurs de recherche",
             "status": "live",
             "desc": "Notre métamoteur interroge trois sources au lieu d’une — réponse médiane 0,64 s au lieu de jusqu’à 4 s."
+          },
+          {
+            "title": "Bibliothèque hors ligne de 84 archives",
+            "status": "live",
+            "desc": "Nouveautés : Wikipédia anglaise avec images, Wikipédia grecque, Wikisource, Wikivoyage, forums spécialisés, une encyclopédie médicale et des manuels."
+          },
+          {
+            "title": "Catalogue de 5 000 questions",
+            "status": "live",
+            "desc": "Chaque nuit un échantillon tournant parmi 88 catégories, résultat dans le rapport d’apprentissage quotidien ; un long test sur 2 043 questions a atteint 95,3 %."
+          },
+          {
+            "title": "Boucle d’apprentissage pour l’affinage",
+            "status": "wip",
+            "desc": "Échecs et corrections alimentent un jeu de données pour un futur affinage LoRA du modèle de langage."
           }
         ],
         "note": "Volontairement pas d’entraînement des poids : le fine-tuning enseigne le style, pas des faits fiables, et peut effacer l’acquis. Un savoir sourcé et consultable est plus sûr — les données pour un futur fine-tuning sont tout de même collectées."
@@ -829,6 +869,26 @@
             "title": "Meilleure distribution des mails",
             "status": "wip",
             "desc": "Un test de 30 jours doit montrer comment les mails sortants arrivent plus sûrement."
+          },
+          {
+            "title": "Bac à sable de trading fictif (simulé)",
+            "status": "live",
+            "desc": "Cinq tours de trading de styles différents testent si un modèle de langage local décide judicieusement avec de vraies données de marché — purement virtuel, sans argent réel."
+          },
+          {
+            "title": "Règles fixes dans le code",
+            "status": "live",
+            "desc": "Frais, limites de perte et stops sont imposés par le code, pas seulement décrits dans le prompt."
+          },
+          {
+            "title": "Large base de recherche",
+            "status": "live",
+            "desc": "Médias financiers, banques centrales, calendrier économique et communiqués d’entreprises ; les dépêches importantes parviennent aussitôt à tous les tours."
+          },
+          {
+            "title": "Barre de trading dans l’HUD",
+            "status": "live",
+            "desc": "Chaque tour avec style, horaires et progression, plus un compte à rebours jusqu’au prochain grand rendez-vous économique."
           }
         ]
       },
@@ -1024,6 +1084,31 @@
             "title": "Réveiller le serveur GPU via le veilleur",
             "status": "live",
             "desc": "Le nœud veilleur basse consommation peut allumer le serveur GPU par Wake-on-LAN si besoin."
+          },
+          {
+            "title": "Mises à jour progressives",
+            "status": "live",
+            "desc": "Tous les nœuds mis à jour l’un après l’autre ; un bot maintient conteneurs et charts à jour après 14 jours d’attente."
+          },
+          {
+            "title": "Mises à jour de base sans coupure",
+            "status": "live",
+            "desc": "Nouvelle version de PostgreSQL avec correctifs de sécurité ; mises à jour par bascule au lieu d’un redémarrage."
+          },
+          {
+            "title": "Plus de place pour les sauvegardes",
+            "status": "live",
+            "desc": "Le stockage objet a été agrandi, une alerte prévient dès 80 % de remplissage."
+          },
+          {
+            "title": "Serveur GPU avec horaire de nuit fixe",
+            "status": "live",
+            "desc": "Horaires fixes de réveil et d’arrêt ; les services attendent la pause nocturne — moins d’énergie, démarrage plus rapide."
+          },
+          {
+            "title": "Nœuds de contrôle soulagés",
+            "status": "live",
+            "desc": "Le nettoyage de la base du cluster a réduit la mémoire de 6,7 à environ 1,2 Gio."
           }
         ]
       },
@@ -1084,6 +1169,56 @@
             "title": "Le scanner de vulnérabilités vérifie aussi nos images",
             "status": "live",
             "desc": "L’analyse automatique couvre tous les conteneurs — désormais aussi ceux construits maison."
+          },
+          {
+            "title": "Protection uniforme des services internes",
+            "status": "live",
+            "desc": "Toutes les interfaces internes ne sont joignables que depuis le réseau domestique et protégées en plus par authentification unique ou clés."
+          }
+        ]
+      },
+      {
+        "title": "Communication & maison connectée",
+        "items": [
+          {
+            "title": "Serveur Matrix maison",
+            "status": "live",
+            "desc": "Serveur Matrix léger, connexion uniquement via l’authentification unique centrale, pas d’inscription ouverte."
+          },
+          {
+            "title": "Serveur XMPP maison",
+            "status": "live",
+            "desc": "Salons de groupe, archives, push et envoi de fichiers — aussi avec le compte central."
+          },
+          {
+            "title": "Appels vidéo et audio",
+            "status": "wip",
+            "desc": "Plateforme d’appels maison pour Matrix et XMPP."
+          },
+          {
+            "title": "Broker MQTT",
+            "status": "live",
+            "desc": "Bus de messages central, interne uniquement, pour la détection caméra et la domotique."
+          },
+          {
+            "title": "Base de données dédiée à la domotique",
+            "status": "live",
+            "desc": "L’historique est dans une base sauvegardée chaque jour au lieu d’un fichier local."
+          },
+          {
+            "title": "Music Assistant",
+            "status": "live",
+            "desc": "La musique de notre médiathèque sur les enceintes de la maison, intégrée à la domotique."
+          },
+          {
+            "title": "Panneau mural style HUD",
+            "status": "live",
+            "desc": "Tablette murale avec tous les appareils pilotables ; polices servies localement."
+          },
+          {
+            "title": "Allumer les téléviseurs à la voix",
+            "status": "live",
+            "desc": "Fonctionne désormais même depuis la veille profonde."
           }
         ]
       },
@@ -1164,6 +1299,31 @@
             "title": "Aperçu de mail vide dans le navigateur",
             "status": "fixed",
             "desc": "Un réglage de sécurité obsolète en cache bloquait l’aperçu — corrigé."
+          },
+          {
+            "title": "Stockage objet saturé",
+            "status": "fixed",
+            "desc": "Un pod d’analyse temporaire était sauvegardé ; les lecteurs réseau sont désormais exclus des sauvegardes."
+          },
+          {
+            "title": "Erreur de connexion après une nouvelle connexion",
+            "status": "fixed",
+            "desc": "Durées de session unifiées, la double authentification reste obligatoire."
+          },
+          {
+            "title": "Réveil matinal du serveur GPU",
+            "status": "fixed",
+            "desc": "Bug du service de réveil corrigé et testé."
+          },
+          {
+            "title": "Commandes de chauffage après une question de suivi",
+            "status": "fixed",
+            "desc": "Les commandes de chauffage vont de nouveau directement à la commande locale."
+          },
+          {
+            "title": "Données de cours manquantes dans un tour",
+            "status": "fixed",
+            "desc": "Un conflit de noms dans le code a été corrigé."
           }
         ]
       },
@@ -1191,7 +1351,11 @@
             "status": "planned"
           },
           {
-            "title": "Panneau mural tactile pour la domotique",
+            "title": "Affinage LoRA du modèle de langage avec notre catalogue de questions",
+            "status": "planned"
+          },
+          {
+            "title": "Voix allemande pour JARVIS",
             "status": "planned"
           }
         ]
@@ -1205,8 +1369,8 @@
     "metricsTitle": "Mesures",
     "metrics": [
       {
-        "value": "110/110",
-        "label": "Test qualité (110 questions)"
+        "value": "95,3 %",
+        "label": "Long test sur 2 043 questions"
       },
       {
         "value": "~1,0 s",
@@ -1214,15 +1378,15 @@
       },
       {
         "value": "< 0,1 s",
-        "label": "Calcul, heure, questions cluster"
+        "label": "Calcul, heure, questions sur le cluster"
       },
       {
-        "value": "0,2 s",
-        "label": "Reconnaissance vocale"
+        "value": "99/99",
+        "label": "Test du mode secours sans GPU"
       },
       {
-        "value": "4 × 48/48",
-        "label": "Test de cohérence en code"
+        "value": "84",
+        "label": "Archives dans la bibliothèque hors ligne"
       }
     ]
   }

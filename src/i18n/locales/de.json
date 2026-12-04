@@ -189,7 +189,7 @@
       {
         "tier": "Wissen",
         "hardware": "Lokaler Speicher",
-        "role": "21 Offline-Nachschlagewerke, lernender Wissensspeicher und eine Metasuche über drei Quellen"
+        "role": "84 Offline-Archive (u. a. Wikipedia mit Bildern), lernender Wissensspeicher und eine Metasuche über drei Quellen"
       },
       {
         "tier": "Cloud",
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Neu seit dem Go-Live",
     "title": "Was seit dem 10. November dazugekommen ist",
-    "description": "Zwei Wochen Produktivbetrieb, über 80 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 26. November.",
+    "description": "Vier Wochen Produktivbetrieb, über 100 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 4. Dezember.",
     "counter": "{{live}} von {{total}} Neuerungen bereits im Betrieb — eigene Zählung, zusätzlich zu den Kernfunktionen oben",
     "comfyCaption": "Komplett lokal erzeugt: Testbild der Bildgenerierung — Stable Diffusion XL auf der eigenen GPU, inzwischen in rund 16 Sekunden.",
     "note": "Weitere Oberflächen liegen hinter einer Anmeldung mit Zwei-Faktor und werden hier bewusst nicht gezeigt.",
@@ -763,6 +763,31 @@
             "title": "Cluster-Fragen genauer",
             "status": "live",
             "desc": "„Wie viele Nodes sind online?“ wird direkt aus dem Cluster beantwortet — inklusive der Knoten, die gerade nicht bereit sind."
+          },
+          {
+            "title": "Notbetrieb ohne GPU deutlich klüger",
+            "status": "live",
+            "desc": "Ein kleines Modell auf dem Dauer-Knoten antwortet, Fakten kommen direkt aus dem Lexikon — der Notbetrieb-Test steht jetzt bei 99 von 99."
+          },
+          {
+            "title": "Zwei Modelle im Notbetrieb",
+            "status": "live",
+            "desc": "Denk- und Rätselfragen gehen an ein größeres Modell, Fakten und Plaudern bleiben beim schnellen kleinen."
+          },
+          {
+            "title": "Neue Stimme",
+            "status": "live",
+            "desc": "JARVIS spricht mit einer neuen Stimme, vorerst auf Englisch; eine deutsche Stimme ist vorgemerkt."
+          },
+          {
+            "title": "Kursverläufe, Karten und Bilder im HUD",
+            "status": "live",
+            "desc": "Bei Kursfragen erscheint ein Verlaufsdiagramm, bei Orten eine Karte, bei Lexikonartikeln bis zu drei Bilder."
+          },
+          {
+            "title": "Präzisere Quellenwahl",
+            "status": "live",
+            "desc": "Mehrdeutige Begriffe werden per semantischem Vergleich aufgelöst, Übersichtsseiten aussortiert."
           }
         ]
       },
@@ -793,6 +818,21 @@
             "title": "Suchmaschinen-Mix",
             "status": "live",
             "desc": "Die eigene Metasuche fragt drei Quellen statt einer ab — Antwortzeit im Median 0,64 statt bis zu 4 Sekunden."
+          },
+          {
+            "title": "Offline-Bibliothek mit 84 Archiven",
+            "status": "live",
+            "desc": "Neu u. a. die englische Wikipedia mit Bildern, griechische Wikipedia, Wikisource, Wikivoyage, Fachforen, ein medizinisches Lexikon und Lehrbücher."
+          },
+          {
+            "title": "Fragenkatalog mit 5000 Fragen",
+            "status": "live",
+            "desc": "Jede Nacht ein wechselnder Ausschnitt aus 88 Kategorien, Ergebnis im täglichen Lernbericht; ein Langlauf über 2043 Fragen erreichte 95,3 %."
+          },
+          {
+            "title": "Lernschleife für das Feintuning",
+            "status": "wip",
+            "desc": "Fehlschläge und Korrekturen sammeln sich in einem Datensatz für ein späteres LoRA-Feintuning des Sprachmodells."
           }
         ],
         "note": "Bewusst kein Gewichtstraining: Feintuning lehrt Stil, aber keine verlässlichen Fakten und kann Gelerntes verdrängen. Nachschlagbares, belegtes Wissen ist sicherer — die Daten für ein späteres Feintuning werden trotzdem gesammelt."
@@ -829,6 +869,26 @@
             "title": "Bessere Mail-Zustellung",
             "status": "wip",
             "desc": "Ein 30-tägiger Test soll klären, wie ausgehende Mails zuverlässiger ankommen."
+          },
+          {
+            "title": "Paper-Trading-Sandbox (simuliert)",
+            "status": "live",
+            "desc": "Fünf Handelsrunden mit verschiedenen Stilen testen, ob ein lokales Sprachmodell mit echten Marktdaten sinnvoll entscheidet — rein virtuell, kein echtes Geld."
+          },
+          {
+            "title": "Feste Regeln im Code",
+            "status": "live",
+            "desc": "Gebühren, Verlustgrenzen und Stops sind im Code erzwungen, nicht nur im Prompt beschrieben."
+          },
+          {
+            "title": "Breite Recherchebasis",
+            "status": "live",
+            "desc": "Finanzmedien, Notenbanken, Wirtschaftstermine und Unternehmensmeldungen; wichtige Eilmeldungen gehen sofort an alle Runden."
+          },
+          {
+            "title": "Handels-Leiste im HUD",
+            "status": "live",
+            "desc": "Jede Runde mit Stil, Handelszeit und Fortschritt, dazu ein Countdown zum nächsten großen Wirtschaftstermin."
           }
         ]
       },
@@ -1024,6 +1084,31 @@
             "title": "GPU-Server per Wächter wecken",
             "status": "live",
             "desc": "Der stromsparende Wächter-Knoten kann den GPU-Server bei Bedarf per Wake-on-LAN einschalten."
+          },
+          {
+            "title": "Rollierende Updates",
+            "status": "live",
+            "desc": "Alle Knoten nacheinander aktualisiert; Container und Charts hält ein Bot nach 14 Tagen Wartezeit aktuell."
+          },
+          {
+            "title": "Datenbank-Updates ohne Ausfall",
+            "status": "live",
+            "desc": "Neue PostgreSQL-Version mit Sicherheitskorrekturen; Updates per Umschalten statt Neustart."
+          },
+          {
+            "title": "Mehr Platz für Sicherungen",
+            "status": "live",
+            "desc": "Der Objektspeicher wurde vergrößert, ein Alarm warnt ab 80 % Füllstand."
+          },
+          {
+            "title": "GPU-Server mit festem Nachtplan",
+            "status": "live",
+            "desc": "Feste Zeiten für Wecken und Abschalten; Dienste warten die Nachtpause ab — weniger Strom, schnellerer Start."
+          },
+          {
+            "title": "Steuerknoten entlastet",
+            "status": "live",
+            "desc": "Aufräumen der Cluster-Datenbank senkte den Speicherbedarf von bis zu 6,7 auf rund 1,2 GiB."
           }
         ]
       },
@@ -1084,6 +1169,56 @@
             "title": "Schwachstellenscanner prüft auch eigene Images",
             "status": "live",
             "desc": "Die automatische Schwachstellensuche läuft über alle Container — jetzt auch über die selbst gebauten."
+          },
+          {
+            "title": "Einheitliche Absicherung interner Dienste",
+            "status": "live",
+            "desc": "Alle internen Oberflächen sind nur im Heimnetz erreichbar und zusätzlich per Single Sign-on oder Schlüssel geschützt."
+          }
+        ]
+      },
+      {
+        "title": "Kommunikation & Smart Home",
+        "items": [
+          {
+            "title": "Eigener Matrix-Server",
+            "status": "live",
+            "desc": "Schlanker Matrix-Server, Anmeldung nur über das zentrale Single Sign-on, keine offene Registrierung."
+          },
+          {
+            "title": "Eigener XMPP-Server",
+            "status": "live",
+            "desc": "Gruppenchats, Nachrichtenarchiv, Push und Datei-Upload — ebenfalls mit dem zentralen Konto."
+          },
+          {
+            "title": "Video- und Sprachanrufe",
+            "status": "wip",
+            "desc": "Eigene Anruf-Plattform für Matrix und XMPP."
+          },
+          {
+            "title": "MQTT-Broker",
+            "status": "live",
+            "desc": "Zentrale, nur intern erreichbare Nachrichtenleitung für Kamera-Erkennung und Hausautomation."
+          },
+          {
+            "title": "Eigene Datenbank für die Hausautomation",
+            "status": "live",
+            "desc": "Der Verlauf liegt in einer täglich gesicherten Datenbank statt in einer lokalen Datei."
+          },
+          {
+            "title": "Music Assistant",
+            "status": "live",
+            "desc": "Musik aus der eigenen Mediathek auf die Lautsprecher im Haus, direkt in der Hausautomation."
+          },
+          {
+            "title": "Wandpanel im HUD-Stil",
+            "status": "live",
+            "desc": "Tablet an der Wand mit allen schaltbaren Geräten; Schriften werden lokal ausgeliefert."
+          },
+          {
+            "title": "Fernseher per Sprache einschalten",
+            "status": "live",
+            "desc": "Funktioniert jetzt auch aus dem tiefen Ruhezustand."
           }
         ]
       },
@@ -1164,6 +1299,31 @@
             "title": "Leere Mail-Vorschau im Browser",
             "status": "fixed",
             "desc": "Eine veraltete, zwischengespeicherte Sicherheitseinstellung blockierte die Vorschau — behoben."
+          },
+          {
+            "title": "Objektspeicher lief voll",
+            "status": "fixed",
+            "desc": "Ein temporärer Analyse-Pod wurde mitgesichert; Netzlaufwerke sind jetzt von der Sicherung ausgenommen."
+          },
+          {
+            "title": "Anmeldefehler nach erneutem Login",
+            "status": "fixed",
+            "desc": "Sitzungsdauer vereinheitlicht, die Zwei-Faktor-Pflicht bleibt."
+          },
+          {
+            "title": "Morgendliches Wecken des GPU-Servers",
+            "status": "fixed",
+            "desc": "Programmfehler im Weckdienst behoben und getestet."
+          },
+          {
+            "title": "Heizungsbefehle nach einer Rückfrage",
+            "status": "fixed",
+            "desc": "Heizbefehle gehen wieder direkt an die lokale Steuerung."
+          },
+          {
+            "title": "Fehlende Kursdaten in einer Handelsrunde",
+            "status": "fixed",
+            "desc": "Ein Namenskonflikt im Code ist behoben."
           }
         ]
       },
@@ -1191,7 +1351,11 @@
             "status": "planned"
           },
           {
-            "title": "Wandpanel mit Touch-Display für die Hausautomation",
+            "title": "Feintuning (LoRA) des Sprachmodells mit dem eigenen Fragenkatalog",
+            "status": "planned"
+          },
+          {
+            "title": "Deutsche Stimme für JARVIS",
             "status": "planned"
           }
         ]
@@ -1205,8 +1369,8 @@
     "metricsTitle": "Messwerte",
     "metrics": [
       {
-        "value": "110/110",
-        "label": "Qualitätstest (110 Fragen)"
+        "value": "95,3 %",
+        "label": "Langlauf über 2043 Fragen"
       },
       {
         "value": "~1,0 s",
@@ -1217,12 +1381,12 @@
         "label": "Rechnen, Uhrzeit, Cluster-Fragen"
       },
       {
-        "value": "0,2 s",
-        "label": "Spracherkennung"
+        "value": "99/99",
+        "label": "Notbetrieb-Test ohne GPU"
       },
       {
-        "value": "4 × 48/48",
-        "label": "Coding-Konsistenztest"
+        "value": "84",
+        "label": "Archive in der Offline-Bibliothek"
       }
     ]
   }

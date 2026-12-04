@@ -189,7 +189,7 @@
       {
         "tier": "Knowledge",
         "hardware": "Local storage",
-        "role": "21 offline reference works, a learning knowledge store and a meta search across three sources"
+        "role": "84 offline archives (incl. Wikipedia with images), a learning knowledge store and a meta search across three sources"
       },
       {
         "tier": "Cloud",
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "Two weeks in production, more than 80 new additions — all local, no cloud AI. Here is the state as of 26 November.",
+    "description": "Four weeks in production, more than 100 new additions — all local, no cloud AI. Here is the state as of 4 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
     "comfyCaption": "Generated entirely locally: a test image from the image generation — Stable Diffusion XL on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
@@ -763,6 +763,31 @@
             "title": "More precise cluster questions",
             "status": "live",
             "desc": "“How many nodes are online?” is answered straight from the cluster — including nodes that are currently not ready."
+          },
+          {
+            "title": "Much smarter fallback without GPU",
+            "status": "live",
+            "desc": "A small model on the always-on node answers, facts come straight from the encyclopedia — the fallback test is now at 99 of 99."
+          },
+          {
+            "title": "Two models in fallback mode",
+            "status": "live",
+            "desc": "Reasoning and puzzle questions go to a larger model, facts and small talk stay with the fast small one."
+          },
+          {
+            "title": "New voice",
+            "status": "live",
+            "desc": "JARVIS speaks with a new voice, in English for now; a German voice is planned."
+          },
+          {
+            "title": "Price charts, maps and images in the HUD",
+            "status": "live",
+            "desc": "Price questions show a chart, places a map, encyclopedia articles up to three images."
+          },
+          {
+            "title": "More precise source selection",
+            "status": "live",
+            "desc": "Ambiguous terms are resolved by semantic comparison, overview pages are filtered out."
           }
         ]
       },
@@ -793,6 +818,21 @@
             "title": "Search engine mix",
             "status": "live",
             "desc": "Our own meta search now queries three sources instead of one — median response 0.64 instead of up to 4 seconds."
+          },
+          {
+            "title": "Offline library with 84 archives",
+            "status": "live",
+            "desc": "New ones include English Wikipedia with images, Greek Wikipedia, Wikisource, Wikivoyage, expert forums, a medical encyclopedia and textbooks."
+          },
+          {
+            "title": "Question catalogue with 5,000 questions",
+            "status": "live",
+            "desc": "Every night a rotating sample from 88 categories, results in the daily learning report; a long run over 2,043 questions reached 95.3 %."
+          },
+          {
+            "title": "Learning loop for fine-tuning",
+            "status": "wip",
+            "desc": "Failures and corrections are collected into a dataset for a later LoRA fine-tune of the language model."
           }
         ],
         "note": "Deliberately no weight training: fine-tuning teaches style, not reliable facts, and can push out what was learned. Sourced, retrievable knowledge is safer — data for a later fine-tune is still being collected."
@@ -829,6 +869,26 @@
             "title": "Better mail delivery",
             "status": "wip",
             "desc": "A 30-day test is to show how outgoing mail arrives more reliably."
+          },
+          {
+            "title": "Paper-trading sandbox (simulated)",
+            "status": "live",
+            "desc": "Five trading rounds in different styles test whether a local language model makes sensible decisions with real market data — purely virtual, no real money."
+          },
+          {
+            "title": "Hard rules in code",
+            "status": "live",
+            "desc": "Fees, loss limits and stops are enforced in code, not just described in the prompt."
+          },
+          {
+            "title": "Broad research base",
+            "status": "live",
+            "desc": "Financial media, central banks, economic calendars and company filings; important breaking news reaches all rounds immediately."
+          },
+          {
+            "title": "Trading bar in the HUD",
+            "status": "live",
+            "desc": "Each round with style, trading hours and progress, plus a countdown to the next major economic event."
           }
         ]
       },
@@ -1024,6 +1084,31 @@
             "title": "Wake the GPU server via the watchdog",
             "status": "live",
             "desc": "The low-power watchdog node can switch the GPU server on via Wake-on-LAN when needed."
+          },
+          {
+            "title": "Rolling updates",
+            "status": "live",
+            "desc": "All nodes updated one after another; a bot keeps containers and charts current after a 14-day waiting period."
+          },
+          {
+            "title": "Database updates without downtime",
+            "status": "live",
+            "desc": "New PostgreSQL version with security fixes; updates via switchover instead of restart."
+          },
+          {
+            "title": "More room for backups",
+            "status": "live",
+            "desc": "Object storage was enlarged, an alert warns from 80 % usage."
+          },
+          {
+            "title": "GPU server on a fixed night schedule",
+            "status": "live",
+            "desc": "Fixed times for wake-up and shutdown; services wait out the night break — less power, faster start."
+          },
+          {
+            "title": "Control-plane nodes relieved",
+            "status": "live",
+            "desc": "Cleaning up the cluster database cut memory use from up to 6.7 to about 1.2 GiB."
           }
         ]
       },
@@ -1084,6 +1169,56 @@
             "title": "Vulnerability scanner also checks own images",
             "status": "live",
             "desc": "Automatic vulnerability scanning covers all containers — now including the self-built ones."
+          },
+          {
+            "title": "Uniform protection of internal services",
+            "status": "live",
+            "desc": "All internal interfaces are reachable only from the home network and additionally protected by single sign-on or keys."
+          }
+        ]
+      },
+      {
+        "title": "Communication & Smart Home",
+        "items": [
+          {
+            "title": "Own Matrix server",
+            "status": "live",
+            "desc": "Lightweight Matrix server, sign-in only via the central single sign-on, no open registration."
+          },
+          {
+            "title": "Own XMPP server",
+            "status": "live",
+            "desc": "Group chats, message archive, push and file upload — also with the central account."
+          },
+          {
+            "title": "Video and voice calls",
+            "status": "wip",
+            "desc": "Own calling platform for Matrix and XMPP."
+          },
+          {
+            "title": "MQTT broker",
+            "status": "live",
+            "desc": "Central, internal-only message bus for camera detection and home automation."
+          },
+          {
+            "title": "Own database for home automation",
+            "status": "live",
+            "desc": "History now lives in a daily backed-up database instead of a local file."
+          },
+          {
+            "title": "Music Assistant",
+            "status": "live",
+            "desc": "Music from our own library on the speakers around the house, built into home automation."
+          },
+          {
+            "title": "Wall panel in HUD style",
+            "status": "live",
+            "desc": "Wall-mounted tablet with every switchable device; fonts are served locally."
+          },
+          {
+            "title": "Turn on TVs by voice",
+            "status": "live",
+            "desc": "Now works even from deep standby."
           }
         ]
       },
@@ -1164,6 +1299,31 @@
             "title": "Empty mail preview in the browser",
             "status": "fixed",
             "desc": "An outdated, cached security setting blocked the preview — fixed."
+          },
+          {
+            "title": "Object storage filled up",
+            "status": "fixed",
+            "desc": "A temporary analysis pod was being backed up; network drives are now excluded from backups."
+          },
+          {
+            "title": "Sign-in error after logging in again",
+            "status": "fixed",
+            "desc": "Session lifetimes unified, two-factor remains mandatory."
+          },
+          {
+            "title": "Morning wake-up of the GPU server",
+            "status": "fixed",
+            "desc": "Bug in the wake service fixed and tested."
+          },
+          {
+            "title": "Heating commands after a follow-up question",
+            "status": "fixed",
+            "desc": "Heating commands go straight to the local control again."
+          },
+          {
+            "title": "Missing price data in a trading round",
+            "status": "fixed",
+            "desc": "A naming conflict in the code has been fixed."
           }
         ]
       },
@@ -1191,7 +1351,11 @@
             "status": "planned"
           },
           {
-            "title": "Wall panel with touch display for home automation",
+            "title": "LoRA fine-tuning of the language model with our own question catalogue",
+            "status": "planned"
+          },
+          {
+            "title": "German voice for JARVIS",
             "status": "planned"
           }
         ]
@@ -1205,8 +1369,8 @@
     "metricsTitle": "Measurements",
     "metrics": [
       {
-        "value": "110/110",
-        "label": "Quality test (110 questions)"
+        "value": "95.3 %",
+        "label": "Long run over 2,043 questions"
       },
       {
         "value": "~1.0 s",
@@ -1217,12 +1381,12 @@
         "label": "Maths, time, cluster questions"
       },
       {
-        "value": "0.2 s",
-        "label": "Speech recognition"
+        "value": "99/99",
+        "label": "Fallback test without GPU"
       },
       {
-        "value": "4 × 48/48",
-        "label": "Coding consistency test"
+        "value": "84",
+        "label": "Archives in the offline library"
       }
     ]
   }
