@@ -36,7 +36,7 @@
       "label": "Nodes im Cluster"
     },
     {
-      "value": "~300",
+      "value": "~330",
       "label": "Pods im Betrieb"
     },
     {
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Neu seit dem Go-Live",
     "title": "Was seit dem 10. November dazugekommen ist",
-    "description": "Vier Wochen Produktivbetrieb, über 100 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 4. Dezember.",
+    "description": "Ein Monat Produktivbetrieb, über 130 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 7. Dezember.",
     "counter": "{{live}} von {{total}} Neuerungen bereits im Betrieb — eigene Zählung, zusätzlich zu den Kernfunktionen oben",
     "comfyCaption": "Komplett lokal erzeugt: Testbild der Bildgenerierung — Stable Diffusion XL auf der eigenen GPU, inzwischen in rund 16 Sekunden.",
     "note": "Weitere Oberflächen liegen hinter einer Anmeldung mit Zwei-Faktor und werden hier bewusst nicht gezeigt.",
@@ -788,6 +788,36 @@
             "title": "Präzisere Quellenwahl",
             "status": "live",
             "desc": "Mehrdeutige Begriffe werden per semantischem Vergleich aufgelöst, Übersichtsseiten aussortiert."
+          },
+          {
+            "title": "Werkzeuge und Quellen parallel",
+            "status": "live",
+            "desc": "Status, Wetter, Route und die Lexikonquellen werden gleichzeitig abgefragt — der erste Antwortteil kommt spürbar früher."
+          },
+          {
+            "title": "Frist bis zur ersten Antwort",
+            "status": "live",
+            "desc": "Ist die GPU gerade belegt, springt nach wenigen Sekunden der Notbetrieb ein: Antwort nach rund 11 statt bis zu 76 Sekunden."
+          },
+          {
+            "title": "Antwort-Zwischenspeicher",
+            "status": "live",
+            "desc": "Belegte, nicht zeitabhängige Antworten werden gemerkt und bei derselben Frage sofort geliefert."
+          },
+          {
+            "title": "Raten und Belegen",
+            "status": "live",
+            "desc": "JARVIS vermutet eine Antwort und prüft sie parallel am Lexikonartikel; gesprochen wird nur das Belegte. Falsche Voraussetzungen stellt er richtig."
+          },
+          {
+            "title": "Rechen-, Kalender- und Logikfragen per Regel",
+            "status": "live",
+            "desc": "Einheiten, Prozent, Wochentage, Rätsel und Fangfragen werden exakt und in Sekundenbruchteilen beantwortet — auch im Notbetrieb."
+          },
+          {
+            "title": "Neue Spracherkennung im Notbetrieb",
+            "status": "live",
+            "desc": "Ein aktuelles Erkennungsmodell auf der CPU hört genauer und rund dreimal so schnell wie das bisherige."
           }
         ]
       },
@@ -830,9 +860,24 @@
             "desc": "Jede Nacht ein wechselnder Ausschnitt aus 88 Kategorien, Ergebnis im täglichen Lernbericht; ein Langlauf über 2043 Fragen erreichte 95,3 %."
           },
           {
-            "title": "Lernschleife für das Feintuning",
-            "status": "wip",
-            "desc": "Fehlschläge und Korrekturen sammeln sich in einem Datensatz für ein späteres LoRA-Feintuning des Sprachmodells."
+            "title": "Feintuning-Versuch (LoRA)",
+            "status": "done",
+            "desc": "Vier Varianten wurden trainiert; die beste brachte keinen messbaren Gewinn und wurde deshalb nicht übernommen."
+          },
+          {
+            "title": "Volltest über alle Wege",
+            "status": "live",
+            "desc": "10.000 Fragen per Text, per Sprache und im Notbetrieb: 94,1 % richtig, auf dem Hauptweg 96,8 %."
+          },
+          {
+            "title": "Prüfsatz mit 999 neuen Fragen",
+            "status": "live",
+            "desc": "Fragen außerhalb des Trainingskatalogs werden wöchentlich geprüft, damit Fortschritt ehrlich messbar bleibt — aktuell 97,6 %."
+          },
+          {
+            "title": "Griechische Quellen",
+            "status": "live",
+            "desc": "Griechische Wikipedia, Wikisource, Wikivoyage und Literatur sind angebunden; JARVIS antwortet übersetzt."
           }
         ],
         "note": "Bewusst kein Gewichtstraining: Feintuning lehrt Stil, aber keine verlässlichen Fakten und kann Gelerntes verdrängen. Nachschlagbares, belegtes Wissen ist sicherer — die Daten für ein späteres Feintuning werden trotzdem gesammelt."
@@ -889,6 +934,21 @@
             "title": "Handels-Leiste im HUD",
             "status": "live",
             "desc": "Jede Runde mit Stil, Handelszeit und Fortschritt, dazu ein Countdown zum nächsten großen Wirtschaftstermin."
+          },
+          {
+            "title": "Gemeinsames Gedächtnis der Agenten",
+            "status": "live",
+            "desc": "Ein eigener Dienst verwaltet Haushaltsnotizen: kurz, pro Tag begrenzt, ohne Zugangsdaten — Schreiben nur nach Rückfrage."
+          },
+          {
+            "title": "Paper-Trading mit strengeren Regeln",
+            "status": "live",
+            "desc": "Die simulierten Runden laufen neu mit fest verankerten Regeln und einem Welt-Aktienindex als Vergleich — weiterhin kein echtes Geld."
+          },
+          {
+            "title": "Eigenes Testkontingent",
+            "status": "live",
+            "desc": "Mess- und Katalogläufe bremsen den Sprachassistenten nicht mehr aus."
           }
         ]
       },
@@ -1109,6 +1169,26 @@
             "title": "Steuerknoten entlastet",
             "status": "live",
             "desc": "Aufräumen der Cluster-Datenbank senkte den Speicherbedarf von bis zu 6,7 auf rund 1,2 GiB."
+          },
+          {
+            "title": "Eigene Statusseite",
+            "status": "live",
+            "desc": "45 automatische Prüfungen in sieben Gruppen zeigen, ob alle Dienste laufen, und warnen vor ablaufenden Zertifikaten."
+          },
+          {
+            "title": "Offline-Bibliothek auf schneller SSD",
+            "status": "live",
+            "desc": "Die 84 Archive liegen jetzt lokal, per Prüfsumme geprüft und täglich gespiegelt — Lexikonabfragen in 0,1–0,5 Sekunden."
+          },
+          {
+            "title": "Rücksicherung erneut getestet",
+            "status": "live",
+            "desc": "Alle Knoten wurden nacheinander neu gestartet; die Rücksicherung der Cluster-Datenbank und eines kompletten Dienstes war erfolgreich."
+          },
+          {
+            "title": "Füllstands-Alarme für alle Volumes",
+            "status": "live",
+            "desc": "Warnung ab 90 %, kritisch ab 95 %; doppelte Sicherungen wurden entfernt."
           }
         ]
       },
@@ -1174,6 +1254,16 @@
             "title": "Einheitliche Absicherung interner Dienste",
             "status": "live",
             "desc": "Alle internen Oberflächen sind nur im Heimnetz erreichbar und zusätzlich per Single Sign-on oder Schlüssel geschützt."
+          },
+          {
+            "title": "Dateiüberwachung der Knoten",
+            "status": "live",
+            "desc": "Änderungen an sicherheitsrelevanten Systemdateien werden auf Kernel-Ebene erkannt und gemeldet."
+          },
+          {
+            "title": "Schutz gegen Passwort-Raten",
+            "status": "live",
+            "desc": "Wiederholte Fehlversuche werden zeitlich gesperrt, öffentliche Endpunkte sind ratenbegrenzt."
           }
         ]
       },
@@ -1219,6 +1309,21 @@
             "title": "Fernseher per Sprache einschalten",
             "status": "live",
             "desc": "Funktioniert jetzt auch aus dem tiefen Ruhezustand."
+          },
+          {
+            "title": "HUD per Server-Push",
+            "status": "live",
+            "desc": "Das HUD bekommt Änderungen sofort übertragen statt im Sekundentakt nachzufragen."
+          },
+          {
+            "title": "HUD-Ansicht fürs Handy",
+            "status": "live",
+            "desc": "Im Hochformat stehen die Panels untereinander; ist der GPU-Server aus, zeigt das HUD den nächsten Start."
+          },
+          {
+            "title": "HUD-Spalte „Termine & Pläne“",
+            "status": "live",
+            "desc": "Kalender, Einkaufsliste, Börsenfenster, Qualitätstest und der nächste wichtige Wirtschaftstermin auf einen Blick."
           }
         ]
       },
@@ -1324,6 +1429,26 @@
             "title": "Fehlende Kursdaten in einer Handelsrunde",
             "status": "fixed",
             "desc": "Ein Namenskonflikt im Code ist behoben."
+          },
+          {
+            "title": "Kurzer Ausfall durch neue Netzregeln",
+            "status": "fixed",
+            "desc": "Die Prüfregeln der Statusseite sperrten kurz einige Dienste; korrigiert und dokumentiert."
+          },
+          {
+            "title": "Dateiereignisse kamen nicht an",
+            "status": "fixed",
+            "desc": "Ein Filter verwarf genau die relevanten Ereignisse; angepasst."
+          },
+          {
+            "title": "App-Passwort lief nach einem Tag ab",
+            "status": "fixed",
+            "desc": "Die Gültigkeitsdauer wird jetzt pro Konto richtig gesetzt."
+          },
+          {
+            "title": "Denkmodell im Notbetrieb zu langsam",
+            "status": "fixed",
+            "desc": "Mit mehr Speicher antwortet es rund zwanzigmal schneller."
           }
         ]
       },
@@ -1351,11 +1476,15 @@
             "status": "planned"
           },
           {
-            "title": "Feintuning (LoRA) des Sprachmodells mit dem eigenen Fragenkatalog",
+            "title": "Deutsche Stimme für JARVIS",
             "status": "planned"
           },
           {
-            "title": "Deutsche Stimme für JARVIS",
+            "title": "Externe Erreichbarkeitsprüfung von außerhalb des Heimnetzes",
+            "status": "planned"
+          },
+          {
+            "title": "Kalender der Hausautomation im HUD",
             "status": "planned"
           }
         ]
@@ -1369,20 +1498,20 @@
     "metricsTitle": "Messwerte",
     "metrics": [
       {
-        "value": "95,3 %",
-        "label": "Langlauf über 2043 Fragen"
+        "value": "94,1 %",
+        "label": "Volltest mit 10.000 Fragen"
+      },
+      {
+        "value": "97,6 %",
+        "label": "Prüfsatz mit 999 neuen Fragen"
       },
       {
         "value": "~1,0 s",
         "label": "Bis zum ersten gesprochenen Text"
       },
       {
-        "value": "< 0,1 s",
-        "label": "Rechnen, Uhrzeit, Cluster-Fragen"
-      },
-      {
-        "value": "99/99",
-        "label": "Notbetrieb-Test ohne GPU"
+        "value": "45",
+        "label": "Automatische Statusprüfungen"
       },
       {
         "value": "84",

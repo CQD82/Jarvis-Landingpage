@@ -85,11 +85,48 @@
   body {
     @apply bg-background text-foreground font-sans;
     position: relative;
-    /* Dot grid, as on the kiosk HUD — no scanlines. */
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Dot grid, as on the kiosk HUD — no scanlines. It lives on its own fixed
+     layer: `background-attachment: fixed` on the body repainted the whole
+     page on every scroll frame. */
+  #root::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -40;
+    pointer-events: none;
     background-image: radial-gradient(var(--hud-grid) 1px, transparent 1.6px);
     background-size: 24px 24px;
-    background-attachment: fixed;
-    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    color: var(--foreground);
+  }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--hud-gold) 45%, transparent) transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Anchor jumps stop below the sticky nav instead of underneath it. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
   /* Ambient drifting glow orbs — furthest back, behind the neural canvas (-20)
      and cursor glow (-10) */
@@ -346,10 +383,6 @@
     animation: hud-arc 4.5s linear infinite;
     animation-delay: calc(var(--i, 0) * -0.65s);
   }
-  .hud-icon > svg {
-    animation: hud-breathe 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--i, 0) * -0.5s);
-  }
   .animate-ken-burns {
     animation: ken-burns 18s ease-in-out infinite alternate;
   }
@@ -371,6 +404,19 @@
 .holo-card {
   position: relative;
   isolation: isolate;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+@media (hover: hover) {
+  .holo-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    box-shadow:
+      0 18px 40px -24px color-mix(in oklab, var(--hud-gold) 70%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--hud-gold) 18%, transparent) inset;
+  }
 }
 .holo-card::before {
   content: "";
@@ -524,5 +570,39 @@
     animation-name: voice-bar;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Performance: looping animations only run for sections on screen.    */
+/* PauseOffscreenSections (App.tsx) sets data-offscreen.               */
+/* ------------------------------------------------------------------ */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Section headings: soft gradient title with a glowing rule beneath. */
+.section-title {
+  background: linear-gradient(180deg, #ffffff 0%, var(--hud-reactor) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-rule {
+  height: 2px;
+  width: 4.5rem;
+  margin-inline: auto;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card,
+  .holo-card:hover {
+    transition: none;
+    transform: none;
   }
 }

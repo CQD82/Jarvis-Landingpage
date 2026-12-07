@@ -114,8 +114,8 @@ export function ProgressShowcase() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div onPointerMove={trackPointer} className="holo-card h-full rounded-2xl border border-primary/30 bg-gradient-to-br from-card via-card to-accent/60 p-6 sm:p-7">
+        <Reveal delay={0.1} className="lg:self-start">
+          <div onPointerMove={trackPointer} className="holo-card rounded-2xl border border-primary/30 bg-gradient-to-br from-card via-card to-accent/60 p-6 sm:p-7">
             <h3 className="flex items-center gap-2 font-mono text-xs tracking-[0.3em] text-primary uppercase">
               <span className="size-2 rounded-full bg-primary shadow-[0_0_8px_var(--hud-gold)]" />
               {t("progress.wipLabel")}
