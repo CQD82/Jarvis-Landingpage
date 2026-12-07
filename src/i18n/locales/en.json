@@ -36,7 +36,7 @@
       "label": "Nodes in the cluster"
     },
     {
-      "value": "~300",
+      "value": "~330",
       "label": "Pods running"
     },
     {
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "Four weeks in production, more than 100 new additions — all local, no cloud AI. Here is the state as of 4 December.",
+    "description": "One month in production, more than 130 new additions — all local, no cloud AI. Here is the state as of 7 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
     "comfyCaption": "Generated entirely locally: a test image from the image generation — Stable Diffusion XL on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
@@ -788,6 +788,36 @@
             "title": "More precise source selection",
             "status": "live",
             "desc": "Ambiguous terms are resolved by semantic comparison, overview pages are filtered out."
+          },
+          {
+            "title": "Tools and sources in parallel",
+            "status": "live",
+            "desc": "Status, weather, route and the encyclopedia sources are queried at the same time — the first part of the answer arrives noticeably sooner."
+          },
+          {
+            "title": "Deadline for the first answer",
+            "status": "live",
+            "desc": "If the GPU is busy, fallback mode steps in after a few seconds: an answer after about 11 instead of up to 76 seconds."
+          },
+          {
+            "title": "Answer cache",
+            "status": "live",
+            "desc": "Verified, non-time-sensitive answers are remembered and served instantly for the same question."
+          },
+          {
+            "title": "Guess and verify",
+            "status": "live",
+            "desc": "JARVIS guesses an answer and checks it against the encyclopedia article in parallel; only what is verified is spoken. False premises are corrected."
+          },
+          {
+            "title": "Maths, calendar and logic by rule",
+            "status": "live",
+            "desc": "Units, percentages, weekdays, riddles and trick questions are answered exactly and within fractions of a second — in fallback mode too."
+          },
+          {
+            "title": "New speech recognition in fallback mode",
+            "status": "live",
+            "desc": "A current recognition model on the CPU hears more accurately and about three times faster than the previous one."
           }
         ]
       },
@@ -830,9 +860,24 @@
             "desc": "Every night a rotating sample from 88 categories, results in the daily learning report; a long run over 2,043 questions reached 95.3 %."
           },
           {
-            "title": "Learning loop for fine-tuning",
-            "status": "wip",
-            "desc": "Failures and corrections are collected into a dataset for a later LoRA fine-tune of the language model."
+            "title": "Fine-tuning attempt (LoRA)",
+            "status": "done",
+            "desc": "Four variants were trained; the best brought no measurable gain and was therefore not adopted."
+          },
+          {
+            "title": "Full test across all paths",
+            "status": "live",
+            "desc": "10,000 questions by text, by voice and in fallback mode: 94.1 % correct, 96.8 % on the main path."
+          },
+          {
+            "title": "Hold-out set of 999 new questions",
+            "status": "live",
+            "desc": "Questions outside the training catalogue are tested weekly so progress stays honestly measurable — currently 97.6 %."
+          },
+          {
+            "title": "Greek sources",
+            "status": "live",
+            "desc": "Greek Wikipedia, Wikisource, Wikivoyage and literature are connected; JARVIS answers in translation."
           }
         ],
         "note": "Deliberately no weight training: fine-tuning teaches style, not reliable facts, and can push out what was learned. Sourced, retrievable knowledge is safer — data for a later fine-tune is still being collected."
@@ -889,6 +934,21 @@
             "title": "Trading bar in the HUD",
             "status": "live",
             "desc": "Each round with style, trading hours and progress, plus a countdown to the next major economic event."
+          },
+          {
+            "title": "Shared memory for the agents",
+            "status": "live",
+            "desc": "A dedicated service manages household notes: short, limited per day, no credentials — writing only after confirmation."
+          },
+          {
+            "title": "Paper trading with stricter rules",
+            "status": "live",
+            "desc": "The simulated rounds restarted with hard-coded rules and a world stock index as benchmark — still no real money."
+          },
+          {
+            "title": "Separate test quota",
+            "status": "live",
+            "desc": "Measurement and catalogue runs no longer slow down the voice assistant."
           }
         ]
       },
@@ -1109,6 +1169,26 @@
             "title": "Control-plane nodes relieved",
             "status": "live",
             "desc": "Cleaning up the cluster database cut memory use from up to 6.7 to about 1.2 GiB."
+          },
+          {
+            "title": "Own status page",
+            "status": "live",
+            "desc": "45 automatic checks in seven groups show whether all services are running and warn about expiring certificates."
+          },
+          {
+            "title": "Offline library on a fast SSD",
+            "status": "live",
+            "desc": "The 84 archives now live locally, checksum-verified and mirrored daily — encyclopedia lookups in 0.1–0.5 seconds."
+          },
+          {
+            "title": "Restore tested again",
+            "status": "live",
+            "desc": "All nodes were restarted one after another; restoring the cluster database and a complete service succeeded."
+          },
+          {
+            "title": "Fill-level alerts for all volumes",
+            "status": "live",
+            "desc": "Warning from 90 %, critical from 95 %; duplicate backups were removed."
           }
         ]
       },
@@ -1174,6 +1254,16 @@
             "title": "Uniform protection of internal services",
             "status": "live",
             "desc": "All internal interfaces are reachable only from the home network and additionally protected by single sign-on or keys."
+          },
+          {
+            "title": "File monitoring on the nodes",
+            "status": "live",
+            "desc": "Changes to security-relevant system files are detected at kernel level and reported."
+          },
+          {
+            "title": "Protection against password guessing",
+            "status": "live",
+            "desc": "Repeated failed attempts are temporarily locked out, public endpoints are rate-limited."
           }
         ]
       },
@@ -1219,6 +1309,21 @@
             "title": "Turn on TVs by voice",
             "status": "live",
             "desc": "Now works even from deep standby."
+          },
+          {
+            "title": "HUD via server push",
+            "status": "live",
+            "desc": "The HUD receives changes immediately instead of polling every second."
+          },
+          {
+            "title": "HUD view for phones",
+            "status": "live",
+            "desc": "In portrait mode the panels stack; when the GPU server is off, the HUD shows its next start."
+          },
+          {
+            "title": "HUD column “Dates & plans”",
+            "status": "live",
+            "desc": "Calendar, shopping list, market hours, quality test and the next major economic event at a glance."
           }
         ]
       },
@@ -1324,6 +1429,26 @@
             "title": "Missing price data in a trading round",
             "status": "fixed",
             "desc": "A naming conflict in the code has been fixed."
+          },
+          {
+            "title": "Short outage caused by new network rules",
+            "status": "fixed",
+            "desc": "The status page’s check rules briefly blocked some services; corrected and documented."
+          },
+          {
+            "title": "File events did not arrive",
+            "status": "fixed",
+            "desc": "A filter dropped exactly the relevant events; adjusted."
+          },
+          {
+            "title": "App password expired after one day",
+            "status": "fixed",
+            "desc": "The validity period is now set correctly per account."
+          },
+          {
+            "title": "Reasoning model too slow in fallback mode",
+            "status": "fixed",
+            "desc": "With more memory it answers about twenty times faster."
           }
         ]
       },
@@ -1351,11 +1476,15 @@
             "status": "planned"
           },
           {
-            "title": "LoRA fine-tuning of the language model with our own question catalogue",
+            "title": "German voice for JARVIS",
             "status": "planned"
           },
           {
-            "title": "German voice for JARVIS",
+            "title": "External reachability check from outside the home network",
+            "status": "planned"
+          },
+          {
+            "title": "Home-automation calendar in the HUD",
             "status": "planned"
           }
         ]
@@ -1369,20 +1498,20 @@
     "metricsTitle": "Measurements",
     "metrics": [
       {
-        "value": "95.3 %",
-        "label": "Long run over 2,043 questions"
+        "value": "94.1 %",
+        "label": "Full test with 10,000 questions"
+      },
+      {
+        "value": "97.6 %",
+        "label": "Hold-out set of 999 new questions"
       },
       {
         "value": "~1.0 s",
         "label": "Until the first spoken text"
       },
       {
-        "value": "< 0.1 s",
-        "label": "Maths, time, cluster questions"
-      },
-      {
-        "value": "99/99",
-        "label": "Fallback test without GPU"
+        "value": "45",
+        "label": "Automatic status checks"
       },
       {
         "value": "84",

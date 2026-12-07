@@ -36,7 +36,7 @@
       "label": "Nodos en el clúster"
     },
     {
-      "value": "~300",
+      "value": "~330",
       "label": "Pods en marcha"
     },
     {
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Novedades desde la puesta en marcha",
     "title": "Lo que se ha añadido desde el 10 de noviembre",
-    "description": "Cuatro semanas en producción, más de 100 novedades: todo local, sin IA en la nube. Este es el estado a 4 de diciembre.",
+    "description": "Un mes en producción, más de 130 novedades: todo local, sin IA en la nube. Este es el estado a 7 de diciembre.",
     "counter": "{{live}} de {{total}} novedades ya en marcha: un recuento aparte, además de las funciones básicas de arriba",
     "comfyCaption": "Generada completamente en local: imagen de prueba de la generación de imágenes — Stable Diffusion XL en nuestra propia GPU, ahora en unos 16 segundos.",
     "note": "Otras interfaces están protegidas con inicio de sesión de doble factor y no se muestran aquí a propósito.",
@@ -788,6 +788,36 @@
             "title": "Elección de fuentes más precisa",
             "status": "live",
             "desc": "Los términos ambiguos se resuelven por comparación semántica y se descartan las páginas de resumen."
+          },
+          {
+            "title": "Herramientas y fuentes en paralelo",
+            "status": "live",
+            "desc": "Estado, tiempo, ruta y las fuentes enciclopédicas se consultan a la vez: el inicio de la respuesta llega claramente antes."
+          },
+          {
+            "title": "Plazo para la primera respuesta",
+            "status": "live",
+            "desc": "Si la GPU está ocupada, el modo de emergencia entra a los pocos segundos: respuesta en unos 11 segundos en lugar de hasta 76."
+          },
+          {
+            "title": "Caché de respuestas",
+            "status": "live",
+            "desc": "Las respuestas verificadas y no dependientes del tiempo se recuerdan y se sirven al instante ante la misma pregunta."
+          },
+          {
+            "title": "Suponer y verificar",
+            "status": "live",
+            "desc": "JARVIS supone una respuesta y la comprueba en paralelo en el artículo; solo se dice lo verificado. Las premisas falsas se corrigen."
+          },
+          {
+            "title": "Cálculo, calendario y lógica por reglas",
+            "status": "live",
+            "desc": "Unidades, porcentajes, días de la semana, acertijos y preguntas trampa se responden con exactitud en fracciones de segundo, también en modo de emergencia."
+          },
+          {
+            "title": "Nuevo reconocimiento de voz en modo de emergencia",
+            "status": "live",
+            "desc": "Un modelo actual en la CPU oye con más precisión y unas tres veces más rápido que el anterior."
           }
         ]
       },
@@ -830,9 +860,24 @@
             "desc": "Cada noche una muestra rotativa de 88 categorías, con resultado en el informe diario; una prueba larga con 2.043 preguntas alcanzó el 95,3 %."
           },
           {
-            "title": "Bucle de aprendizaje para el ajuste fino",
-            "status": "wip",
-            "desc": "Fallos y correcciones se reúnen en un conjunto de datos para un futuro ajuste fino LoRA del modelo de lenguaje."
+            "title": "Intento de ajuste fino (LoRA)",
+            "status": "done",
+            "desc": "Se entrenaron cuatro variantes; la mejor no aportó una mejora medible y por eso no se adoptó."
+          },
+          {
+            "title": "Prueba completa por todas las vías",
+            "status": "live",
+            "desc": "10.000 preguntas por texto, por voz y en modo de emergencia: 94,1 % de aciertos, 96,8 % en la vía principal."
+          },
+          {
+            "title": "Conjunto de control con 999 preguntas nuevas",
+            "status": "live",
+            "desc": "Preguntas fuera del catálogo de entrenamiento se prueban cada semana para medir el progreso con honestidad: actualmente 97,6 %."
+          },
+          {
+            "title": "Fuentes griegas",
+            "status": "live",
+            "desc": "Wikipedia en griego, Wikisource, Wikivoyage y literatura están conectadas; JARVIS responde traducido."
           }
         ],
         "note": "Deliberadamente sin entrenar pesos: el ajuste fino enseña estilo, no hechos fiables, y puede desplazar lo aprendido. El conocimiento consultable y con fuente es más seguro; aun así se recogen datos para un ajuste fino posterior."
@@ -889,6 +934,21 @@
             "title": "Barra de trading en el HUD",
             "status": "live",
             "desc": "Cada ronda con estilo, horario y progreso, más una cuenta atrás hasta la próxima gran cita económica."
+          },
+          {
+            "title": "Memoria común de los agentes",
+            "status": "live",
+            "desc": "Un servicio propio gestiona las notas del hogar: cortas, limitadas por día, sin credenciales; escribir solo tras confirmación."
+          },
+          {
+            "title": "Trading ficticio con reglas más estrictas",
+            "status": "live",
+            "desc": "Las rondas simuladas se reiniciaron con reglas fijas en el código y un índice bursátil mundial como referencia; sigue sin dinero real."
+          },
+          {
+            "title": "Cuota de pruebas propia",
+            "status": "live",
+            "desc": "Las mediciones y pruebas de catálogo ya no frenan al asistente de voz."
           }
         ]
       },
@@ -1109,6 +1169,26 @@
             "title": "Nodos de control aliviados",
             "status": "live",
             "desc": "Limpiar la base de datos del clúster redujo la memoria de hasta 6,7 a unos 1,2 GiB."
+          },
+          {
+            "title": "Página de estado propia",
+            "status": "live",
+            "desc": "45 comprobaciones automáticas en siete grupos muestran si todos los servicios funcionan y avisan de certificados a punto de caducar."
+          },
+          {
+            "title": "Biblioteca sin conexión en SSD rápido",
+            "status": "live",
+            "desc": "Los 84 archivos están ahora en local, verificados por suma de control y replicados a diario: consultas en 0,1–0,5 segundos."
+          },
+          {
+            "title": "Restauración probada de nuevo",
+            "status": "live",
+            "desc": "Todos los nodos se reiniciaron uno tras otro; la restauración de la base de datos del clúster y de un servicio completo fue correcta."
+          },
+          {
+            "title": "Alertas de llenado para todos los volúmenes",
+            "status": "live",
+            "desc": "Aviso desde el 90 %, crítico desde el 95 %; se eliminaron copias duplicadas."
           }
         ]
       },
@@ -1174,6 +1254,16 @@
             "title": "Protección uniforme de los servicios internos",
             "status": "live",
             "desc": "Todas las interfaces internas solo son accesibles desde la red doméstica y además están protegidas por inicio de sesión único o claves."
+          },
+          {
+            "title": "Vigilancia de archivos en los nodos",
+            "status": "live",
+            "desc": "Los cambios en archivos de sistema sensibles se detectan a nivel de kernel y se notifican."
+          },
+          {
+            "title": "Protección contra el tanteo de contraseñas",
+            "status": "live",
+            "desc": "Los intentos fallidos repetidos se bloquean temporalmente y los puntos públicos tienen límite de frecuencia."
           }
         ]
       },
@@ -1219,6 +1309,21 @@
             "title": "Encender los televisores por voz",
             "status": "live",
             "desc": "Ahora funciona incluso desde el reposo profundo."
+          },
+          {
+            "title": "HUD por push del servidor",
+            "status": "live",
+            "desc": "El HUD recibe los cambios al instante en lugar de consultar cada segundo."
+          },
+          {
+            "title": "Vista del HUD para móvil",
+            "status": "live",
+            "desc": "En vertical los paneles se apilan; si el servidor GPU está apagado, el HUD muestra su próximo arranque."
+          },
+          {
+            "title": "Columna del HUD «Citas y planes»",
+            "status": "live",
+            "desc": "Calendario, lista de la compra, horario de bolsa, prueba de calidad y la próxima gran cita económica de un vistazo."
           }
         ]
       },
@@ -1324,6 +1429,26 @@
             "title": "Faltaban cotizaciones en una ronda",
             "status": "fixed",
             "desc": "Se corrigió un conflicto de nombres en el código."
+          },
+          {
+            "title": "Breve caída por nuevas reglas de red",
+            "status": "fixed",
+            "desc": "Las reglas de comprobación de la página de estado bloquearon brevemente algunos servicios; corregido y documentado."
+          },
+          {
+            "title": "Los eventos de archivos no llegaban",
+            "status": "fixed",
+            "desc": "Un filtro descartaba justo los eventos relevantes; ajustado."
+          },
+          {
+            "title": "La contraseña de aplicación caducaba al día",
+            "status": "fixed",
+            "desc": "La validez se fija ahora correctamente por cuenta."
+          },
+          {
+            "title": "Modelo de razonamiento demasiado lento en emergencia",
+            "status": "fixed",
+            "desc": "Con más memoria responde unas veinte veces más rápido."
           }
         ]
       },
@@ -1351,11 +1476,15 @@
             "status": "planned"
           },
           {
-            "title": "Ajuste fino LoRA del modelo de lenguaje con nuestro catálogo de preguntas",
+            "title": "Voz alemana para JARVIS",
             "status": "planned"
           },
           {
-            "title": "Voz alemana para JARVIS",
+            "title": "Comprobación de accesibilidad desde fuera de la red doméstica",
+            "status": "planned"
+          },
+          {
+            "title": "Calendario de la domótica en el HUD",
             "status": "planned"
           }
         ]
@@ -1369,20 +1498,20 @@
     "metricsTitle": "Mediciones",
     "metrics": [
       {
-        "value": "95,3 %",
-        "label": "Prueba larga con 2.043 preguntas"
+        "value": "94,1 %",
+        "label": "Prueba completa con 10.000 preguntas"
+      },
+      {
+        "value": "97,6 %",
+        "label": "Conjunto de control con 999 preguntas nuevas"
       },
       {
         "value": "~1,0 s",
         "label": "Hasta el primer texto hablado"
       },
       {
-        "value": "< 0,1 s",
-        "label": "Cálculo, hora, preguntas del clúster"
-      },
-      {
-        "value": "99/99",
-        "label": "Prueba del modo de emergencia sin GPU"
+        "value": "45",
+        "label": "Comprobaciones de estado automáticas"
       },
       {
         "value": "84",

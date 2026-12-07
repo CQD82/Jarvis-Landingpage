@@ -46,6 +46,30 @@ function ScrollToHashOnMount() {
   return null
 }
 
+/**
+ * Marks sections that are well outside the viewport so CSS can pause their
+ * looping animations (see `[data-offscreen]` in index.css). The page has
+ * dozens of ambient loops; only the ones on screen need to run.
+ */
+function PauseOffscreenSections() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement
+          if (entry.isIntersecting) delete el.dataset.offscreen
+          else el.dataset.offscreen = ""
+        }
+      },
+      { rootMargin: "200px 0px" },
+    )
+    document.querySelectorAll("main > section").forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+  return null
+}
+
 function Landing() {
   return (
     <div className="min-h-screen">
@@ -85,6 +109,7 @@ function Landing() {
         <HudDivider label="SEC-13" />
         <Security />
         <ScrollToHashOnMount />
+        <PauseOffscreenSections />
         </Suspense>
       </main>
       <Footer />

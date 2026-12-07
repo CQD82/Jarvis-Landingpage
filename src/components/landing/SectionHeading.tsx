@@ -14,9 +14,10 @@ export function SectionHeading({ eyebrow, title, description }: SectionHeadingPr
         <ScrambleText text={eyebrow} />
         <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-primary/70" />
       </p>
-      <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h2 className="section-title mt-3 pb-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         {title}
       </h2>
+      <div aria-hidden="true" className="section-rule mt-4" />
       {description ? (
         <p className="mt-4 text-balance text-muted-foreground">{description}</p>
       ) : null}

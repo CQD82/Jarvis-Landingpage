@@ -17,15 +17,16 @@ export function CursorGlow() {
     ).matches;
     if (!hasFinePointer || prefersReducedMotion) return;
 
-    const xTo = gsap.quickTo(el, "left", { duration: 0.7, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "top", { duration: 0.7, ease: "power3.out" });
+    // Transforms only: the glow moves on the compositor without layout.
+    const xTo = gsap.quickTo(el, "x", { duration: 0.7, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.7, ease: "power3.out" });
 
     const onMove = (e: MouseEvent) => {
       xTo(e.clientX - SIZE / 2);
       yTo(e.clientY - SIZE / 2);
       el.style.opacity = "1";
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
@@ -33,7 +34,7 @@ export function CursorGlow() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed -z-10 rounded-full opacity-0 mix-blend-screen"
+      className="pointer-events-none fixed top-0 left-0 -z-10 rounded-full opacity-0 transition-opacity duration-500 will-change-transform"
       style={{
         width: SIZE,
         height: SIZE,
