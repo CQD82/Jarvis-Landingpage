@@ -36,7 +36,7 @@
       "label": "Nodes im Cluster"
     },
     {
-      "value": "~330",
+      "value": "~340",
       "label": "Pods im Betrieb"
     },
     {
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Neu seit dem Go-Live",
     "title": "Was seit dem 10. November dazugekommen ist",
-    "description": "Ein Monat Produktivbetrieb, über 130 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 7. Dezember.",
+    "description": "Ein Monat Produktivbetrieb, über 150 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 9. Dezember.",
     "counter": "{{live}} von {{total}} Neuerungen bereits im Betrieb — eigene Zählung, zusätzlich zu den Kernfunktionen oben",
     "comfyCaption": "Komplett lokal erzeugt: Testbild der Bildgenerierung — Stable Diffusion XL auf der eigenen GPU, inzwischen in rund 16 Sekunden.",
     "note": "Weitere Oberflächen liegen hinter einer Anmeldung mit Zwei-Faktor und werden hier bewusst nicht gezeigt.",
@@ -818,6 +818,36 @@
             "title": "Neue Spracherkennung im Notbetrieb",
             "status": "live",
             "desc": "Ein aktuelles Erkennungsmodell auf der CPU hört genauer und rund dreimal so schnell wie das bisherige."
+          },
+          {
+            "title": "Übersetzen auf Zuruf",
+            "status": "live",
+            "desc": "JARVIS übersetzt zwischen Deutsch, Englisch und Griechisch; Griechisch erscheint im HUD in Originalschrift und wird noch verbessert."
+          },
+          {
+            "title": "Schach gegen JARVIS",
+            "status": "live",
+            "desc": "Züge per Sprache, vier Spielstärken und ein 3D-Brett mit Zuganimation im HUD."
+          },
+          {
+            "title": "Englische Fragen im richtigen Lexikon",
+            "status": "live",
+            "desc": "Die Sprache einer Frage wird zuverlässiger erkannt — auch wenn ein deutscher Titel im englischen Satz steht."
+          },
+          {
+            "title": "Gegenprobe der Artikelwahl",
+            "status": "live",
+            "desc": "Passt der gefundene Lexikonartikel nicht zum gesuchten Begriff, prüft JARVIS nach; mehrdeutige Abkürzungen landen häufiger beim gemeinten Thema."
+          },
+          {
+            "title": "Noch mehr exakt gerechnet",
+            "status": "live",
+            "desc": "Teiler, Zeitspannen, Kombinationen, römische Zahlen und Zahlenfolgen löst JARVIS per Regel statt über das Sprachmodell."
+          },
+          {
+            "title": "Weckwort am Wandpanel",
+            "status": "wip",
+            "desc": "Das Tablet reagiert auf das Weckwort; die Sprache danach kommt noch nicht zuverlässig an."
           }
         ]
       },
@@ -878,6 +908,26 @@
             "title": "Griechische Quellen",
             "status": "live",
             "desc": "Griechische Wikipedia, Wikisource, Wikivoyage und Literatur sind angebunden; JARVIS antwortet übersetzt."
+          },
+          {
+            "title": "Eigene Nachrichtensammlung",
+            "status": "live",
+            "desc": "JARVIS sammelt laufend Meldungen aus 14 freigegebenen Quellen und nennt bei „Was gibt es Neues zu …?“ die Quelle. Meldungen verfallen nach vier Wochen."
+          },
+          {
+            "title": "Video-Mitschriften",
+            "status": "live",
+            "desc": "Untertitel neuer Videos von zehn freigegebenen Kanälen landen als Mitschrift im eigenen Speicher; Antworten nennen Kanal und Titel."
+          },
+          {
+            "title": "Täglicher Selbsttest",
+            "status": "live",
+            "desc": "JARVIS stellt sich jeden Tag Fragen aus zufälligen Stellen der Offline-Bibliothek, vergleicht mit der Quelle und merkt sich, was falsch war."
+          },
+          {
+            "title": "Nachtest der Fehlerfragen",
+            "status": "done",
+            "desc": "Von 118 Fragen, die im letzten Qualitätslauf scheiterten, bestehen nach den Verbesserungen 98."
           }
         ],
         "note": "Bewusst kein Gewichtstraining: Feintuning lehrt Stil, aber keine verlässlichen Fakten und kann Gelerntes verdrängen. Nachschlagbares, belegtes Wissen ist sicherer — die Daten für ein späteres Feintuning werden trotzdem gesammelt."
@@ -949,6 +999,11 @@
             "title": "Eigenes Testkontingent",
             "status": "live",
             "desc": "Mess- und Katalogläufe bremsen den Sprachassistenten nicht mehr aus."
+          },
+          {
+            "title": "Wochen-Fehleranalyse",
+            "status": "live",
+            "desc": "Einmal pro Woche kommt eine Auswertung der fehlgeschlagenen Werkzeugaufrufe per Chat-Nachricht."
           }
         ]
       },
@@ -1189,6 +1244,16 @@
             "title": "Füllstands-Alarme für alle Volumes",
             "status": "live",
             "desc": "Warnung ab 90 %, kritisch ab 95 %; doppelte Sicherungen wurden entfernt."
+          },
+          {
+            "title": "Neuer Kernel auf allen Einplatinenrechnern",
+            "status": "live",
+            "desc": "Erst als Teststart, dann festgeschrieben; die vorige Fassung bleibt als Rückfall erhalten."
+          },
+          {
+            "title": "Blocklisten gemessen statt geraten",
+            "status": "done",
+            "desc": "20 Kandidatenlisten wurden gegen die echten Abfragen von zwei Wochen gerechnet; zu aggressive Listen wurden verworfen."
           }
         ]
       },
@@ -1264,6 +1329,26 @@
             "title": "Schutz gegen Passwort-Raten",
             "status": "live",
             "desc": "Wiederholte Fehlversuche werden zeitlich gesperrt, öffentliche Endpunkte sind ratenbegrenzt."
+          },
+          {
+            "title": "DNS-Filter täglich aktuell",
+            "status": "live",
+            "desc": "Die Sperrlisten gegen Werbung, Tracker und Schadseiten werden jetzt täglich statt wöchentlich geladen."
+          },
+          {
+            "title": "Verschlüsselte DNS-Abfragen",
+            "status": "live",
+            "desc": "Der Filter fragt nach außen nur noch verschlüsselt; unverschlüsselte Abfragen sind gesperrt."
+          },
+          {
+            "title": "Kein Vorbeifragen am Filter",
+            "status": "live",
+            "desc": "Geräte können den Filter nicht mehr über fremde verschlüsselte DNS-Dienste umgehen."
+          },
+          {
+            "title": "Zweiter DNS-Server im Test",
+            "status": "wip",
+            "desc": "Läuft zum Vergleich neben dem bisherigen Filter, mit denselben Listen; die Entscheidung fällt nach der Testphase."
           }
         ]
       },
@@ -1324,6 +1409,16 @@
             "title": "HUD-Spalte „Termine & Pläne“",
             "status": "live",
             "desc": "Kalender, Einkaufsliste, Börsenfenster, Qualitätstest und der nächste wichtige Wirtschaftstermin auf einen Blick."
+          },
+          {
+            "title": "Cluster-Seite am Wandpanel",
+            "status": "live",
+            "desc": "Knoten, Pods, GPU-Server, Auslastung, Temperaturen und 24-Stunden-Verläufe auf einer eigenen Seite."
+          },
+          {
+            "title": "Automatisches Dimmen",
+            "status": "live",
+            "desc": "Nachts stark, tagsüber leicht gedimmt, bei Bedienung kurz hell — an der Zuverlässigkeit wird noch gefeilt."
           }
         ]
       },
@@ -1449,6 +1544,26 @@
             "title": "Denkmodell im Notbetrieb zu langsam",
             "status": "fixed",
             "desc": "Mit mehr Speicher antwortet es rund zwanzigmal schneller."
+          },
+          {
+            "title": "Falsches Lexikon bei englischen Fragen",
+            "status": "fixed",
+            "desc": "Englische Fragen landeten teils im deutschen Lexikon; die Spracherkennung der Frage wurde neu gebaut."
+          },
+          {
+            "title": "Selbsttest bewertete falsch",
+            "status": "fixed",
+            "desc": "Gleichwertige Antworten galten als falsch, Absagen als richtig; die Bewertung ist korrigiert."
+          },
+          {
+            "title": "GPU-Server blieb abends an",
+            "status": "fixed",
+            "desc": "Lange Testläufe hielten die Nachtabschaltung auf; sie werden nicht mehr in den Abend gelegt."
+          },
+          {
+            "title": "Kurzer DNS-Ausfall beim Umbau",
+            "status": "fixed",
+            "desc": "Beim Einschalten der Verschlüsselung fiel der Filter kurz aus; behoben, neue Bausteine werden künftig vorab getrennt getestet."
           }
         ]
       },
@@ -1472,10 +1587,6 @@
             "status": "planned"
           },
           {
-            "title": "Zweiter DNS-Filter für unterbrechungsfreie Updates",
-            "status": "planned"
-          },
-          {
             "title": "Deutsche Stimme für JARVIS",
             "status": "planned"
           },
@@ -1485,6 +1596,14 @@
           },
           {
             "title": "Kalender der Hausautomation im HUD",
+            "status": "planned"
+          },
+          {
+            "title": "Griechische Stimme und bessere griechische Übersetzungen",
+            "status": "planned"
+          },
+          {
+            "title": "JARVIS per Telefonanruf",
             "status": "planned"
           }
         ]
@@ -1498,8 +1617,8 @@
     "metricsTitle": "Messwerte",
     "metrics": [
       {
-        "value": "94,1 %",
-        "label": "Volltest mit 10.000 Fragen"
+        "value": "96,4 %",
+        "label": "Letzter Qualitätslauf (Ausschnitt des Fragenkatalogs)"
       },
       {
         "value": "97,6 %",
@@ -1510,8 +1629,8 @@
         "label": "Bis zum ersten gesprochenen Text"
       },
       {
-        "value": "45",
-        "label": "Automatische Statusprüfungen"
+        "value": "1,1 Mio.",
+        "label": "Gesperrte Adressen im DNS-Filter"
       },
       {
         "value": "84",

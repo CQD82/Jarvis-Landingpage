@@ -36,7 +36,7 @@
       "label": "Nodos en el clúster"
     },
     {
-      "value": "~330",
+      "value": "~340",
       "label": "Pods en marcha"
     },
     {
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Novedades desde la puesta en marcha",
     "title": "Lo que se ha añadido desde el 10 de noviembre",
-    "description": "Un mes en producción, más de 130 novedades: todo local, sin IA en la nube. Este es el estado a 7 de diciembre.",
+    "description": "Un mes en producción, más de 150 novedades: todo local, sin IA en la nube. Este es el estado a 9 de diciembre.",
     "counter": "{{live}} de {{total}} novedades ya en marcha: un recuento aparte, además de las funciones básicas de arriba",
     "comfyCaption": "Generada completamente en local: imagen de prueba de la generación de imágenes — Stable Diffusion XL en nuestra propia GPU, ahora en unos 16 segundos.",
     "note": "Otras interfaces están protegidas con inicio de sesión de doble factor y no se muestran aquí a propósito.",
@@ -818,6 +818,36 @@
             "title": "Nuevo reconocimiento de voz en modo de emergencia",
             "status": "live",
             "desc": "Un modelo actual en la CPU oye con más precisión y unas tres veces más rápido que el anterior."
+          },
+          {
+            "title": "Traducción a petición",
+            "status": "live",
+            "desc": "JARVIS traduce entre alemán, inglés y griego; el griego aparece en su alfabeto en el HUD y todavía se está mejorando."
+          },
+          {
+            "title": "Ajedrez contra JARVIS",
+            "status": "live",
+            "desc": "Jugadas por voz, cuatro niveles de juego y un tablero 3D animado en el HUD."
+          },
+          {
+            "title": "Preguntas en inglés en la enciclopedia correcta",
+            "status": "live",
+            "desc": "El idioma de una pregunta se reconoce con más fiabilidad, incluso si hay un título alemán dentro de una frase en inglés."
+          },
+          {
+            "title": "Contraprueba de la elección de artículo",
+            "status": "live",
+            "desc": "Si el artículo encontrado no encaja con el término buscado, JARVIS vuelve a comprobarlo; las abreviaturas ambiguas llegan más a menudo al tema deseado."
+          },
+          {
+            "title": "Aún más cálculo exacto",
+            "status": "live",
+            "desc": "Divisores, intervalos de tiempo, combinaciones, números romanos y series numéricas se resuelven por regla en lugar de con el modelo de lenguaje."
+          },
+          {
+            "title": "Palabra de activación en el panel de pared",
+            "status": "wip",
+            "desc": "La tableta reacciona a la palabra de activación; la voz posterior todavía no llega de forma fiable."
           }
         ]
       },
@@ -878,6 +908,26 @@
             "title": "Fuentes griegas",
             "status": "live",
             "desc": "Wikipedia en griego, Wikisource, Wikivoyage y literatura están conectadas; JARVIS responde traducido."
+          },
+          {
+            "title": "Recopilación propia de noticias",
+            "status": "live",
+            "desc": "JARVIS reúne continuamente noticias de 14 fuentes aprobadas y cita la fuente ante «¿Qué hay de nuevo sobre …?». Las noticias caducan a las cuatro semanas."
+          },
+          {
+            "title": "Transcripciones de vídeos",
+            "status": "live",
+            "desc": "Los subtítulos de vídeos nuevos de diez canales aprobados se guardan como transcripción; las respuestas citan canal y título."
+          },
+          {
+            "title": "Autoprueba diaria",
+            "status": "live",
+            "desc": "Cada día JARVIS se hace preguntas de lugares aleatorios de la biblioteca sin conexión, compara con la fuente y recuerda lo que falló."
+          },
+          {
+            "title": "Repetición de las preguntas falladas",
+            "status": "done",
+            "desc": "De 118 preguntas que fallaron en la última prueba de calidad, 98 se superan tras las mejoras."
           }
         ],
         "note": "Deliberadamente sin entrenar pesos: el ajuste fino enseña estilo, no hechos fiables, y puede desplazar lo aprendido. El conocimiento consultable y con fuente es más seguro; aun así se recogen datos para un ajuste fino posterior."
@@ -949,6 +999,11 @@
             "title": "Cuota de pruebas propia",
             "status": "live",
             "desc": "Las mediciones y pruebas de catálogo ya no frenan al asistente de voz."
+          },
+          {
+            "title": "Análisis semanal de errores",
+            "status": "live",
+            "desc": "Una vez por semana llega por mensaje de chat una evaluación de las llamadas a herramientas fallidas."
           }
         ]
       },
@@ -1189,6 +1244,16 @@
             "title": "Alertas de llenado para todos los volúmenes",
             "status": "live",
             "desc": "Aviso desde el 90 %, crítico desde el 95 %; se eliminaron copias duplicadas."
+          },
+          {
+            "title": "Nuevo kernel en todos los ordenadores de placa única",
+            "status": "live",
+            "desc": "Primero como arranque de prueba, luego definitivo; la versión anterior se conserva como respaldo."
+          },
+          {
+            "title": "Listas de bloqueo medidas, no adivinadas",
+            "status": "done",
+            "desc": "Se evaluaron 20 listas candidatas con las consultas reales de dos semanas; las demasiado agresivas se descartaron."
           }
         ]
       },
@@ -1264,6 +1329,26 @@
             "title": "Protección contra el tanteo de contraseñas",
             "status": "live",
             "desc": "Los intentos fallidos repetidos se bloquean temporalmente y los puntos públicos tienen límite de frecuencia."
+          },
+          {
+            "title": "Filtro DNS actualizado a diario",
+            "status": "live",
+            "desc": "Las listas de bloqueo contra publicidad, rastreadores y sitios maliciosos se cargan ahora a diario en lugar de semanalmente."
+          },
+          {
+            "title": "Consultas DNS cifradas",
+            "status": "live",
+            "desc": "El filtro solo consulta al exterior de forma cifrada; las consultas sin cifrar están bloqueadas."
+          },
+          {
+            "title": "Sin esquivar el filtro",
+            "status": "live",
+            "desc": "Los dispositivos ya no pueden saltarse el filtro mediante servicios DNS cifrados de terceros."
+          },
+          {
+            "title": "Segundo servidor DNS en pruebas",
+            "status": "wip",
+            "desc": "Funciona junto al filtro actual para comparar, con las mismas listas; la decisión llegará tras la fase de pruebas."
           }
         ]
       },
@@ -1324,6 +1409,16 @@
             "title": "Columna del HUD «Citas y planes»",
             "status": "live",
             "desc": "Calendario, lista de la compra, horario de bolsa, prueba de calidad y la próxima gran cita económica de un vistazo."
+          },
+          {
+            "title": "Página del clúster en el panel de pared",
+            "status": "live",
+            "desc": "Nodos, pods, servidor GPU, carga, temperaturas y evolución de 24 horas en una página propia."
+          },
+          {
+            "title": "Atenuación automática",
+            "status": "live",
+            "desc": "Muy atenuado de noche, ligeramente de día, brevemente brillante al usarlo; la fiabilidad aún se está afinando."
           }
         ]
       },
@@ -1449,6 +1544,26 @@
             "title": "Modelo de razonamiento demasiado lento en emergencia",
             "status": "fixed",
             "desc": "Con más memoria responde unas veinte veces más rápido."
+          },
+          {
+            "title": "Enciclopedia equivocada en preguntas en inglés",
+            "status": "fixed",
+            "desc": "Algunas preguntas en inglés acababan en la enciclopedia alemana; se rehízo la detección del idioma."
+          },
+          {
+            "title": "La autoprueba evaluaba mal",
+            "status": "fixed",
+            "desc": "Respuestas equivalentes contaban como erróneas y las negativas como correctas; la evaluación está corregida."
+          },
+          {
+            "title": "El servidor GPU seguía encendido por la noche",
+            "status": "fixed",
+            "desc": "Las pruebas largas retrasaban el apagado nocturno; ya no se programan para la tarde-noche."
+          },
+          {
+            "title": "Breve caída del DNS durante la reforma",
+            "status": "fixed",
+            "desc": "El filtro falló brevemente al activar el cifrado; resuelto, y los nuevos componentes se prueban ahora antes por separado."
           }
         ]
       },
@@ -1472,10 +1587,6 @@
             "status": "planned"
           },
           {
-            "title": "Segundo filtro DNS para actualizaciones sin cortes",
-            "status": "planned"
-          },
-          {
             "title": "Voz alemana para JARVIS",
             "status": "planned"
           },
@@ -1485,6 +1596,14 @@
           },
           {
             "title": "Calendario de la domótica en el HUD",
+            "status": "planned"
+          },
+          {
+            "title": "Voz griega y mejores traducciones al griego",
+            "status": "planned"
+          },
+          {
+            "title": "JARVIS por llamada telefónica",
             "status": "planned"
           }
         ]
@@ -1498,20 +1617,20 @@
     "metricsTitle": "Mediciones",
     "metrics": [
       {
-        "value": "94,1 %",
-        "label": "Prueba completa con 10.000 preguntas"
+        "value": "96,4 %",
+        "label": "Última prueba de calidad (muestra del catálogo de preguntas)"
       },
       {
         "value": "97,6 %",
-        "label": "Conjunto de control con 999 preguntas nuevas"
+        "label": "Conjunto de control de 999 preguntas nuevas"
       },
       {
         "value": "~1,0 s",
         "label": "Hasta el primer texto hablado"
       },
       {
-        "value": "45",
-        "label": "Comprobaciones de estado automáticas"
+        "value": "1,1 M",
+        "label": "Direcciones bloqueadas en el filtro DNS"
       },
       {
         "value": "84",

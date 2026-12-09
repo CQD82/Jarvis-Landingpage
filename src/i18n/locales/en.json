@@ -36,7 +36,7 @@
       "label": "Nodes in the cluster"
     },
     {
-      "value": "~330",
+      "value": "~340",
       "label": "Pods running"
     },
     {
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "One month in production, more than 130 new additions — all local, no cloud AI. Here is the state as of 7 December.",
+    "description": "One month in production, more than 150 new additions — all local, no cloud AI. Here is the state as of 9 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
     "comfyCaption": "Generated entirely locally: a test image from the image generation — Stable Diffusion XL on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
@@ -818,6 +818,36 @@
             "title": "New speech recognition in fallback mode",
             "status": "live",
             "desc": "A current recognition model on the CPU hears more accurately and about three times faster than the previous one."
+          },
+          {
+            "title": "Translation on request",
+            "status": "live",
+            "desc": "JARVIS translates between German, English and Greek; Greek appears in its original script in the HUD and is still being improved."
+          },
+          {
+            "title": "Chess against JARVIS",
+            "status": "live",
+            "desc": "Moves by voice, four skill levels and a 3D board with move animation in the HUD."
+          },
+          {
+            "title": "English questions in the right encyclopedia",
+            "status": "live",
+            "desc": "The language of a question is detected more reliably — even when a German title sits inside an English sentence."
+          },
+          {
+            "title": "Cross-check of the article choice",
+            "status": "live",
+            "desc": "If the encyclopedia article found does not match the term, JARVIS double-checks; ambiguous abbreviations land on the intended topic more often."
+          },
+          {
+            "title": "Even more exact calculation",
+            "status": "live",
+            "desc": "Divisors, time spans, combinations, Roman numerals and number sequences are solved by rule instead of by the language model."
+          },
+          {
+            "title": "Wake word on the wall panel",
+            "status": "wip",
+            "desc": "The tablet reacts to the wake word; the speech that follows does not arrive reliably yet."
           }
         ]
       },
@@ -878,6 +908,26 @@
             "title": "Greek sources",
             "status": "live",
             "desc": "Greek Wikipedia, Wikisource, Wikivoyage and literature are connected; JARVIS answers in translation."
+          },
+          {
+            "title": "Own news collection",
+            "status": "live",
+            "desc": "JARVIS continuously gathers reports from 14 approved sources and names the source when asked “What’s new about …?”. Reports expire after four weeks."
+          },
+          {
+            "title": "Video transcripts",
+            "status": "live",
+            "desc": "Subtitles of new videos from ten approved channels are stored as transcripts; answers name the channel and title."
+          },
+          {
+            "title": "Daily self-test",
+            "status": "live",
+            "desc": "Every day JARVIS asks itself questions from random places in the offline library, compares with the source and remembers what was wrong."
+          },
+          {
+            "title": "Retest of the failed questions",
+            "status": "done",
+            "desc": "Of 118 questions that failed in the last quality run, 98 now pass after the improvements."
           }
         ],
         "note": "Deliberately no weight training: fine-tuning teaches style, not reliable facts, and can push out what was learned. Sourced, retrievable knowledge is safer — data for a later fine-tune is still being collected."
@@ -949,6 +999,11 @@
             "title": "Separate test quota",
             "status": "live",
             "desc": "Measurement and catalogue runs no longer slow down the voice assistant."
+          },
+          {
+            "title": "Weekly error analysis",
+            "status": "live",
+            "desc": "Once a week an evaluation of failed tool calls arrives as a chat message."
           }
         ]
       },
@@ -1189,6 +1244,16 @@
             "title": "Fill-level alerts for all volumes",
             "status": "live",
             "desc": "Warning from 90 %, critical from 95 %; duplicate backups were removed."
+          },
+          {
+            "title": "New kernel on all single-board computers",
+            "status": "live",
+            "desc": "First as a trial boot, then made permanent; the previous build stays as a fallback."
+          },
+          {
+            "title": "Blocklists measured, not guessed",
+            "status": "done",
+            "desc": "20 candidate lists were evaluated against two weeks of real queries; overly aggressive lists were rejected."
           }
         ]
       },
@@ -1264,6 +1329,26 @@
             "title": "Protection against password guessing",
             "status": "live",
             "desc": "Repeated failed attempts are temporarily locked out, public endpoints are rate-limited."
+          },
+          {
+            "title": "DNS filter updated daily",
+            "status": "live",
+            "desc": "The blocklists against ads, trackers and malicious sites are now loaded daily instead of weekly."
+          },
+          {
+            "title": "Encrypted DNS queries",
+            "status": "live",
+            "desc": "The filter only sends encrypted queries to the outside; unencrypted ones are blocked."
+          },
+          {
+            "title": "No way around the filter",
+            "status": "live",
+            "desc": "Devices can no longer bypass the filter via third-party encrypted DNS services."
+          },
+          {
+            "title": "Second DNS server in testing",
+            "status": "wip",
+            "desc": "Runs alongside the current filter for comparison, with the same lists; the decision follows after the test phase."
           }
         ]
       },
@@ -1324,6 +1409,16 @@
             "title": "HUD column “Dates & plans”",
             "status": "live",
             "desc": "Calendar, shopping list, market hours, quality test and the next major economic event at a glance."
+          },
+          {
+            "title": "Cluster page on the wall panel",
+            "status": "live",
+            "desc": "Nodes, pods, GPU server, load, temperatures and 24-hour trends on a page of their own."
+          },
+          {
+            "title": "Automatic dimming",
+            "status": "live",
+            "desc": "Strongly dimmed at night, slightly during the day, briefly bright when touched — reliability is still being tuned."
           }
         ]
       },
@@ -1449,6 +1544,26 @@
             "title": "Reasoning model too slow in fallback mode",
             "status": "fixed",
             "desc": "With more memory it answers about twenty times faster."
+          },
+          {
+            "title": "Wrong encyclopedia for English questions",
+            "status": "fixed",
+            "desc": "English questions sometimes ended up in the German encyclopedia; the language detection was rebuilt."
+          },
+          {
+            "title": "Self-test graded incorrectly",
+            "status": "fixed",
+            "desc": "Equivalent answers counted as wrong, refusals as right; the grading has been corrected."
+          },
+          {
+            "title": "GPU server stayed on in the evening",
+            "status": "fixed",
+            "desc": "Long test runs held up the nightly shutdown; they are no longer scheduled into the evening."
+          },
+          {
+            "title": "Brief DNS outage during the rebuild",
+            "status": "fixed",
+            "desc": "The filter dropped out briefly when encryption was switched on; fixed, and new building blocks are now tested separately first."
           }
         ]
       },
@@ -1472,10 +1587,6 @@
             "status": "planned"
           },
           {
-            "title": "Second DNS filter for uninterrupted updates",
-            "status": "planned"
-          },
-          {
             "title": "German voice for JARVIS",
             "status": "planned"
           },
@@ -1485,6 +1596,14 @@
           },
           {
             "title": "Home-automation calendar in the HUD",
+            "status": "planned"
+          },
+          {
+            "title": "Greek voice and better Greek translations",
+            "status": "planned"
+          },
+          {
+            "title": "JARVIS by phone call",
             "status": "planned"
           }
         ]
@@ -1498,8 +1617,8 @@
     "metricsTitle": "Measurements",
     "metrics": [
       {
-        "value": "94.1 %",
-        "label": "Full test with 10,000 questions"
+        "value": "96.4 %",
+        "label": "Latest quality run (sample of the question catalogue)"
       },
       {
         "value": "97.6 %",
@@ -1510,8 +1629,8 @@
         "label": "Until the first spoken text"
       },
       {
-        "value": "45",
-        "label": "Automatic status checks"
+        "value": "1.1 M",
+        "label": "Blocked addresses in the DNS filter"
       },
       {
         "value": "84",
