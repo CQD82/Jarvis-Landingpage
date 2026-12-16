@@ -189,7 +189,7 @@
       {
         "tier": "Connaissances",
         "hardware": "Stockage local",
-        "role": "84 archives hors ligne (dont Wikipédia avec images), une base de connaissances apprenante et un métamoteur sur trois sources"
+        "role": "86 archives hors ligne (dont Wikipédia avec images), une base de connaissances apprenante et un métamoteur sur trois sources"
       },
       {
         "tier": "Cloud",
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Nouveau depuis la mise en service",
     "title": "Ce qui a été ajouté depuis le 10 novembre",
-    "description": "Un mois en production, plus de 150 nouveautés — tout en local, sans IA cloud. Voici l’état au 9 décembre.",
+    "description": "Cinq semaines en production, plus de 170 nouveautés — tout en local, sans IA cloud. Voici l’état au 16 décembre.",
     "counter": "{{live}} nouveautés sur {{total}} déjà en service — un décompte distinct, en plus des fonctions de base ci-dessus",
     "comfyCaption": "Généré entièrement en local : image de test de la génération d’images — Stable Diffusion XL sur notre propre GPU, désormais en 16 secondes environ.",
     "note": "Les autres interfaces sont protégées par une connexion à deux facteurs et ne sont volontairement pas montrées ici.",
@@ -848,6 +848,36 @@
             "title": "Mot d’éveil sur le panneau mural",
             "status": "wip",
             "desc": "La tablette réagit au mot d’éveil ; la parole qui suit n’arrive pas encore de façon fiable."
+          },
+          {
+            "title": "Personnalité",
+            "status": "live",
+            "desc": "Nouvelle attitude avec un humour pince-sans-rire et des formulations variées ; la formule d’adresse n’apparaît plus qu’en début de conversation."
+          },
+          {
+            "title": "Mémoire du jour",
+            "status": "live",
+            "desc": "JARVIS garde en vue les conversations des derniers jours et peut y revenir dans la salutation — désactivable par un seul interrupteur."
+          },
+          {
+            "title": "Ton selon la situation",
+            "status": "live",
+            "desc": "Plus bref quand cela semble pressé ; plus calme le soir ; rarement une remarque en passant."
+          },
+          {
+            "title": "Demandes groupées découpées",
+            "status": "live",
+            "desc": "Plusieurs questions dans une phrase sont séparées et traitées l’une après l’autre."
+          },
+          {
+            "title": "Budget de réflexion par question",
+            "status": "live",
+            "desc": "Le modèle de langage reçoit une limite fixe de réflexion et, si besoin, un second essai ; les réponses vides sont comptées et signalées."
+          },
+          {
+            "title": "Recherche à proximité plus précise",
+            "status": "live",
+            "desc": "« Près de … » n’est plus confondu avec « près de moi »."
           }
         ]
       },
@@ -880,7 +910,7 @@
             "desc": "Notre métamoteur interroge trois sources au lieu d’une — réponse médiane 0,64 s au lieu de jusqu’à 4 s."
           },
           {
-            "title": "Bibliothèque hors ligne de 84 archives",
+            "title": "Bibliothèque hors ligne de 86 archives",
             "status": "live",
             "desc": "Nouveautés : Wikipédia anglaise avec images, Wikipédia grecque, Wikisource, Wikivoyage, forums spécialisés, une encyclopédie médicale et des manuels."
           },
@@ -928,6 +958,31 @@
             "title": "Nouveau test des questions échouées",
             "status": "done",
             "desc": "Sur 118 questions échouées lors du dernier test qualité, 98 réussissent après les améliorations."
+          },
+          {
+            "title": "Deux nouvelles archives hors ligne",
+            "status": "live",
+            "desc": "Un manuel de physique et d’astronomie et une encyclopédie pour enfants s’ajoutent ; la bibliothèque compte désormais 86 archives."
+          },
+          {
+            "title": "Auto-test doublé",
+            "status": "live",
+            "desc": "40 questions au lieu de 20 par passage ; ce qui était faux est appris avec sa source."
+          },
+          {
+            "title": "Exercice de programmation quotidien",
+            "status": "live",
+            "desc": "JARVIS résout un exercice chaque jour, le code est vérifié automatiquement ; le résultat figure dans le rapport d’apprentissage, l’HUD et le panneau mural."
+          },
+          {
+            "title": "Apprendre sans le serveur GPU",
+            "status": "live",
+            "desc": "Serveur GPU éteint, les questions de test passent par le chemin de réponse complet sur une machine économe — échantillon : 193 sur 200 justes."
+          },
+          {
+            "title": "Mode de secours plus précis",
+            "status": "done",
+            "desc": "Sur 161 questions de calcul et d’unités échouées en mode de secours, 159 sont justes après la refonte."
           }
         ],
         "note": "Volontairement pas d’entraînement des poids : le fine-tuning enseigne le style, pas des faits fiables, et peut effacer l’acquis. Un savoir sourcé et consultable est plus sûr — les données pour un futur fine-tuning sont tout de même collectées."
@@ -1004,6 +1059,16 @@
             "title": "Analyse hebdomadaire des erreurs",
             "status": "live",
             "desc": "Une fois par semaine, un bilan des appels d’outils échoués arrive par message de chat."
+          },
+          {
+            "title": "L’agent de chat utilise les outils plus directement",
+            "status": "live",
+            "desc": "Deux outils sont proposés sans détour ; le taux de réussite au test d’outils est passé de 74 à 95 %."
+          },
+          {
+            "title": "Test de charge du quotidien",
+            "status": "done",
+            "desc": "La planification complète d’une excursion a sollicité 11 outils sur 12 ; une erreur trouvée au passage a été corrigée."
           }
         ]
       },
@@ -1084,6 +1149,11 @@
             "title": "Interface de chat mise à jour",
             "status": "live",
             "desc": "Nouvelle version avec correctifs de sécurité ; base de données sauvegardée avant, chats et modèles inchangés après."
+          },
+          {
+            "title": "Comparatif de modèles avec test d’outils",
+            "status": "done",
+            "desc": "Quatre candidats ont affronté le modèle principal ; aucun n’était meilleur, tous ont été retirés."
           }
         ]
       },
@@ -1233,7 +1303,7 @@
           {
             "title": "Bibliothèque hors ligne sur SSD rapide",
             "status": "live",
-            "desc": "Les 84 archives sont désormais locales, vérifiées par somme de contrôle et répliquées chaque jour — recherches en 0,1 à 0,5 seconde."
+            "desc": "Les 86 archives sont désormais locales, vérifiées par somme de contrôle et répliquées chaque jour — recherches en 0,1 à 0,5 seconde."
           },
           {
             "title": "Restauration testée à nouveau",
@@ -1254,6 +1324,26 @@
             "title": "Listes de blocage mesurées, pas devinées",
             "status": "done",
             "desc": "20 listes candidates ont été évaluées sur deux semaines de requêtes réelles ; les listes trop agressives ont été écartées."
+          },
+          {
+            "title": "Grand lot de mises à jour",
+            "status": "done",
+            "desc": "Système de base, serveur d’entrée, supervision, sauvegarde, service de modèles et d’autres éléments sont à jour — chaque étape déployée et mesurée séparément."
+          },
+          {
+            "title": "Redémarrage contrôlé de toutes les machines",
+            "status": "done",
+            "desc": "Chaque machine a été vidée, redémarrée et vérifiée une à une ; l’ensemble est resté accessible."
+          },
+          {
+            "title": "Mises à jour après sept jours",
+            "status": "live",
+            "desc": "Les nouvelles versions sont adoptées après sept jours d’attente au lieu de quatorze."
+          },
+          {
+            "title": "Sauvegarde de nouveau éprouvée",
+            "status": "done",
+            "desc": "Sauvegarde et restauration ont été testées sur un vrai service ; une restauration plus importante est revenue complète."
           }
         ]
       },
@@ -1349,6 +1439,11 @@
             "title": "Second serveur DNS en test",
             "status": "wip",
             "desc": "Il tourne à côté du filtre actuel pour comparaison, avec les mêmes listes ; la décision suivra la phase de test."
+          },
+          {
+            "title": "Audit de sécurité interne",
+            "status": "done",
+            "desc": "L’ensemble du système a été examiné de l’intérieur en plusieurs passes puis renforcé : séparation plus stricte des services, moins de droits pour les programmes auxiliaires, une couche de protection supplémentaire sur toutes les machines."
           }
         ]
       },
@@ -1564,6 +1659,26 @@
             "title": "Brève panne DNS pendant les travaux",
             "status": "fixed",
             "desc": "Le filtre s’est brièvement arrêté à l’activation du chiffrement ; corrigé, les nouveaux éléments sont désormais testés séparément au préalable."
+          },
+          {
+            "title": "Réponses vides après une longue réflexion",
+            "status": "fixed",
+            "desc": "Le modèle réfléchissait trop longtemps sur certaines questions ; avec le budget de réflexion, aucun des 400 appels du nouveau test n’était vide."
+          },
+          {
+            "title": "Les nouvelles archives n’étaient pas chargées",
+            "status": "fixed",
+            "desc": "Le serveur de connaissances ne prenait pas en compte les nouvelles archives ; le rechargement a été refait."
+          },
+          {
+            "title": "Des mises à jour passaient inaperçues",
+            "status": "fixed",
+            "desc": "Pour une partie des éléments, plus aucune mise à jour n’était proposée ; cause trouvée, retard rattrapé."
+          },
+          {
+            "title": "Affirmations sur le trafic sans source",
+            "status": "fixed",
+            "desc": "JARVIS donnait des informations de circulation sans source ; corrigé."
           }
         ]
       },
@@ -1605,6 +1720,10 @@
           {
             "title": "JARVIS par appel téléphonique",
             "status": "planned"
+          },
+          {
+            "title": "Rapprocher le mode de secours du fonctionnement normal",
+            "status": "planned"
           }
         ]
       }
@@ -1617,23 +1736,23 @@
     "metricsTitle": "Mesures",
     "metrics": [
       {
-        "value": "96,4 %",
-        "label": "Dernier test qualité (extrait du catalogue de questions)"
+        "value": "98,7 %",
+        "label": "Catalogue de questions avec serveur GPU"
       },
       {
-        "value": "97,6 %",
-        "label": "Jeu de contrôle de 999 nouvelles questions"
+        "value": "100 %",
+        "label": "Test qualité quotidien (193 cas)"
       },
       {
-        "value": "~1,0 s",
-        "label": "Jusqu’au premier texte prononcé"
+        "value": "< 2,7 s",
+        "label": "Temps de réponse dans 90 % des cas"
       },
       {
-        "value": "1,1 M",
-        "label": "Adresses bloquées par le filtre DNS"
+        "value": "45",
+        "label": "Contrôles d’état automatiques, tous au vert"
       },
       {
-        "value": "84",
+        "value": "86",
         "label": "Archives dans la bibliothèque hors ligne"
       }
     ]
