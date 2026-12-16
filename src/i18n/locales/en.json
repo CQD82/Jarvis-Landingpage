@@ -96,11 +96,11 @@
       },
       {
         "title": "18-node bare-metal cluster",
-        "description": "14 Raspberry Pi 5, one Raspberry Pi 4, an ODROID-H5 and a GPU workstation joined as a K3s cluster with a highly available control plane — all self-hosted, no cloud VMs. Plus a Raspberry Pi Zero 2 W as a watchdog outside Kubernetes."
+        "description": "14 Raspberry Pi 5, one Raspberry Pi 4, a mini PC and a GPU workstation joined as a K3s cluster with a highly available control plane — all self-hosted, no cloud VMs. Plus a Raspberry Pi Zero 2 W as a watchdog outside Kubernetes."
       },
       {
         "title": "Fully local AI inference",
-        "description": "Requests run across tiered hardware — from Hailo NPUs on the Pis and a CPU reserve up to an RTX 5060 Ti workstation. No model call ever leaves the house. If the GPU is asleep, a fallback mode with smaller models takes over automatically."
+        "description": "Requests run across tiered hardware — from NPU accelerators on the Pis and a CPU reserve up to the GPU workstation. No model call ever leaves the house. If the GPU is asleep, a fallback mode with smaller models takes over automatically."
       },
       {
         "title": "Vision tracker",
@@ -108,7 +108,7 @@
       },
       {
         "title": "Fact-grounded voice assistant & HUD",
-        "description": "“Hey Jarvis”: on-device wake word, speech recognition and language model on the GPU, a British voice. The first sentence is spoken after about one second on average. Knowledge questions are answered only from cited sources — 21 offline reference works and news — with an automatic cross-check, and follow-up questions are understood in context. A holographic HUD shows search results, weather, media and system status."
+        "description": "“Hey Jarvis”: on-device wake word, speech recognition and language model on the GPU, a British voice. The first sentence is spoken after about one second on average. Knowledge questions are answered only from cited sources — 86 offline archives and news — with an automatic cross-check, and follow-up questions are understood in context. A holographic HUD shows search results, weather, media and system status."
       },
       {
         "title": "Zero-trust network segmentation",
@@ -168,23 +168,23 @@
     "rows": [
       {
         "tier": "Edge / NPU",
-        "hardware": "4× Raspberry Pi 5 with Hailo-10H",
-        "role": "Last-resort tier (Qwen3 1.7B) and small models up to 4 B parameters"
+        "hardware": "4× Raspberry Pi 5 with NPU accelerator",
+        "role": "Last-resort tier with a very small language model"
       },
       {
         "tier": "CPU reserve",
-        "hardware": "ODROID-H5",
-        "role": "Fallback mode (Qwen3 4B, Qwen3.5 2B), code completion and embeddings for search"
+        "hardware": "Mini PC",
+        "role": "Fallback mode for voice, backup model for agents and learning, embeddings for search"
       },
       {
         "tier": "GPU tier",
-        "hardware": "Workstation with RTX 5060 Ti (16 GB)",
-        "role": "Voice and agents (gpt-oss 20B, 64k context), reasoning (Qwen3.6 35B), coding (Devstral Small 2, Qwen2.5-Coder), image understanding (Gemma 4) and images (FLUX.1, FLUX.2 klein, SDXL) including our own LoRA training"
+        "hardware": "Workstation with a 16 GB graphics card",
+        "role": "Voice and agents with a large context, reasoning, coding, image understanding and image generation including our own training"
       },
       {
         "tier": "Speech",
         "hardware": "GPU + CPU",
-        "role": "Whisper large-v3-turbo for speech recognition, Kokoro for speech output (Piper as reserve)"
+        "role": "Speech recognition and speech output on the GPU, with a CPU reserve for fallback mode"
       },
       {
         "tier": "Knowledge",
@@ -236,25 +236,25 @@
       "rackFull": "The server cabinet: 18 nodes, switch and UPS in a 19″ rack.",
       "rackBays": "Compute-node bays above the network switch.",
       "assembly": "Pre-assembling the node fleet before it moves into the rack.",
-      "odroid": "The ODROID-H5 — host of the CPU reserve tier.",
-      "aiHat": "Raspberry Pi AI HAT+ with a Hailo NPU for edge inference.",
+      "miniPc": "The mini PC — host of the CPU reserve tier.",
+      "aiHat": "NPU add-on board for the Raspberry Pi — for edge inference.",
       "heatsinks": "Raspberry Pi 5 16GB boards with active cooling.",
       "piZero": "The Raspberry Pi Zero 2 W — the smallest node in the cluster, running as a sensor/watchdog node.",
       "workbench": "The workbench mid-build.",
-      "rackWithZ840": "Rack overview: node bays, switch, and the GPU workstation (Z840) in the bottom slot.",
-      "odroidAssembly": "Assembling the ODROID-H5 with its passive heatsink.",
-      "aiHatBoxes": "Two Raspberry Pi AI HAT+ 2 units with a Hailo NPU, for the Raspberry Pi 5 16GB.",
+      "rackWithWorkstation": "Rack overview: node bays, switch, and the GPU workstation in the bottom slot.",
+      "miniPcAssembly": "Assembling the mini PC with its passive heatsink.",
+      "aiHatBoxes": "Two NPU add-on boards for the Raspberry Pi 5.",
       "chipMacro": "Close-up: the RP3A0-AU chip (SoC) on the Raspberry Pi Zero 2 W.",
-      "backupDrive": "WD Elements 22 TB hard drive for the Velero backups.",
+      "backupDrive": "External hard drive for the cluster backups.",
       "rackCabledFull": "The fully cabled rack with the monitor on top — every node connected.",
       "rackInteriorCabling": "Inside the rack: rails, network cabling, and the patch panel.",
       "nodeBaysCabled": "The compute nodes, each patched into the switch.",
-      "apcUps": "The APC Back-UPS Pro 900 — protects the rack during power outages.",
+      "ups": "The UPS — protects the rack during power outages.",
       "rackGlassDoor": "The server cabinet in operation — compute nodes, switch and GPU workstation behind glass.",
       "rackOpenFront": "Cabinet open: node bays on top, switch and control nodes below.",
-      "rtxBox": "The GeForce RTX 5060 Ti (16 GB) — the heart of the local AI.",
-      "z840Wd": "HP Z840 with RTX 5060 Ti and the WD Elements 22 TB drive for backups.",
-      "z840Gpu": "Inside the Z840: the RTX 5060 Ti in the workstation chassis.",
+      "gpuBox": "The 16 GB graphics card — the heart of the local AI.",
+      "workstationDrive": "The GPU workstation and the external drive for backups.",
+      "workstationGpu": "Inside the workstation: the graphics card in the chassis.",
       "hudWorkstation": "The JARVIS HUD on the kiosk display and a laptop (details pixelated).",
       "rackOpenLow": "Lower cabinet section with the watchdog node and network gear."
     }
@@ -305,11 +305,11 @@
     "items": [
       {
         "title": "The path of a voice request",
-        "body": "The wake word “Hey Jarvis” is detected right on the voice terminal. The recording goes to Whisper on the GPU (under half a second); then Home Assistant decides: simple commands such as lights, heating, time or weather are handled instantly without a language model. Everything else goes to the local language model, which can use tools — web search, Wikipedia, weather, media, routes. Kokoro speaks the answer sentence by sentence: the first sentence plays while the rest is still being synthesised. On average the first sentence can be heard after about one second."
+        "body": "The wake word “Hey Jarvis” is detected right on the voice terminal. The recording goes to speech recognition on the GPU (under half a second); then Home Assistant decides: simple commands such as lights, heating, time or weather are handled instantly without a language model. Everything else goes to the local language model, which can use tools — web search, Wikipedia, weather, media, routes. Speech output reads the answer sentence by sentence: the first sentence plays while the rest is still being synthesised. On average the first sentence can be heard after about one second."
       },
       {
         "title": "Grounded facts instead of hallucination",
-        "body": "For knowledge and news questions Jarvis does not answer from memory. It looks things up first — in 21 offline reference works from the German Wikipedia to technical documentation, in its own knowledge store or via a self-hosted meta search — and phrases the answer only from those sources. Numbers, dates and names are checked against the source; hard, multi-step questions are planned in a dedicated research loop. If there is no evidence, Jarvis says so honestly. Whatever it lacked is researched daily by a learning service — only sourced facts are kept."
+        "body": "For knowledge and news questions Jarvis does not answer from memory. It looks things up first — in 86 offline archives from the German Wikipedia to technical documentation, in its own knowledge store or via a self-hosted meta search — and phrases the answer only from those sources. Numbers, dates and names are checked against the source; hard, multi-step questions are planned in a dedicated research loop. If there is no evidence, Jarvis says so honestly. Whatever it lacked is researched daily by a learning service — only sourced facts are kept."
       },
       {
         "title": "Home automation & n8n",
@@ -327,7 +327,7 @@
     "description": "Realistic estimate per device in typical operation (idle to light load) as an indication of the order of magnitude — now complemented by real power measurement in the cluster.",
     "rows": [
       {
-        "label": "Edge nodes (Pi 5 16 GB + Hailo-10H + SSD) ×4",
+        "label": "Edge nodes (Pi 5 + NPU + SSD) ×4",
         "w": 28
       },
       {
@@ -339,11 +339,11 @@
         "w": 5
       },
       {
-        "label": "CPU reserve (ODROID-H5 + 3× NVMe)",
+        "label": "CPU reserve (mini PC + 3× NVMe)",
         "w": 15
       },
       {
-        "label": "GPU workstation HP Z840 + RTX 5060 Ti (always on, idle)",
+        "label": "GPU workstation (always on, idle)",
         "w": 95
       },
       {
@@ -351,7 +351,7 @@
         "w": 12
       },
       {
-        "label": "Backup drive (WD Elements 22 TB)",
+        "label": "Backup drive (external)",
         "w": 6
       },
       {
@@ -363,16 +363,16 @@
         "w": 10
       },
       {
-        "label": "UPS (APC Back-UPS Pro 900, self-consumption)",
+        "label": "UPS (self-consumption)",
         "w": 5
       }
     ],
     "totalLabel": "Estimated continuous load",
     "monthlyLabel": "Projected per month",
     "wolTitle": "Night shutdown & Wake-on-LAN",
-    "wolBody": "The GPU workstation (HP Z840) has the largest single draw in the cluster at over 300 W peak. It now switches itself off at night once nobody is in the room and the GPU is idle, and wakes via Wake-on-LAN — on presence or by voice. Until it is ready, JARVIS answers in fallback mode.",
+    "wolBody": "The GPU workstation has the largest single draw in the cluster at over 300 W peak. It now switches itself off at night once nobody is in the room and the GPU is idle, and wakes via Wake-on-LAN — on presence or by voice. Until it is ready, JARVIS answers in fallback mode.",
     "upsTitle": "Uninterruptible Power Supply",
-    "upsBody": "An APC Back-UPS Pro 900 rides out brief outages and voltage dips. Its own continuous draw — inverter standby plus trickle charging — is around 5 W. Next, it will shut the nodes down automatically and cleanly during longer outages.",
+    "upsBody": "A UPS rides out brief outages and voltage dips. Its own continuous draw — inverter standby plus trickle charging — is around 5 W. Next, it will shut the nodes down automatically and cleanly during longer outages.",
     "shareLabel": "Share",
     "yearlyLabel": "Extrapolated per year",
     "costLabel": "Cost at €0.30/kWh",
@@ -416,7 +416,7 @@
       "kpis": [
         "AI requests / h",
         "Tokens / s",
-        "Hailo Pis active",
+        "NPU Pis active",
         "Pods running",
         "Pod restarts 1 h",
         "Volumes healthy",
@@ -466,15 +466,15 @@
       },
       {
         "name": "Edge / NPU",
-        "role": "Four Raspberry Pi 5 with Hailo NPU for speech, vision pre-processing and intent routing."
+        "role": "Four Raspberry Pi 5 with an NPU for speech, vision pre-processing and intent routing."
       },
       {
         "name": "GPU Tier",
-        "role": "HP Z840 with RTX 5060 Ti — keeps the language model loaded during the day, first sentence after about one second; at night it sleeps and is woken via Wake-on-LAN."
+        "role": "GPU workstation — keeps the language model loaded during the day, first sentence after about one second; at night it sleeps and is woken via Wake-on-LAN."
       },
       {
         "name": "CPU Tier",
-        "role": "ODROID-H5 — embeddings, sandboxed agents and a compact fallback tier for language models."
+        "role": "Mini PC — embeddings, sandboxed agents and a compact fallback tier for language models."
       },
       {
         "name": "Utility",
@@ -623,10 +623,6 @@
         "desc": "Every Raspberry Pi runs a purpose-built kernel; runtime enforcement and threat detection are active on all 17 cluster nodes."
       },
       {
-        "title": "Presence detection",
-        "desc": "Local person detection on an NPU reports only “someone there / nobody there” — no image is stored. Greeting, display power-off and proactive announcements build on it."
-      },
-      {
         "title": "On-demand GPU tier",
         "desc": "The GPU workstation only runs when it is needed and is woken automatically on demand."
       },
@@ -657,9 +653,9 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "Five weeks in production, more than 170 new additions — all local, no cloud AI. Here is the state as of 16 December.",
+    "description": "Five weeks in production, more than 150 new additions — all local, no cloud AI. Here is the state as of 16 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
-    "comfyCaption": "Generated entirely locally: a test image from the image generation — Stable Diffusion XL on our own GPU, now in about 16 seconds.",
+    "comfyCaption": "Generated entirely locally: a test image from the image generation — a local image model on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
     "status": {
       "live": "live",
@@ -719,11 +715,6 @@
             "desc": "For multi-step questions, comparisons or explanations JARVIS plans what to look up and checks the result — in 2 to 4 seconds. For example: which river flows through Mozart’s birthplace?"
           },
           {
-            "title": "Exact arithmetic",
-            "status": "live",
-            "desc": "Calculations and unit conversions are computed exactly instead of estimated."
-          },
-          {
             "title": "Memory",
             "status": "live",
             "desc": "“Remember that …”, “forget …”, “what do you know about me?” — remembered facts feed into relevant answers, even in fallback mode."
@@ -762,16 +753,6 @@
             "title": "More precise cluster questions",
             "status": "live",
             "desc": "“How many nodes are online?” is answered straight from the cluster — including nodes that are currently not ready."
-          },
-          {
-            "title": "Much smarter fallback without GPU",
-            "status": "live",
-            "desc": "A small model on the always-on node answers, facts come straight from the encyclopedia — the fallback test is now at 99 of 99."
-          },
-          {
-            "title": "Two models in fallback mode",
-            "status": "live",
-            "desc": "Reasoning and puzzle questions go to a larger model, facts and small talk stay with the fast small one."
           },
           {
             "title": "New voice",
@@ -839,11 +820,6 @@
             "desc": "If the encyclopedia article found does not match the term, JARVIS double-checks; ambiguous abbreviations land on the intended topic more often."
           },
           {
-            "title": "Even more exact calculation",
-            "status": "live",
-            "desc": "Divisors, time spans, combinations, Roman numerals and number sequences are solved by rule instead of by the language model."
-          },
-          {
             "title": "Wake word on the wall panel",
             "status": "wip",
             "desc": "The tablet reacts to the wake word; the speech that follows does not arrive reliably yet."
@@ -884,11 +860,6 @@
         "title": "Knowledge & learning",
         "items": [
           {
-            "title": "21 offline reference works",
-            "status": "live",
-            "desc": "Besides the German Wikipedia: a dictionary, travel guides, quotations, textbooks, repair guides, Linux and developer documentation and Q&A archives. JARVIS picks the right one itself."
-          },
-          {
             "title": "Faster lookups",
             "status": "live",
             "desc": "New topics in 0.12 s on average instead of up to 2 s; infobox facts such as area, population or elevation are read too."
@@ -914,9 +885,9 @@
             "desc": "New ones include English Wikipedia with images, Greek Wikipedia, Wikisource, Wikivoyage, expert forums, a medical encyclopedia and textbooks."
           },
           {
-            "title": "Question catalogue with 5,000 questions",
+            "title": "Question catalogue with around 10,000 questions",
             "status": "live",
-            "desc": "Every night a rotating sample from 88 categories, results in the daily learning report; a long run over 2,043 questions reached 95.3 %."
+            "desc": "A rotating sample is tested regularly and the result appears in the daily learning report — most recently 98.7 % with the GPU server."
           },
           {
             "title": "Fine-tuning attempt (LoRA)",
@@ -925,7 +896,7 @@
           },
           {
             "title": "Full test across all paths",
-            "status": "live",
+            "status": "done",
             "desc": "10,000 questions by text, by voice and in fallback mode: 94.1 % correct, 96.8 % on the main path."
           },
           {
@@ -951,22 +922,12 @@
           {
             "title": "Daily self-test",
             "status": "live",
-            "desc": "Every day JARVIS asks itself questions from random places in the offline library, compares with the source and remembers what was wrong."
+            "desc": "Every day JARVIS asks itself 40 questions from random places in the offline library, compares with the source and learns what was wrong, together with its source."
           },
           {
             "title": "Retest of the failed questions",
             "status": "done",
             "desc": "Of 118 questions that failed in the last quality run, 98 now pass after the improvements."
-          },
-          {
-            "title": "Two new offline archives",
-            "status": "live",
-            "desc": "A physics and astronomy textbook and a children’s encyclopedia were added; the library now holds 86 archives."
-          },
-          {
-            "title": "Self-test doubled",
-            "status": "live",
-            "desc": "40 instead of 20 questions per run; what was wrong is learned together with its source."
           },
           {
             "title": "Daily programming task",
@@ -1075,19 +1036,19 @@
         "title": "AI & models",
         "items": [
           {
-            "title": "Model comparison with numbers",
+            "title": "Model comparisons with numbers",
             "status": "done",
-            "desc": "Newer models (Qwen3.8 27B, Gemma 4 26B, Qwen3.6 35B) were tested against the running gpt-oss 20B. Result: the current model stays — fastest and with the most passed questions."
+            "desc": "Newer models were pitted against the running main model several times, most recently four candidates in a tool test. None was better — the running model stays."
           },
           {
-            "title": "Quality test with 110 questions",
+            "title": "Daily quality test",
             "status": "live",
-            "desc": "Every night 110 questions in eight categories — from knowledge and hard questions to fallback mode and learned facts; most recently 110 of 110 with a median of 1.5 seconds."
+            "desc": "Around 190 cases: on weekday evenings with the main model, on weekend nights in fallback mode — most recently 100 %."
           },
           {
-            "title": "Model comparison (Promptfoo)",
-            "status": "live",
-            "desc": "Weekly automatic comparison of all models on German test questions."
+            "title": "Model comparison on demand (Promptfoo)",
+            "status": "ready",
+            "desc": "Comparison of all models on German test questions — no longer weekly, but run when needed."
           },
           {
             "title": "LLM tracing (Langfuse)",
@@ -1102,11 +1063,11 @@
           {
             "title": "Image generation in the chat (ComfyUI)",
             "status": "live",
-            "desc": "FLUX.1 creates images right in the chat interface, plus SDXL — fully local. Language and image model share the GPU automatically."
+            "desc": "Images are created right in the chat interface — fully local. Language and image model share the GPU automatically."
           },
           {
             "title": "Understand and edit images",
-            "desc": "Uploaded images are described by a local vision model (Gemma 4); FLUX.2 klein edits them on request — e.g. “turn it into a winter landscape”, in about 18 seconds.",
+            "desc": "A local image-understanding model describes uploaded images; a second one edits them on instruction — such as “turn this into a winter landscape”, in about 18 seconds.",
             "status": "live"
           },
           {
@@ -1116,8 +1077,8 @@
           },
           {
             "title": "Annotation (Label Studio)",
-            "status": "live",
-            "desc": "Label our own images and texts for training."
+            "status": "ready",
+            "desc": "Label your own images and texts for training — set up, and only switched on when needed."
           },
           {
             "title": "Camera analysis (Frigate)",
@@ -1148,11 +1109,6 @@
             "title": "Chat interface updated",
             "status": "live",
             "desc": "New version with security fixes; database backed up first, all chats and models unchanged afterwards."
-          },
-          {
-            "title": "Model comparison with a tool test",
-            "status": "done",
-            "desc": "Four candidates competed against the main model; none was better, and all were removed again."
           }
         ]
       },
@@ -1211,7 +1167,7 @@
           },
           {
             "title": "Automated maintenance",
-            "desc": "A weekly job checks for new versions of the reference works — with checksum and a 14-day waiting period — and flags due maintenance steps; results appear in the weekly report.",
+            "desc": "A weekly job checks for new versions of the reference works — with checksum and a 7-day waiting period — and flags due maintenance steps; results appear in the weekly report.",
             "status": "live"
           },
           {
@@ -1270,11 +1226,6 @@
             "desc": "The low-power watchdog node can switch the GPU server on via Wake-on-LAN when needed."
           },
           {
-            "title": "Rolling updates",
-            "status": "live",
-            "desc": "All nodes updated one after another; a bot keeps containers and charts current after a 14-day waiting period."
-          },
-          {
             "title": "Database updates without downtime",
             "status": "live",
             "desc": "New PostgreSQL version with security fixes; updates via switchover instead of restart."
@@ -1305,19 +1256,9 @@
             "desc": "The 86 archives now live locally, checksum-verified and mirrored daily — encyclopedia lookups in 0.1–0.5 seconds."
           },
           {
-            "title": "Restore tested again",
-            "status": "live",
-            "desc": "All nodes were restarted one after another; restoring the cluster database and a complete service succeeded."
-          },
-          {
             "title": "Fill-level alerts for all volumes",
             "status": "live",
             "desc": "Warning from 90 %, critical from 95 %; duplicate backups were removed."
-          },
-          {
-            "title": "New kernel on all single-board computers",
-            "status": "live",
-            "desc": "First as a trial boot, then made permanent; the previous build stays as a fallback."
           },
           {
             "title": "Blocklists measured, not guessed",
@@ -1357,7 +1298,7 @@
           {
             "title": "Single sign-on with two factors",
             "status": "live",
-            "desc": "Documents, photos and LLM tracing are only reachable through the central sign-in with a second factor."
+            "desc": "Documents and LLM tracing are only reachable through the central sign-in with a second factor."
           },
           {
             "title": "Password manager (Vaultwarden)",
@@ -1380,11 +1321,6 @@
             "desc": "Scans and invoices stored searchable with OCR."
           },
           {
-            "title": "Photo library (Immich)",
-            "status": "live",
-            "desc": "Our own alternative to cloud photo services with face recognition and search — all local."
-          },
-          {
             "title": "Switch hardened",
             "desc": "Protection against cable loops and broadcast storms — without ever cutting the internet connection.",
             "status": "live"
@@ -1397,7 +1333,7 @@
           {
             "title": "Ad and tracking filter for the whole home network",
             "status": "live",
-            "desc": "Our own DNS filter now protects every device in the house and blocks about 1.4 million ad, tracking and malware domains instead of 76,000."
+            "desc": "Our own DNS filter protects every device in the house, blocks more than a million ad, tracking and malicious addresses and reloads its blocklists daily."
           },
           {
             "title": "Vulnerability scanner also checks own images",
@@ -1420,19 +1356,9 @@
             "desc": "Repeated failed attempts are temporarily locked out, public endpoints are rate-limited."
           },
           {
-            "title": "DNS filter updated daily",
-            "status": "live",
-            "desc": "The blocklists against ads, trackers and malicious sites are now loaded daily instead of weekly."
-          },
-          {
             "title": "Encrypted DNS queries",
             "status": "live",
-            "desc": "The filter only sends encrypted queries to the outside; unencrypted ones are blocked."
-          },
-          {
-            "title": "No way around the filter",
-            "status": "live",
-            "desc": "Devices can no longer bypass the filter via third-party encrypted DNS services."
+            "desc": "The filter only sends encrypted queries to the outside; devices cannot bypass it via third-party DNS services."
           },
           {
             "title": "Second DNS server in testing",
@@ -1482,7 +1408,7 @@
           {
             "title": "Wall panel in HUD style",
             "status": "live",
-            "desc": "Wall-mounted tablet with every switchable device; fonts are served locally."
+            "desc": "A tablet on the wall with all switchable devices, a cluster page of its own and automatic dimming — its reliability is still being tuned."
           },
           {
             "title": "Turn on TVs by voice",
@@ -1503,16 +1429,6 @@
             "title": "HUD column “Dates & plans”",
             "status": "live",
             "desc": "Calendar, shopping list, market hours, quality test and the next major economic event at a glance."
-          },
-          {
-            "title": "Cluster page on the wall panel",
-            "status": "live",
-            "desc": "Nodes, pods, GPU server, load, temperatures and 24-hour trends on a page of their own."
-          },
-          {
-            "title": "Automatic dimming",
-            "status": "live",
-            "desc": "Strongly dimmed at night, slightly during the day, briefly bright when touched — reliability is still being tuned."
           },
           {
             "title": "Vision tracker finished",
@@ -1711,10 +1627,6 @@
           },
           {
             "title": "External reachability check from outside the home network",
-            "status": "planned"
-          },
-          {
-            "title": "Home-automation calendar in the HUD",
             "status": "planned"
           },
           {

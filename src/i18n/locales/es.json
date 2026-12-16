@@ -96,11 +96,11 @@
       },
       {
         "title": "Clúster bare-metal de 18 nodos",
-        "description": "14 Raspberry Pi 5, una Raspberry Pi 4, un ODROID-H5 y una estación GPU unidos en un clúster K3s con plano de control de alta disponibilidad — todo autoalojado, sin VM en la nube. Además, una Raspberry Pi Zero 2 W como watchdog fuera de Kubernetes."
+        "description": "14 Raspberry Pi 5, una Raspberry Pi 4, un mini-PC y una estación GPU unidos en un clúster K3s con plano de control de alta disponibilidad — todo autoalojado, sin VM en la nube. Además, una Raspberry Pi Zero 2 W como watchdog fuera de Kubernetes."
       },
       {
         "title": "Inferencia de IA totalmente local",
-        "description": "Las peticiones recorren niveles de hardware escalonados — desde NPU Hailo en las Pi y una reserva de CPU hasta una estación con RTX 5060 Ti. Ninguna llamada a un modelo sale de casa. Si la GPU está en reposo, un modo de emergencia con modelos más pequeños toma el relevo automáticamente."
+        "description": "Las peticiones recorren niveles de hardware escalonados — desde aceleradores NPU en las Pi y una reserva de CPU hasta la estación GPU. Ninguna llamada a un modelo sale de casa. Si la GPU está en reposo, un modo de emergencia con modelos más pequeños toma el relevo automáticamente."
       },
       {
         "title": "Rastreador visual",
@@ -108,7 +108,7 @@
       },
       {
         "title": "Asistente de voz basado en fuentes y HUD",
-        "description": "«Hey Jarvis»: palabra de activación en el dispositivo, reconocimiento de voz y modelo de lenguaje en la GPU, voz británica. De media pronuncia la primera frase en un segundo aproximadamente. Las preguntas de conocimiento solo se responden a partir de fuentes —21 obras de consulta sin conexión y noticias— con verificación automática, y entiende las preguntas de seguimiento en contexto. Un HUD holográfico muestra resultados, tiempo, medios y estado del sistema."
+        "description": "«Hey Jarvis»: palabra de activación en el dispositivo, reconocimiento de voz y modelo de lenguaje en la GPU, voz británica. De media pronuncia la primera frase en un segundo aproximadamente. Las preguntas de conocimiento solo se responden a partir de fuentes —86 archivos sin conexión y noticias— con verificación automática, y entiende las preguntas de seguimiento en contexto. Un HUD holográfico muestra resultados, tiempo, medios y estado del sistema."
       },
       {
         "title": "Segmentación de red zero trust",
@@ -168,23 +168,23 @@
     "rows": [
       {
         "tier": "Edge / NPU",
-        "hardware": "4× Raspberry Pi 5 con Hailo-10H",
-        "role": "Nivel de última reserva (Qwen3 1.7B) y modelos pequeños de hasta 4 B parámetros"
+        "hardware": "4× Raspberry Pi 5 con acelerador NPU",
+        "role": "Nivel de última reserva con un modelo de lenguaje muy pequeño"
       },
       {
         "tier": "Reserva CPU",
-        "hardware": "ODROID-H5",
-        "role": "Modo de emergencia (Qwen3 4B, Qwen3.5 2B), autocompletado de código y embeddings para la búsqueda"
+        "hardware": "Mini-PC",
+        "role": "Modo de emergencia para la voz, modelo de respaldo para agentes y aprendizaje, embeddings para la búsqueda"
       },
       {
         "tier": "Nivel GPU",
-        "hardware": "Estación con RTX 5060 Ti (16 GB)",
-        "role": "Voz y agentes (gpt-oss 20B, contexto de 64k), razonamiento (Qwen3.6 35B), programación (Devstral Small 2, Qwen2.5-Coder), comprensión de imágenes (Gemma 4) e imágenes (FLUX.1, FLUX.2 klein, SDXL), con entrenamiento LoRA propio"
+        "hardware": "Estación con tarjeta gráfica de 16 GB",
+        "role": "Voz y agentes con contexto amplio, razonamiento, programación, comprensión y generación de imágenes, con entrenamiento propio"
       },
       {
         "tier": "Voz",
         "hardware": "GPU + CPU",
-        "role": "Whisper large-v3-turbo para el reconocimiento de voz, Kokoro para la síntesis (Piper de reserva)"
+        "role": "Reconocimiento y síntesis de voz en la GPU, con reserva en la CPU para el modo de emergencia"
       },
       {
         "tier": "Conocimiento",
@@ -236,25 +236,25 @@
       "rackFull": "El armario de servidores: 18 nodos, switch y SAI en un rack de 19″.",
       "rackBays": "Bahías de los nodos de cómputo sobre el switch de red.",
       "assembly": "Preensamblaje de la flota de nodos antes de instalarla en el rack.",
-      "odroid": "El ODROID-H5 — soporte de la reserva de CPU.",
-      "aiHat": "Raspberry Pi AI HAT+ con NPU Hailo para inferencia en el borde.",
+      "miniPc": "El mini-PC — soporte de la reserva de CPU.",
+      "aiHat": "Módulo NPU para la Raspberry Pi, para inferencia en el borde.",
       "heatsinks": "Raspberry Pi 5 de 16 GB con refrigeración activa.",
       "piZero": "El Raspberry Pi Zero 2 W — el nodo más pequeño del clúster, en funciones de nodo sensor/watchdog.",
       "workbench": "La mesa de trabajo durante el montaje.",
-      "rackWithZ840": "Vista general del rack: bahías de nodos, switch y la estación GPU (Z840) en la ranura inferior.",
-      "odroidAssembly": "Montaje del ODROID-H5 con su disipador pasivo.",
-      "aiHatBoxes": "Dos Raspberry Pi AI HAT+ 2 con NPU Hailo, para el Raspberry Pi 5 de 16 GB.",
+      "rackWithWorkstation": "Vista general del rack: bahías de nodos, switch y la estación GPU en la ranura inferior.",
+      "miniPcAssembly": "Montaje del mini-PC con su disipador pasivo.",
+      "aiHatBoxes": "Dos módulos NPU para la Raspberry Pi 5.",
       "chipMacro": "Primer plano: el chip RP3A0-AU (SoC) del Raspberry Pi Zero 2 W.",
-      "backupDrive": "Disco duro WD Elements de 22 TB para las copias de seguridad de Velero.",
+      "backupDrive": "Disco duro externo para las copias de seguridad del clúster.",
       "rackCabledFull": "El rack totalmente cableado con el monitor encima — todos los nodos conectados.",
       "rackInteriorCabling": "Vista interior del rack: guías, cableado de red y el panel de parcheo.",
       "nodeBaysCabled": "Los nodos de cómputo, cada uno conectado al switch mediante un cable de parcheo.",
-      "apcUps": "El APC Back-UPS Pro 900 protege el rack ante cortes de luz.",
+      "ups": "El SAI protege el rack ante cortes de luz.",
       "rackGlassDoor": "El armario de servidores en funcionamiento: nodos de cómputo, switch y estación GPU tras el cristal.",
       "rackOpenFront": "Armario abierto: arriba las bahías de nodos, debajo el switch y los nodos de control.",
-      "rtxBox": "La GeForce RTX 5060 Ti (16 GB), el corazón de la IA local.",
-      "z840Wd": "HP Z840 con RTX 5060 Ti y el disco WD Elements de 22 TB para las copias.",
-      "z840Gpu": "Dentro de la Z840: la RTX 5060 Ti en el chasis de la estación.",
+      "gpuBox": "La tarjeta gráfica de 16 GB, el corazón de la IA local.",
+      "workstationDrive": "La estación GPU y el disco externo para las copias.",
+      "workstationGpu": "Dentro de la estación: la tarjeta gráfica en el chasis.",
       "hudWorkstation": "El HUD de JARVIS en la pantalla kiosco y un portátil (detalles pixelados).",
       "rackOpenLow": "Parte inferior del armario con el nodo vigilante y la red."
     }
@@ -305,11 +305,11 @@
     "items": [
       {
         "title": "El recorrido de una petición de voz",
-        "body": "La palabra «Hey Jarvis» se detecta directamente en el terminal de voz. La grabación va a Whisper en la GPU (menos de medio segundo) y Home Assistant decide: las órdenes sencillas — luz, calefacción, hora o tiempo — se resuelven al instante sin modelo de lenguaje. El resto va al modelo local, que puede usar herramientas: búsqueda web, Wikipedia, tiempo, medios, rutas. Kokoro pronuncia la respuesta frase a frase: la primera suena mientras el resto aún se calcula. De media, la primera frase se oye al cabo de un segundo aproximadamente."
+        "body": "La palabra «Hey Jarvis» se detecta directamente en el terminal de voz. La grabación va al reconocimiento de voz en la GPU (menos de medio segundo) y Home Assistant decide: las órdenes sencillas — luz, calefacción, hora o tiempo — se resuelven al instante sin modelo de lenguaje. El resto va al modelo local, que puede usar herramientas: búsqueda web, Wikipedia, tiempo, medios, rutas. La síntesis de voz pronuncia la respuesta frase a frase: la primera suena mientras el resto aún se calcula. De media, la primera frase se oye al cabo de un segundo aproximadamente."
       },
       {
         "title": "Hechos verificados en lugar de alucinaciones",
-        "body": "En las preguntas de conocimiento y actualidad, Jarvis no responde de memoria. Primero consulta —en 21 obras de consulta sin conexión, desde la Wikipedia alemana hasta documentación técnica, en su propio almacén de conocimiento o mediante un metabuscador autoalojado— y formula la respuesta solo a partir de esas fuentes. Cifras, fechas y nombres se comprueban con la fuente; las preguntas difíciles de varios pasos pasan por un bucle de investigación propio. Si no hay pruebas, Jarvis lo dice con honestidad. Lo que le faltaba lo investiga cada día un servicio de aprendizaje, y solo se conserva lo que tiene fuente."
+        "body": "En las preguntas de conocimiento y actualidad, Jarvis no responde de memoria. Primero consulta —en 86 archivos sin conexión, desde la Wikipedia alemana hasta documentación técnica, en su propio almacén de conocimiento o mediante un metabuscador autoalojado— y formula la respuesta solo a partir de esas fuentes. Cifras, fechas y nombres se comprueban con la fuente; las preguntas difíciles de varios pasos pasan por un bucle de investigación propio. Si no hay pruebas, Jarvis lo dice con honestidad. Lo que le faltaba lo investiga cada día un servicio de aprendizaje, y solo se conserva lo que tiene fuente."
       },
       {
         "title": "Domótica y n8n",
@@ -327,7 +327,7 @@
     "description": "Estimación realista por dispositivo en funcionamiento típico (reposo a carga ligera) como orden de magnitud, ahora complementada con una medición real del consumo en el clúster.",
     "rows": [
       {
-        "label": "Nodos edge (Pi 5 16 GB + Hailo-10H + SSD) ×4",
+        "label": "Nodos edge (Pi 5 + NPU + SSD) ×4",
         "w": 28
       },
       {
@@ -339,11 +339,11 @@
         "w": 5
       },
       {
-        "label": "Reserva CPU (ODROID-H5 + 3× NVMe)",
+        "label": "Reserva CPU (mini-PC + 3× NVMe)",
         "w": 15
       },
       {
-        "label": "Estación GPU HP Z840 + RTX 5060 Ti (siempre encendida, en reposo)",
+        "label": "Estación GPU (siempre encendida, en reposo)",
         "w": 95
       },
       {
@@ -351,7 +351,7 @@
         "w": 12
       },
       {
-        "label": "Disco de copia (WD Elements 22 TB)",
+        "label": "Disco de copia (externo)",
         "w": 6
       },
       {
@@ -363,16 +363,16 @@
         "w": 10
       },
       {
-        "label": "SAI (APC Back-UPS Pro 900, autoconsumo)",
+        "label": "SAI (autoconsumo)",
         "w": 5
       }
     ],
     "totalLabel": "Carga continua estimada",
     "monthlyLabel": "Proyección mensual",
     "wolTitle": "Apagado nocturno y Wake-on-LAN",
-    "wolBody": "La estación GPU (HP Z840) es el mayor consumidor individual del clúster, con más de 300 W en pico. Ahora se apaga sola por la noche cuando no hay nadie en la sala y la GPU está en reposo, y se despierta por Wake-on-LAN, al detectar presencia o por voz. Mientras tanto, JARVIS responde en modo de emergencia.",
+    "wolBody": "La estación GPU es el mayor consumidor individual del clúster, con más de 300 W en pico. Ahora se apaga sola por la noche cuando no hay nadie en la sala y la GPU está en reposo, y se despierta por Wake-on-LAN, al detectar presencia o por voz. Mientras tanto, JARVIS responde en modo de emergencia.",
     "upsTitle": "Sistema de alimentación ininterrumpida",
-    "upsBody": "Un APC Back-UPS Pro 900 absorbe cortes breves y oscilaciones de tensión. Su propio consumo continuo, entre la espera del inversor y la carga de mantenimiento, ronda los 5 W. El siguiente paso es que apague los nodos de forma automática y controlada en cortes largos.",
+    "upsBody": "Un SAI absorbe cortes breves y oscilaciones de tensión. Su propio consumo continuo, entre la espera del inversor y la carga de mantenimiento, ronda los 5 W. El siguiente paso es que apague los nodos de forma automática y controlada en cortes largos.",
     "shareLabel": "Cuota",
     "yearlyLabel": "Extrapolado por año",
     "costLabel": "Coste a 0,30 €/kWh",
@@ -416,7 +416,7 @@
       "kpis": [
         "Consultas IA / h",
         "Tokens / s",
-        "Pis Hailo activos",
+        "Pis NPU activos",
         "Pods en ejecución",
         "Reinicios 1 h",
         "Volúmenes sanos",
@@ -466,15 +466,15 @@
       },
       {
         "name": "Edge / NPU",
-        "role": "Cuatro Raspberry Pi 5 con NPU Hailo para voz, preprocesado de visión y enrutado de intenciones."
+        "role": "Cuatro Raspberry Pi 5 con NPU para voz, preprocesado de visión y enrutado de intenciones."
       },
       {
         "name": "Nivel GPU",
-        "role": "HP Z840 con RTX 5060 Ti: mantiene el modelo de lenguaje cargado durante el día, primera frase en un segundo aproximadamente; por la noche duerme y se despierta por Wake-on-LAN."
+        "role": "Estación GPU: mantiene el modelo de lenguaje cargado durante el día, primera frase en un segundo aproximadamente; por la noche duerme y se despierta por Wake-on-LAN."
       },
       {
         "name": "Nivel CPU",
-        "role": "ODROID-H5 — embeddings, agentes en sandbox y un nivel de reserva compacto para modelos de lenguaje."
+        "role": "Mini-PC — embeddings, agentes en sandbox y un nivel de reserva compacto para modelos de lenguaje."
       },
       {
         "name": "Utilidad",
@@ -623,10 +623,6 @@
         "desc": "Todas las Raspberry Pi usan un kernel compilado a medida; el control en tiempo de ejecución y la detección de amenazas están activos en los 17 nodos del clúster."
       },
       {
-        "title": "Detección de presencia",
-        "desc": "La detección local de personas en una NPU solo indica «hay alguien / no hay nadie»; no se guarda ninguna imagen. El saludo, el apagado de la pantalla y los avisos proactivos se basan en ella."
-      },
-      {
         "title": "Nivel GPU bajo demanda",
         "desc": "La estación GPU solo funciona cuando hace falta y se despierta automáticamente."
       },
@@ -657,9 +653,9 @@
   "updates": {
     "eyebrow": "Novedades desde la puesta en marcha",
     "title": "Lo que se ha añadido desde el 10 de noviembre",
-    "description": "Cinco semanas en producción, más de 170 novedades: todo local, sin IA en la nube. Este es el estado a 16 de diciembre.",
+    "description": "Cinco semanas en producción, más de 150 novedades: todo local, sin IA en la nube. Este es el estado a 16 de diciembre.",
     "counter": "{{live}} de {{total}} novedades ya en marcha: un recuento aparte, además de las funciones básicas de arriba",
-    "comfyCaption": "Generada completamente en local: imagen de prueba de la generación de imágenes — Stable Diffusion XL en nuestra propia GPU, ahora en unos 16 segundos.",
+    "comfyCaption": "Generada completamente en local: imagen de prueba de la generación de imágenes — un modelo de imágenes local en nuestra propia GPU, ahora en unos 16 segundos.",
     "note": "Otras interfaces están protegidas con inicio de sesión de doble factor y no se muestran aquí a propósito.",
     "status": {
       "live": "activo",
@@ -719,11 +715,6 @@
             "desc": "En preguntas de varios pasos, comparaciones o explicaciones, JARVIS planifica qué consultar y comprueba el resultado, en 2 a 4 segundos. Por ejemplo: ¿qué río atraviesa la ciudad natal de Mozart?"
           },
           {
-            "title": "Cálculo exacto",
-            "status": "live",
-            "desc": "Los cálculos y conversiones se hacen de forma exacta, no estimada."
-          },
-          {
             "title": "Memoria",
             "status": "live",
             "desc": "«Recuerda que…», «olvida…», «¿qué sabes de mí?»: lo recordado se usa en las respuestas pertinentes, también en modo de emergencia."
@@ -762,16 +753,6 @@
             "title": "Preguntas del clúster más precisas",
             "status": "live",
             "desc": "«¿Cuántos nodos están en línea?» se responde directamente desde el clúster, incluidos los nodos que aún no están listos."
-          },
-          {
-            "title": "Modo de emergencia sin GPU mucho más listo",
-            "status": "live",
-            "desc": "Un modelo pequeño en el nodo permanente responde y los datos salen directamente de la enciclopedia: la prueba llega a 99 de 99."
-          },
-          {
-            "title": "Dos modelos en modo de emergencia",
-            "status": "live",
-            "desc": "Las preguntas de razonamiento y acertijos van a un modelo mayor; datos y charla se quedan en el pequeño y rápido."
           },
           {
             "title": "Nueva voz",
@@ -839,11 +820,6 @@
             "desc": "Si el artículo encontrado no encaja con el término buscado, JARVIS vuelve a comprobarlo; las abreviaturas ambiguas llegan más a menudo al tema deseado."
           },
           {
-            "title": "Aún más cálculo exacto",
-            "status": "live",
-            "desc": "Divisores, intervalos de tiempo, combinaciones, números romanos y series numéricas se resuelven por regla en lugar de con el modelo de lenguaje."
-          },
-          {
             "title": "Palabra de activación en el panel de pared",
             "status": "wip",
             "desc": "La tableta reacciona a la palabra de activación; la voz posterior todavía no llega de forma fiable."
@@ -884,11 +860,6 @@
         "title": "Conocimiento y aprendizaje",
         "items": [
           {
-            "title": "21 obras de consulta sin conexión",
-            "status": "live",
-            "desc": "Además de la Wikipedia alemana: diccionario, guías de viaje, citas, libros de texto, guías de reparación, documentación de Linux y para desarrolladores y archivos de preguntas y respuestas. JARVIS elige la obra adecuada."
-          },
-          {
             "title": "Consultas más rápidas",
             "status": "live",
             "desc": "Temas nuevos en 0,12 s de media en lugar de hasta 2 s; también lee fichas como superficie, población o altitud."
@@ -914,9 +885,9 @@
             "desc": "Novedades: Wikipedia en inglés con imágenes, Wikipedia en griego, Wikisource, Wikivoyage, foros especializados, una enciclopedia médica y libros de texto."
           },
           {
-            "title": "Catálogo de 5.000 preguntas",
+            "title": "Catálogo de unas 10.000 preguntas",
             "status": "live",
-            "desc": "Cada noche una muestra rotativa de 88 categorías, con resultado en el informe diario; una prueba larga con 2.043 preguntas alcanzó el 95,3 %."
+            "desc": "Se prueba regularmente una muestra rotatoria y el resultado aparece en el informe de aprendizaje diario; últimamente, 98,7 % con el servidor GPU."
           },
           {
             "title": "Intento de ajuste fino (LoRA)",
@@ -925,7 +896,7 @@
           },
           {
             "title": "Prueba completa por todas las vías",
-            "status": "live",
+            "status": "done",
             "desc": "10.000 preguntas por texto, por voz y en modo de emergencia: 94,1 % de aciertos, 96,8 % en la vía principal."
           },
           {
@@ -951,22 +922,12 @@
           {
             "title": "Autoprueba diaria",
             "status": "live",
-            "desc": "Cada día JARVIS se hace preguntas de lugares aleatorios de la biblioteca sin conexión, compara con la fuente y recuerda lo que falló."
+            "desc": "Cada día JARVIS se hace 40 preguntas de lugares aleatorios de la biblioteca sin conexión, compara con la fuente y aprende, con su fuente, lo que falló."
           },
           {
             "title": "Repetición de las preguntas falladas",
             "status": "done",
             "desc": "De 118 preguntas que fallaron en la última prueba de calidad, 98 se superan tras las mejoras."
-          },
-          {
-            "title": "Dos nuevos archivos sin conexión",
-            "status": "live",
-            "desc": "Se añadieron un manual de física y astronomía y una enciclopedia infantil; la biblioteca cuenta ahora con 86 archivos."
-          },
-          {
-            "title": "Autoprueba duplicada",
-            "status": "live",
-            "desc": "40 preguntas en lugar de 20 por ejecución; lo que falló se aprende con su fuente."
           },
           {
             "title": "Tarea diaria de programación",
@@ -1075,19 +1036,19 @@
         "title": "IA y modelos",
         "items": [
           {
-            "title": "Comparativa de modelos con cifras",
+            "title": "Comparativas de modelos con cifras",
             "status": "done",
-            "desc": "Modelos más recientes (Qwen3.8 27B, Gemma 4 26B, Qwen3.6 35B) se midieron frente al gpt-oss 20B en uso. Resultado: el modelo actual se queda, por ser el más rápido y el que más preguntas supera."
+            "desc": "En varias ocasiones modelos más recientes compitieron con el modelo principal en servicio, la última vez cuatro candidatos en una prueba de herramientas. Ninguno fue mejor: el modelo en servicio se queda."
           },
           {
-            "title": "Prueba de calidad con 110 preguntas",
+            "title": "Prueba de calidad diaria",
             "status": "live",
-            "desc": "Cada noche 110 preguntas en ocho categorías, del conocimiento y las preguntas difíciles al modo de emergencia y lo aprendido; la última vez, 110 de 110 con una mediana de 1,5 segundos."
+            "desc": "Unos 190 casos: entre semana por la tarde con el modelo principal, el fin de semana de noche en modo de emergencia; últimamente, 100 %."
           },
           {
-            "title": "Comparativa de modelos (Promptfoo)",
-            "status": "live",
-            "desc": "Comparación semanal y automática de todos los modelos con preguntas en alemán."
+            "title": "Comparativa de modelos a demanda (Promptfoo)",
+            "status": "ready",
+            "desc": "Comparación de todos los modelos con preguntas de prueba en alemán; ya no es semanal, se ejecuta cuando hace falta."
           },
           {
             "title": "Trazas de LLM (Langfuse)",
@@ -1102,11 +1063,11 @@
           {
             "title": "Generación de imágenes en el chat (ComfyUI)",
             "status": "live",
-            "desc": "FLUX.1 crea imágenes directamente en la interfaz del chat, además de SDXL, todo en local. Los modelos de lenguaje e imagen comparten la GPU automáticamente."
+            "desc": "Las imágenes se crean directamente en la interfaz de chat, completamente en local. El modelo de lenguaje y el de imágenes comparten la GPU automáticamente."
           },
           {
             "title": "Entender y editar imágenes",
-            "desc": "Las imágenes subidas las describe un modelo de visión local (Gemma 4); FLUX.2 klein las edita según la instrucción, por ejemplo «conviértela en un paisaje invernal», en unos 18 segundos.",
+            "desc": "Un modelo local de comprensión de imágenes describe las imágenes subidas; un segundo las edita según la indicación, por ejemplo «conviértela en un paisaje invernal», en unos 18 segundos.",
             "status": "live"
           },
           {
@@ -1116,8 +1077,8 @@
           },
           {
             "title": "Anotación (Label Studio)",
-            "status": "live",
-            "desc": "Etiquetar imágenes y textos propios para el entrenamiento."
+            "status": "ready",
+            "desc": "Etiquetar imágenes y textos propios para el entrenamiento; está instalado y solo se enciende cuando hace falta."
           },
           {
             "title": "Análisis de cámara (Frigate)",
@@ -1148,11 +1109,6 @@
             "title": "Interfaz de chat actualizada",
             "status": "live",
             "desc": "Nueva versión con correcciones de seguridad; base de datos copiada antes, chats y modelos intactos después."
-          },
-          {
-            "title": "Comparativa de modelos con prueba de herramientas",
-            "status": "done",
-            "desc": "Cuatro candidatos compitieron con el modelo principal; ninguno fue mejor y todos se retiraron."
           }
         ]
       },
@@ -1211,7 +1167,7 @@
           },
           {
             "title": "Mantenimiento automatizado",
-            "desc": "Una tarea semanal comprueba nuevas versiones de las obras de consulta —con suma de comprobación y 14 días de espera— y avisa de los pasos de mantenimiento pendientes; los resultados aparecen en el informe semanal.",
+            "desc": "Una tarea semanal comprueba nuevas versiones de las obras de consulta —con suma de comprobación y 7 días de espera— y avisa de los pasos de mantenimiento pendientes; los resultados aparecen en el informe semanal.",
             "status": "live"
           },
           {
@@ -1270,11 +1226,6 @@
             "desc": "El nodo vigilante de bajo consumo puede encender el servidor GPU por Wake-on-LAN cuando haga falta."
           },
           {
-            "title": "Actualizaciones escalonadas",
-            "status": "live",
-            "desc": "Todos los nodos actualizados uno tras otro; un bot mantiene contenedores y charts al día tras 14 días de espera."
-          },
-          {
             "title": "Actualizaciones de base de datos sin cortes",
             "status": "live",
             "desc": "Nueva versión de PostgreSQL con correcciones de seguridad; actualizaciones por conmutación en lugar de reinicio."
@@ -1305,19 +1256,9 @@
             "desc": "Los 86 archivos están ahora en local, verificados por suma de control y replicados a diario: consultas en 0,1–0,5 segundos."
           },
           {
-            "title": "Restauración probada de nuevo",
-            "status": "live",
-            "desc": "Todos los nodos se reiniciaron uno tras otro; la restauración de la base de datos del clúster y de un servicio completo fue correcta."
-          },
-          {
             "title": "Alertas de llenado para todos los volúmenes",
             "status": "live",
             "desc": "Aviso desde el 90 %, crítico desde el 95 %; se eliminaron copias duplicadas."
-          },
-          {
-            "title": "Nuevo kernel en todos los ordenadores de placa única",
-            "status": "live",
-            "desc": "Primero como arranque de prueba, luego definitivo; la versión anterior se conserva como respaldo."
           },
           {
             "title": "Listas de bloqueo medidas, no adivinadas",
@@ -1357,7 +1298,7 @@
           {
             "title": "Inicio de sesión único con doble factor",
             "status": "live",
-            "desc": "Documentos, fotos y trazas de LLM solo son accesibles mediante el inicio de sesión central con segundo factor."
+            "desc": "Los documentos y el registro de LLM solo son accesibles mediante el inicio de sesión central con segundo factor."
           },
           {
             "title": "Gestor de contraseñas (Vaultwarden)",
@@ -1380,11 +1321,6 @@
             "desc": "Escaneos y facturas archivados y localizables con OCR."
           },
           {
-            "title": "Fototeca (Immich)",
-            "status": "live",
-            "desc": "Alternativa propia a los servicios de fotos en la nube, con reconocimiento facial y búsqueda, todo en local."
-          },
-          {
             "title": "Switch protegido",
             "desc": "Protección frente a bucles de cable y tormentas de broadcast, sin cortar nunca la conexión a internet.",
             "status": "live"
@@ -1397,7 +1333,7 @@
           {
             "title": "Filtro de publicidad y rastreo para toda la red doméstica",
             "status": "live",
-            "desc": "Nuestro filtro DNS protege ahora todos los dispositivos de casa y bloquea unos 1,4 millones de dominios de publicidad, rastreo y malware en lugar de 76.000."
+            "desc": "Nuestro filtro DNS protege todos los dispositivos de la casa, bloquea más de un millón de direcciones de publicidad, rastreo y maliciosas y recarga sus listas a diario."
           },
           {
             "title": "El escáner de vulnerabilidades revisa también las imágenes propias",
@@ -1420,19 +1356,9 @@
             "desc": "Los intentos fallidos repetidos se bloquean temporalmente y los puntos públicos tienen límite de frecuencia."
           },
           {
-            "title": "Filtro DNS actualizado a diario",
-            "status": "live",
-            "desc": "Las listas de bloqueo contra publicidad, rastreadores y sitios maliciosos se cargan ahora a diario en lugar de semanalmente."
-          },
-          {
             "title": "Consultas DNS cifradas",
             "status": "live",
-            "desc": "El filtro solo consulta al exterior de forma cifrada; las consultas sin cifrar están bloqueadas."
-          },
-          {
-            "title": "Sin esquivar el filtro",
-            "status": "live",
-            "desc": "Los dispositivos ya no pueden saltarse el filtro mediante servicios DNS cifrados de terceros."
+            "desc": "El filtro solo consulta al exterior de forma cifrada; los dispositivos no pueden saltárselo mediante servicios DNS de terceros."
           },
           {
             "title": "Segundo servidor DNS en pruebas",
@@ -1482,7 +1408,7 @@
           {
             "title": "Panel de pared estilo HUD",
             "status": "live",
-            "desc": "Tableta en la pared con todos los dispositivos controlables; las fuentes se sirven localmente."
+            "desc": "Una tableta en la pared con todos los dispositivos controlables, una página propia del clúster y atenuación automática, cuya fiabilidad aún se está afinando."
           },
           {
             "title": "Encender los televisores por voz",
@@ -1503,16 +1429,6 @@
             "title": "Columna del HUD «Citas y planes»",
             "status": "live",
             "desc": "Calendario, lista de la compra, horario de bolsa, prueba de calidad y la próxima gran cita económica de un vistazo."
-          },
-          {
-            "title": "Página del clúster en el panel de pared",
-            "status": "live",
-            "desc": "Nodos, pods, servidor GPU, carga, temperaturas y evolución de 24 horas en una página propia."
-          },
-          {
-            "title": "Atenuación automática",
-            "status": "live",
-            "desc": "Muy atenuado de noche, ligeramente de día, brevemente brillante al usarlo; la fiabilidad aún se está afinando."
           },
           {
             "title": "Rastreador visual terminado",
@@ -1711,10 +1627,6 @@
           },
           {
             "title": "Comprobación de accesibilidad desde fuera de la red doméstica",
-            "status": "planned"
-          },
-          {
-            "title": "Calendario de la domótica en el HUD",
             "status": "planned"
           },
           {

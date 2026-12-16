@@ -18,7 +18,7 @@ const EVENTS: { tag: string; msg: string }[] = [
   { tag: "velero", msg: "nightly backup verified · restore test ok" },
   { tag: "falco", msg: "runtime scan clean · 0 alerts" },
   { tag: "renovate", msg: "opened PR: chore(deps) minor updates" },
-  { tag: "hailo", msg: "edge intent classified in 9 ms" },
+  { tag: "npu", msg: "edge intent classified in 9 ms" },
   { tag: "kured", msg: "no reboot required · kernel current" },
   { tag: "promptfoo", msg: "weekly model eval · 32/32 passed" },
   { tag: "power", msg: "cluster draw 196 W (measured)" },

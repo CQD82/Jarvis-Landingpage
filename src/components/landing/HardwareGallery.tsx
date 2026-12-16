@@ -6,47 +6,47 @@ import { Reveal } from "@/components/landing/Reveal";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 import aiHatBoxes from "@/assets/hardware/ai-hat-boxes.webp";
 import aiHatMounted from "@/assets/hardware/ai-hat-mounted.webp";
-import apcUps from "@/assets/hardware/apc-ups.webp";
-import backupDrive from "@/assets/hardware/wd-backup-drive.webp";
+import ups from "@/assets/hardware/ups.webp";
+import backupDrive from "@/assets/hardware/backup-drive.webp";
 import chipMacro from "@/assets/hardware/pi-chip-macro.webp";
 import nodeAssembly from "@/assets/hardware/node-assembly.webp";
 import nodeBaysCabled from "@/assets/hardware/node-bays-cabled.webp";
-import odroidAssembly from "@/assets/hardware/odroid-assembly.webp";
-import odroidH5Case from "@/assets/hardware/odroid-h5-case.webp";
+import miniPcAssembly from "@/assets/hardware/mini-pc-assembly.webp";
+import miniPcCase from "@/assets/hardware/mini-pc-case.webp";
 import pi5Heatsinks from "@/assets/hardware/pi5-heatsinks.webp";
 import piZero2W from "@/assets/hardware/pi-zero-2w.webp";
 import rackCabledFull from "@/assets/hardware/rack-cabled-full.webp";
 import rackInteriorCabling from "@/assets/hardware/rack-interior-cabling.webp";
 import rackNodeBays from "@/assets/hardware/rack-node-bays.webp";
-import rackWithZ840 from "@/assets/hardware/rack-with-z840.webp";
+import rackWithWorkstation from "@/assets/hardware/rack-with-workstation.webp";
 import workbenchSetup from "@/assets/hardware/workbench-setup.webp";
 import rackGlassDoor from "@/assets/hardware/rack-glass-door.webp";
 import rackOpenFront from "@/assets/hardware/rack-open-front.webp";
 import rackOpenLow from "@/assets/hardware/rack-open-low.webp";
-import z840GpuInterior from "@/assets/hardware/z840-gpu-interior.webp";
-import z840Wd from "@/assets/hardware/z840-wd-22tb.webp";
-import rtxBox from "@/assets/hardware/rtx-5060ti-box.webp";
+import workstationGpuInterior from "@/assets/hardware/workstation-gpu-interior.webp";
+import workstationDrive from "@/assets/hardware/workstation-backup-drive.webp";
+import gpuBox from "@/assets/hardware/gpu-box.webp";
 import hudWorkstation from "@/assets/hardware/hud-workstation.webp";
 
 const PHOTOS: { src: string; captionKey: string; span?: string }[] = [
   // Current state (November 2026)
   { src: rackGlassDoor, captionKey: "rackGlassDoor", span: "col-span-2 row-span-2" },
   { src: rackOpenFront, captionKey: "rackOpenFront", span: "row-span-2" },
-  { src: rtxBox, captionKey: "rtxBox" },
-  { src: z840Wd, captionKey: "z840Wd" },
-  { src: z840GpuInterior, captionKey: "z840Gpu", span: "col-span-2" },
+  { src: gpuBox, captionKey: "gpuBox" },
+  { src: workstationDrive, captionKey: "workstationDrive" },
+  { src: workstationGpuInterior, captionKey: "workstationGpu", span: "col-span-2" },
   { src: hudWorkstation, captionKey: "hudWorkstation", span: "col-span-2" },
   { src: rackOpenLow, captionKey: "rackOpenLow", span: "row-span-2" },
-  { src: rackWithZ840, captionKey: "rackWithZ840", span: "col-span-2 row-span-2" },
-  { src: apcUps, captionKey: "apcUps", span: "row-span-2" },
+  { src: rackWithWorkstation, captionKey: "rackWithWorkstation", span: "col-span-2 row-span-2" },
+  { src: ups, captionKey: "ups", span: "row-span-2" },
   // Build phase
   { src: rackCabledFull, captionKey: "rackCabledFull", span: "row-span-2" },
   { src: rackNodeBays, captionKey: "rackBays", span: "col-span-2" },
   { src: nodeAssembly, captionKey: "assembly" },
   { src: rackInteriorCabling, captionKey: "rackInteriorCabling" },
   { src: nodeBaysCabled, captionKey: "nodeBaysCabled", span: "col-span-2" },
-  { src: odroidH5Case, captionKey: "odroid", span: "col-span-2" },
-  { src: odroidAssembly, captionKey: "odroidAssembly" },
+  { src: miniPcCase, captionKey: "miniPc", span: "col-span-2" },
+  { src: miniPcAssembly, captionKey: "miniPcAssembly" },
   { src: aiHatMounted, captionKey: "aiHat" },
   { src: aiHatBoxes, captionKey: "aiHatBoxes", span: "row-span-2" },
   { src: pi5Heatsinks, captionKey: "heatsinks" },

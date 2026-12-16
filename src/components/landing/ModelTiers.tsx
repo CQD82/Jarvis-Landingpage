@@ -29,12 +29,12 @@ export function ModelTiers() {
 
       <Reveal delay={0.1}>
         <div className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-xl border border-border">
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="w-full table-fixed border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-card font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                <th className="px-5 py-3 font-medium">{headers.tier}</th>
-                <th className="px-5 py-3 font-medium">{headers.hardware}</th>
-                <th className="px-5 py-3 font-medium">{headers.role}</th>
+                <th className="w-[26%] px-3 py-3 font-medium sm:px-5">{headers.tier}</th>
+                <th className="w-[27%] px-3 py-3 font-medium sm:px-5">{headers.hardware}</th>
+                <th className="px-3 py-3 font-medium sm:px-5">{headers.role}</th>
               </tr>
             </thead>
             <tbody>
@@ -43,11 +43,11 @@ export function ModelTiers() {
                   key={i}
                   className={i % 2 === 0 ? "bg-background" : "bg-card/40"}
                 >
-                  <td className="px-5 py-4 font-display text-sm font-semibold text-primary">
+                  <td className="px-3 py-4 font-display text-[0.7rem] font-semibold break-words hyphens-auto text-primary sm:px-5 sm:text-sm">
                     {row.tier}
                   </td>
-                  <td className="px-5 py-4 text-muted-foreground">{row.hardware}</td>
-                  <td className="px-5 py-4">{row.role}</td>
+                  <td className="px-3 py-4 break-words hyphens-auto text-muted-foreground sm:px-5">{row.hardware}</td>
+                  <td className="px-3 py-4 break-words hyphens-auto sm:px-5">{row.role}</td>
                 </tr>
               ))}
             </tbody>
