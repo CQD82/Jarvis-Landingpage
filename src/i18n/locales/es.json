@@ -103,8 +103,8 @@
         "description": "Las peticiones recorren niveles de hardware escalonados — desde NPU Hailo en las Pi y una reserva de CPU hasta una estación con RTX 5060 Ti. Ninguna llamada a un modelo sale de casa. Si la GPU está en reposo, un modo de emergencia con modelos más pequeños toma el relevo automáticamente."
       },
       {
-        "title": "Rastreador visual (en parte activo)",
-        "description": "La detección de presencia ya funciona: una cámara con NPU local solo indica «hay alguien / no hay nadie» y no se guarda ninguna imagen. El siguiente paso es que la cámara siga a la persona con giro, inclinación y zoom, siempre en local."
+        "title": "Rastreador visual",
+        "description": "Una cámara con NPU local detecta si hay alguien en la sala y sigue a la persona con giro, inclinación y zoom. No se guarda ninguna imagen; todo permanece en local."
       },
       {
         "title": "Asistente de voz basado en fuentes y HUD",
@@ -631,16 +631,15 @@
         "desc": "La estación GPU solo funciona cuando hace falta y se despierta automáticamente."
       },
       {
+        "title": "Rastreador visual",
+        "desc": "La detección de presencia y el seguimiento por cámara están activos: la cámara sigue a la persona con giro, inclinación y zoom, siempre en local y sin guardar imágenes."
+      },
+      {
         "title": "Puesta en marcha",
         "desc": "En producción desde el 8 de noviembre de 2026."
       }
     ],
-    "wip": [
-      {
-        "title": "Rastreador visual",
-        "desc": "Detección de presencia activa, seguimiento por cámara en camino: la cámara seguirá a la persona con giro, inclinación y zoom, siempre en local y sin guardar imágenes."
-      }
-    ],
+    "wip": [],
     "counter": "Funciones básicas en marcha: {{done}} / {{total}}",
     "counterNote": "Se cuenta el núcleo permanente del clúster. Las novedades desde la puesta en marcha aparecen por separado más abajo.",
     "alt": {
@@ -1514,6 +1513,11 @@
             "title": "Atenuación automática",
             "status": "live",
             "desc": "Muy atenuado de noche, ligeramente de día, brevemente brillante al usarlo; la fiabilidad aún se está afinando."
+          },
+          {
+            "title": "Rastreador visual terminado",
+            "status": "live",
+            "desc": "La cámara sigue a la persona en la sala con giro, inclinación y zoom; el seguimiento se reajustó y se confirmó en el uso diario."
           }
         ]
       },

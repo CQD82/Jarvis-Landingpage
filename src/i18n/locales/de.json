@@ -103,8 +103,8 @@
         "description": "Anfragen laufen über gestaffelte Hardware-Stufen — von Hailo-NPUs an den Pis über eine CPU-Reserve bis zur RTX-5060-Ti-Workstation. Kein Modellaufruf verlässt das Haus. Schläft die GPU, übernimmt automatisch ein Notbetrieb mit kleineren Modellen."
       },
       {
-        "title": "Vision-Tracker (teilweise in Betrieb)",
-        "description": "Die Anwesenheitserkennung läuft bereits: Eine Kamera mit lokaler NPU meldet nur „jemand da / niemand da“, gespeichert wird kein Bild. Als Nächstes soll die Kamera der Person per Schwenken, Neigen und Zoom folgen — weiterhin vollständig lokal."
+        "title": "Vision-Tracker",
+        "description": "Eine Kamera mit lokaler NPU erkennt, ob jemand im Raum ist, und folgt der Person per Schwenken, Neigen und Zoom. Gespeichert wird kein Bild, alles bleibt vollständig lokal."
       },
       {
         "title": "Faktentreuer Sprachassistent & HUD",
@@ -631,16 +631,15 @@
         "desc": "Die GPU-Workstation läuft nur, wenn sie gebraucht wird, und wird bei Bedarf automatisch geweckt."
       },
       {
+        "title": "Vision-Tracker",
+        "desc": "Anwesenheitserkennung und Kameraverfolgung laufen: Die Kamera folgt der Person per Schwenken, Neigen und Zoom — vollständig lokal, ohne gespeicherte Bilder."
+      },
+      {
         "title": "Go-Live",
         "desc": "Produktivbetrieb seit dem 8. November 2026."
       }
     ],
-    "wip": [
-      {
-        "title": "Vision-Tracker",
-        "desc": "Anwesenheitserkennung aktiv, Kameraverfolgung folgt: Die Kamera soll der Person per Schwenken, Neigen und Zoom folgen — weiterhin vollständig lokal, ohne gespeicherte Bilder."
-      }
-    ],
+    "wip": [],
     "counter": "Kernfunktionen im Betrieb: {{done}} / {{total}}",
     "counterNote": "Gezählt wird der dauerhafte Kern des Clusters. Die Neuerungen seit dem Go-Live sind weiter unten separat aufgeführt.",
     "alt": {
@@ -1514,6 +1513,11 @@
             "title": "Automatisches Dimmen",
             "status": "live",
             "desc": "Nachts stark, tagsüber leicht gedimmt, bei Bedienung kurz hell — an der Zuverlässigkeit wird noch gefeilt."
+          },
+          {
+            "title": "Vision-Tracker fertig",
+            "status": "live",
+            "desc": "Die Kamera folgt der Person im Raum per Schwenken, Neigen und Zoom; die Nachführung wurde nachgestellt und im Alltag bestätigt."
           }
         ]
       },

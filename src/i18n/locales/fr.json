@@ -103,8 +103,8 @@
         "description": "Les requêtes passent par des niveaux matériels échelonnés — des NPU Hailo sur les Pi et d’une réserve CPU jusqu’à une station RTX 5060 Ti. Aucun appel de modèle ne quitte la maison. Si le GPU dort, un mode secours avec des modèles plus petits prend automatiquement le relais."
       },
       {
-        "title": "Suivi visuel (en partie actif)",
-        "description": "La détection de présence fonctionne déjà : une caméra avec NPU locale ne signale que « quelqu’un / personne », aucune image n’est enregistrée. Prochaine étape : la caméra suivra la personne par panoramique, inclinaison et zoom — toujours entièrement en local."
+        "title": "Suivi visuel",
+        "description": "Une caméra avec NPU locale détecte si quelqu’un est dans la pièce et suit la personne par panoramique, inclinaison et zoom. Aucune image n’est enregistrée, tout reste entièrement en local."
       },
       {
         "title": "Assistant vocal fondé sur des sources & HUD",
@@ -631,16 +631,15 @@
         "desc": "La station GPU ne tourne que lorsqu’elle est utile et se réveille automatiquement au besoin."
       },
       {
+        "title": "Suivi visuel",
+        "desc": "Détection de présence et suivi caméra sont actifs : la caméra suit la personne par panoramique, inclinaison et zoom — entièrement en local, sans images enregistrées."
+      },
+      {
         "title": "Mise en service",
         "desc": "En production depuis le 8 novembre 2026."
       }
     ],
-    "wip": [
-      {
-        "title": "Suivi visuel",
-        "desc": "Détection de présence active, suivi caméra à venir : la caméra suivra la personne par panoramique, inclinaison et zoom — toujours entièrement local, sans images enregistrées."
-      }
-    ],
+    "wip": [],
     "counter": "Fonctions de base en service : {{done}} / {{total}}",
     "counterNote": "Ce compteur porte sur le socle permanent du cluster. Les nouveautés depuis la mise en service sont listées séparément plus bas.",
     "alt": {
@@ -1514,6 +1513,11 @@
             "title": "Atténuation automatique",
             "status": "live",
             "desc": "Fortement atténué la nuit, légèrement le jour, brièvement lumineux à l’usage — la fiabilité est encore en cours de réglage."
+          },
+          {
+            "title": "Suivi visuel terminé",
+            "status": "live",
+            "desc": "La caméra suit la personne dans la pièce par panoramique, inclinaison et zoom ; le suivi a été réajusté et confirmé au quotidien."
           }
         ]
       },
