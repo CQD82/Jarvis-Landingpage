@@ -103,8 +103,8 @@
         "description": "Requests run across tiered hardware — from Hailo NPUs on the Pis and a CPU reserve up to an RTX 5060 Ti workstation. No model call ever leaves the house. If the GPU is asleep, a fallback mode with smaller models takes over automatically."
       },
       {
-        "title": "Vision tracker (partly live)",
-        "description": "Presence detection is already running: a camera with a local NPU reports only “someone there / nobody there”, and no image is stored. Next, the camera will follow the person with pan, tilt and zoom — still fully local."
+        "title": "Vision tracker",
+        "description": "A camera with a local NPU detects whether someone is in the room and follows the person with pan, tilt and zoom. No image is stored; everything stays fully local."
       },
       {
         "title": "Fact-grounded voice assistant & HUD",
@@ -631,16 +631,15 @@
         "desc": "The GPU workstation only runs when it is needed and is woken automatically on demand."
       },
       {
+        "title": "Vision tracker",
+        "desc": "Presence detection and camera tracking are live: the camera follows the person with pan, tilt and zoom — fully local, no images stored."
+      },
+      {
         "title": "Go-live",
         "desc": "In production since November 8, 2026."
       }
     ],
-    "wip": [
-      {
-        "title": "Vision tracker",
-        "desc": "Presence detection is live, camera tracking comes next: the camera will follow the person with pan, tilt and zoom — still fully local, no images stored."
-      }
-    ],
+    "wip": [],
     "counter": "Core functions in production: {{done}} / {{total}}",
     "counterNote": "This counts the permanent core of the cluster. Features added since go-live are listed separately further down.",
     "alt": {
@@ -1514,6 +1513,11 @@
             "title": "Automatic dimming",
             "status": "live",
             "desc": "Strongly dimmed at night, slightly during the day, briefly bright when touched — reliability is still being tuned."
+          },
+          {
+            "title": "Vision tracker finished",
+            "status": "live",
+            "desc": "The camera follows the person in the room with pan, tilt and zoom; tracking was re-tuned and confirmed in everyday use."
           }
         ]
       },

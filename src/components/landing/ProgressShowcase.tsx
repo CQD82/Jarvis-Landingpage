@@ -93,14 +93,14 @@ export function ProgressShowcase() {
       </Reveal>
 
       {/* Status lists */}
-      <div className="mx-auto mt-10 grid max-w-6xl gap-6 lg:grid-cols-[1.7fr_1fr]">
+      <div className={`mx-auto mt-10 grid max-w-6xl gap-6 ${wip.length > 0 ? "lg:grid-cols-[1.7fr_1fr]" : ""}`}>
         <Reveal>
           <div onPointerMove={trackPointer} className="holo-card h-full rounded-2xl border border-border bg-gradient-to-br from-card via-card to-accent/60 p-6 sm:p-7">
             <h3 className="flex items-center gap-2 font-mono text-xs tracking-[0.3em] text-[var(--hud-reactor)] uppercase">
               <span className="size-2 rounded-full bg-[var(--hud-reactor)] shadow-[0_0_8px_var(--hud-reactor)]" />
               {t("progress.liveLabel")}
             </h3>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            <ul className={`mt-5 grid gap-4 sm:grid-cols-2 ${wip.length > 0 ? "" : "lg:grid-cols-3"}`}>
               {live.map((item) => (
                 <li key={item.title} className="flex gap-3">
                   <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--hud-reactor)]" aria-hidden="true" />
@@ -114,6 +114,7 @@ export function ProgressShowcase() {
           </div>
         </Reveal>
 
+        {wip.length > 0 ? (
         <Reveal delay={0.1} className="lg:self-start">
           <div onPointerMove={trackPointer} className="holo-card rounded-2xl border border-primary/30 bg-gradient-to-br from-card via-card to-accent/60 p-6 sm:p-7">
             <h3 className="flex items-center gap-2 font-mono text-xs tracking-[0.3em] text-primary uppercase">
@@ -133,6 +134,7 @@ export function ProgressShowcase() {
             </ul>
           </div>
         </Reveal>
+        ) : null}
       </div>
     </section>
   );
