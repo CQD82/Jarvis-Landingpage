@@ -32,8 +32,8 @@ export function ModelTiers() {
           <table className="w-full table-fixed border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-card font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                <th className="w-[24%] px-3 py-3 font-medium sm:px-5">{headers.tier}</th>
-                <th className="w-[28%] px-3 py-3 font-medium sm:px-5">{headers.hardware}</th>
+                <th className="w-[26%] px-3 py-3 font-medium sm:px-5">{headers.tier}</th>
+                <th className="w-[27%] px-3 py-3 font-medium sm:px-5">{headers.hardware}</th>
                 <th className="px-3 py-3 font-medium sm:px-5">{headers.role}</th>
               </tr>
             </thead>
@@ -43,10 +43,10 @@ export function ModelTiers() {
                   key={i}
                   className={i % 2 === 0 ? "bg-background" : "bg-card/40"}
                 >
-                  <td className="px-3 py-4 font-display text-sm font-semibold break-words text-primary sm:px-5">
+                  <td className="px-3 py-4 font-display text-[0.7rem] font-semibold break-words hyphens-auto text-primary sm:px-5 sm:text-sm">
                     {row.tier}
                   </td>
-                  <td className="px-3 py-4 break-words text-muted-foreground sm:px-5">{row.hardware}</td>
+                  <td className="px-3 py-4 break-words hyphens-auto text-muted-foreground sm:px-5">{row.hardware}</td>
                   <td className="px-3 py-4 break-words hyphens-auto sm:px-5">{row.role}</td>
                 </tr>
               ))}

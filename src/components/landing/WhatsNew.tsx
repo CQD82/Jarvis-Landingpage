@@ -110,7 +110,7 @@ export function WhatsNew() {
           <div className="border-glow relative overflow-hidden rounded-2xl border border-border">
             <img src={comfySample} alt={t("updates.alt.comfy")} loading="lazy" width={1024} height={1024} className="block aspect-square h-auto w-full object-cover" />
             <span aria-hidden="true" className="absolute top-3 left-3 rounded-sm bg-background/75 px-2 py-1 font-mono text-[0.6rem] tracking-widest text-primary backdrop-blur-sm">
-              LOCAL · SDXL
+              LOCAL · GPU
             </span>
           </div>
           <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t("updates.comfyCaption")}</figcaption>

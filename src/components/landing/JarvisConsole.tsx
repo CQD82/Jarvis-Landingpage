@@ -227,7 +227,7 @@ export function JarvisConsole() {
             </dl>
           </div>
           <div>
-            <div className={heading} style={{ color: GOLD }}>◇ Z840 · RTX 5060 Ti</div>
+            <div className={heading} style={{ color: GOLD }}>◇ GPU-WORKSTATION</div>
             <dl className="mt-2 space-y-1.5 text-xs">
               {[
                 ["GPU", `${tokens > 0 ? Math.round(60 + tokens / 2) : 0} %`, tokens > 0 ? 70 : 0],

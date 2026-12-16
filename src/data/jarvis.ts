@@ -43,10 +43,10 @@ export const pipelineIcons: LucideIcon[] = [Workflow, Server, GitBranch, Refresh
 export const techCategoryTools: string[][] = [
   ["FluxCD", "Forgejo", "Forgejo Actions", "Renovate", "Helm", "Kustomize", "Ansible", "SOPS + age", "kube-linter", "n8n"],
   ["K3s", "Longhorn", "Garage", "kube-vip", "Cilium LB-IPAM + L2", "Traefik", "cert-manager", "CloudNativePG", "Valkey", "Spegel", "Headlamp"],
-  ["llama.cpp", "llama-swap", "Bifrost", "Hailo-10H", "Open WebUI", "Qdrant", "SearXNG", "Apache Tika", "Docling", "Kiwix (86 Archive)", "ComfyUI", "JupyterLab", "MLflow", "Unsloth", "Label Studio", "Promptfoo", "Langfuse", "Hermes Agent", "ZeroClaw", "ai-toolkit (LoRA)"],
+  ["llama.cpp", "llama-swap", "Bifrost", "Open WebUI", "Qdrant", "SearXNG", "Apache Tika", "Docling", "Kiwix", "ComfyUI", "JupyterLab", "MLflow", "Langfuse", "Hermes Agent", "ZeroClaw"],
   ["Cilium + WireGuard", "Hubble", "Tetragon", "Kyverno", "Falco", "Trivy", "gVisor", "cosign", "Authentik", "Pi-hole + HaGeZi", "Technitium DNS (Test)", "dnsproxy", "Vaultwarden", "Stalwart + Roundcube", "Tuwunel (Matrix)", "Prosody (XMPP)", "LiveKit", "coturn"],
-  ["Home Assistant", "ESPHome-Satellit", "Wake-Word", "Whisper", "Parakeet (Notbetrieb)", "Kokoro TTS", "Piper", "Frigate", "Eclipse Mosquitto (MQTT)", "Music Assistant", "HUD"],
-  ["VictoriaMetrics", "VictoriaLogs", "Grafana", "Alloy", "Alertmanager", "Gatus", "Velero", "kured", "system-upgrade-controller", "SNMP-Exporter", "Shelly-Exporter", "ntfy", "Paperless-ngx", "Immich"],
+  ["Home Assistant", "Linux Voice Assistant", "Wake-Word", "Frigate", "Eclipse Mosquitto (MQTT)", "Music Assistant", "Jellyfin", "HUD"],
+  ["VictoriaMetrics", "VictoriaLogs", "Grafana", "Alloy", "Alertmanager", "Gatus", "Velero", "kured", "system-upgrade-controller", "SNMP-Exporter", "ntfy", "Paperless-ngx"],
 ];
 
 export const techCategoryIcons: LucideIcon[] = [
