@@ -189,7 +189,7 @@
       {
         "tier": "Wissen",
         "hardware": "Lokaler Speicher",
-        "role": "84 Offline-Archive (u. a. Wikipedia mit Bildern), lernender Wissensspeicher und eine Metasuche über drei Quellen"
+        "role": "86 Offline-Archive (u. a. Wikipedia mit Bildern), lernender Wissensspeicher und eine Metasuche über drei Quellen"
       },
       {
         "tier": "Cloud",
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "Neu seit dem Go-Live",
     "title": "Was seit dem 10. November dazugekommen ist",
-    "description": "Ein Monat Produktivbetrieb, über 150 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 9. Dezember.",
+    "description": "Fünf Wochen Produktivbetrieb, über 170 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 16. Dezember.",
     "counter": "{{live}} von {{total}} Neuerungen bereits im Betrieb — eigene Zählung, zusätzlich zu den Kernfunktionen oben",
     "comfyCaption": "Komplett lokal erzeugt: Testbild der Bildgenerierung — Stable Diffusion XL auf der eigenen GPU, inzwischen in rund 16 Sekunden.",
     "note": "Weitere Oberflächen liegen hinter einer Anmeldung mit Zwei-Faktor und werden hier bewusst nicht gezeigt.",
@@ -848,6 +848,36 @@
             "title": "Weckwort am Wandpanel",
             "status": "wip",
             "desc": "Das Tablet reagiert auf das Weckwort; die Sprache danach kommt noch nicht zuverlässig an."
+          },
+          {
+            "title": "Persönlichkeit",
+            "status": "live",
+            "desc": "Neue Grundhaltung mit trockenem Humor und abwechselnden Formulierungen; die Anrede fällt nur noch zu Beginn eines Gesprächs."
+          },
+          {
+            "title": "Tagesgedächtnis",
+            "status": "live",
+            "desc": "JARVIS behält die Gespräche der letzten Tage im Blick und kann in der Begrüßung daran anknüpfen — abschaltbar über einen einzigen Schalter."
+          },
+          {
+            "title": "Ton nach Lage",
+            "status": "live",
+            "desc": "Kürzer, wenn es eilig klingt; ruhiger am Abend; selten eine beiläufige Bemerkung."
+          },
+          {
+            "title": "Sammelanfragen in Einzelfragen",
+            "status": "live",
+            "desc": "Mehrere Fragen in einem Satz werden zerlegt und nacheinander beantwortet."
+          },
+          {
+            "title": "Denkbudget je Frage",
+            "status": "live",
+            "desc": "Das Sprachmodell bekommt eine feste Obergrenze fürs Nachdenken und notfalls einen zweiten Versuch; leere Antworten werden gezählt und gemeldet."
+          },
+          {
+            "title": "Umgebungssuche genauer",
+            "status": "live",
+            "desc": "„In der Nähe von …“ wird nicht mehr mit „in meiner Nähe“ verwechselt."
           }
         ]
       },
@@ -880,7 +910,7 @@
             "desc": "Die eigene Metasuche fragt drei Quellen statt einer ab — Antwortzeit im Median 0,64 statt bis zu 4 Sekunden."
           },
           {
-            "title": "Offline-Bibliothek mit 84 Archiven",
+            "title": "Offline-Bibliothek mit 86 Archiven",
             "status": "live",
             "desc": "Neu u. a. die englische Wikipedia mit Bildern, griechische Wikipedia, Wikisource, Wikivoyage, Fachforen, ein medizinisches Lexikon und Lehrbücher."
           },
@@ -928,6 +958,31 @@
             "title": "Nachtest der Fehlerfragen",
             "status": "done",
             "desc": "Von 118 Fragen, die im letzten Qualitätslauf scheiterten, bestehen nach den Verbesserungen 98."
+          },
+          {
+            "title": "Zwei neue Offline-Archive",
+            "status": "live",
+            "desc": "Ein Physik- und Astronomie-Lehrwerk und ein Kinderlexikon kamen dazu; die Bibliothek umfasst jetzt 86 Archive."
+          },
+          {
+            "title": "Selbsttest verdoppelt",
+            "status": "live",
+            "desc": "40 statt 20 Fragen je Lauf; was falsch war, wird mit Beleg gelernt."
+          },
+          {
+            "title": "Tägliche Programmieraufgabe",
+            "status": "live",
+            "desc": "JARVIS löst jeden Tag eine Aufgabe, der Code wird automatisch geprüft; das Ergebnis steht im Lernbericht, im HUD und am Wandpanel."
+          },
+          {
+            "title": "Lernen auch ohne GPU-Server",
+            "status": "live",
+            "desc": "Testfragen laufen bei ausgeschaltetem GPU-Server über den vollen Antwortweg auf einem sparsamen Rechner — Stichprobe: 193 von 200 richtig."
+          },
+          {
+            "title": "Notbetrieb treffsicherer",
+            "status": "done",
+            "desc": "Von 161 Rechen- und Einheitenaufgaben, die im Notbetrieb scheiterten, sind nach dem Umbau 159 richtig."
           }
         ],
         "note": "Bewusst kein Gewichtstraining: Feintuning lehrt Stil, aber keine verlässlichen Fakten und kann Gelerntes verdrängen. Nachschlagbares, belegtes Wissen ist sicherer — die Daten für ein späteres Feintuning werden trotzdem gesammelt."
@@ -1004,6 +1059,16 @@
             "title": "Wochen-Fehleranalyse",
             "status": "live",
             "desc": "Einmal pro Woche kommt eine Auswertung der fehlgeschlagenen Werkzeugaufrufe per Chat-Nachricht."
+          },
+          {
+            "title": "Chat-Agent nutzt Werkzeuge direkter",
+            "status": "live",
+            "desc": "Zwei Werkzeuge werden ohne Umweg angeboten; die Trefferquote im Werkzeugtest stieg von 74 auf 95 %."
+          },
+          {
+            "title": "Lasttest aus dem Alltag",
+            "status": "done",
+            "desc": "Eine komplette Ausflugsplanung sprach 11 von 12 Werkzeugen an; ein dabei gefundener Fehler wurde behoben."
           }
         ]
       },
@@ -1084,6 +1149,11 @@
             "title": "Chat-Oberfläche aktualisiert",
             "status": "live",
             "desc": "Neue Version mit Sicherheitskorrekturen; Datenbank vorher gesichert, alle Chats und Modelle danach unverändert."
+          },
+          {
+            "title": "Modellvergleich mit Werkzeugtest",
+            "status": "done",
+            "desc": "Vier Kandidaten traten gegen das Hauptmodell an; keiner war besser, alle wurden wieder entfernt."
           }
         ]
       },
@@ -1233,7 +1303,7 @@
           {
             "title": "Offline-Bibliothek auf schneller SSD",
             "status": "live",
-            "desc": "Die 84 Archive liegen jetzt lokal, per Prüfsumme geprüft und täglich gespiegelt — Lexikonabfragen in 0,1–0,5 Sekunden."
+            "desc": "Die 86 Archive liegen jetzt lokal, per Prüfsumme geprüft und täglich gespiegelt — Lexikonabfragen in 0,1–0,5 Sekunden."
           },
           {
             "title": "Rücksicherung erneut getestet",
@@ -1254,6 +1324,26 @@
             "title": "Blocklisten gemessen statt geraten",
             "status": "done",
             "desc": "20 Kandidatenlisten wurden gegen die echten Abfragen von zwei Wochen gerechnet; zu aggressive Listen wurden verworfen."
+          },
+          {
+            "title": "Großes Update-Paket",
+            "status": "done",
+            "desc": "Grundsystem, Eingangsserver, Überwachung, Datensicherung, Modell-Dienst und weitere Bausteine sind aktuell — jeder Schritt einzeln ausgerollt und nachgemessen."
+          },
+          {
+            "title": "Kontrollierter Neustart aller Rechner",
+            "status": "done",
+            "desc": "Jeder Rechner wurde einzeln geleert, neu gestartet und geprüft; das Gesamtsystem blieb dabei erreichbar."
+          },
+          {
+            "title": "Updates nach sieben Tagen",
+            "status": "live",
+            "desc": "Neue Fassungen werden nach sieben statt vierzehn Tagen Wartezeit übernommen."
+          },
+          {
+            "title": "Datensicherung erneut durchgespielt",
+            "status": "done",
+            "desc": "Sicherung und Wiederherstellung wurden an einem echten Dienst geprüft; eine größere Rücksicherung kam vollständig zurück."
           }
         ]
       },
@@ -1349,6 +1439,11 @@
             "title": "Zweiter DNS-Server im Test",
             "status": "wip",
             "desc": "Läuft zum Vergleich neben dem bisherigen Filter, mit denselben Listen; die Entscheidung fällt nach der Testphase."
+          },
+          {
+            "title": "Interne Sicherheitsprüfung",
+            "status": "done",
+            "desc": "Das Gesamtsystem wurde in mehreren Durchgängen von innen geprüft und danach zusätzlich abgesichert: strengere Trennung der Dienste, weniger Rechte für Hilfsprogramme, eine weitere Schutzschicht auf allen Rechnern."
           }
         ]
       },
@@ -1564,6 +1659,26 @@
             "title": "Kurzer DNS-Ausfall beim Umbau",
             "status": "fixed",
             "desc": "Beim Einschalten der Verschlüsselung fiel der Filter kurz aus; behoben, neue Bausteine werden künftig vorab getrennt getestet."
+          },
+          {
+            "title": "Leere Antworten nach langem Nachdenken",
+            "status": "fixed",
+            "desc": "Das Modell dachte bei manchen Fragen zu lange; mit dem Denkbudget war im Nachtest keiner von 400 Aufrufen mehr leer."
+          },
+          {
+            "title": "Neue Archive wurden nicht geladen",
+            "status": "fixed",
+            "desc": "Der Wissensserver übernahm neue Archive nicht; das Neuladen wurde umgebaut."
+          },
+          {
+            "title": "Updates blieben unbemerkt liegen",
+            "status": "fixed",
+            "desc": "Für einen Teil der Bausteine wurden keine Updates mehr vorgeschlagen; Ursache gefunden, Rückstand aufgeholt."
+          },
+          {
+            "title": "Unbelegte Aussagen zur Verkehrslage",
+            "status": "fixed",
+            "desc": "JARVIS nannte Verkehrsangaben ohne Quelle; behoben."
           }
         ]
       },
@@ -1605,6 +1720,10 @@
           {
             "title": "JARVIS per Telefonanruf",
             "status": "planned"
+          },
+          {
+            "title": "Notbetrieb weiter an den Hauptbetrieb heranführen",
+            "status": "planned"
           }
         ]
       }
@@ -1617,23 +1736,23 @@
     "metricsTitle": "Messwerte",
     "metrics": [
       {
-        "value": "96,4 %",
-        "label": "Letzter Qualitätslauf (Ausschnitt des Fragenkatalogs)"
+        "value": "98,7 %",
+        "label": "Fragenkatalog mit GPU-Server"
       },
       {
-        "value": "97,6 %",
-        "label": "Prüfsatz mit 999 neuen Fragen"
+        "value": "100 %",
+        "label": "Täglicher Qualitätslauf (193 Fälle)"
       },
       {
-        "value": "~1,0 s",
-        "label": "Bis zum ersten gesprochenen Text"
+        "value": "< 2,7 s",
+        "label": "Antwortzeit in 90 % der Fälle"
       },
       {
-        "value": "1,1 Mio.",
-        "label": "Gesperrte Adressen im DNS-Filter"
+        "value": "45",
+        "label": "Automatische Statusprüfungen, alle grün"
       },
       {
-        "value": "84",
+        "value": "86",
         "label": "Archive in der Offline-Bibliothek"
       }
     ]

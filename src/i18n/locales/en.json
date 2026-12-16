@@ -189,7 +189,7 @@
       {
         "tier": "Knowledge",
         "hardware": "Local storage",
-        "role": "84 offline archives (incl. Wikipedia with images), a learning knowledge store and a meta search across three sources"
+        "role": "86 offline archives (incl. Wikipedia with images), a learning knowledge store and a meta search across three sources"
       },
       {
         "tier": "Cloud",
@@ -658,7 +658,7 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "One month in production, more than 150 new additions — all local, no cloud AI. Here is the state as of 9 December.",
+    "description": "Five weeks in production, more than 170 new additions — all local, no cloud AI. Here is the state as of 16 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
     "comfyCaption": "Generated entirely locally: a test image from the image generation — Stable Diffusion XL on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
@@ -848,6 +848,36 @@
             "title": "Wake word on the wall panel",
             "status": "wip",
             "desc": "The tablet reacts to the wake word; the speech that follows does not arrive reliably yet."
+          },
+          {
+            "title": "Personality",
+            "status": "live",
+            "desc": "A new attitude with dry humour and varying phrasings; the form of address is only used at the start of a conversation."
+          },
+          {
+            "title": "Day memory",
+            "status": "live",
+            "desc": "JARVIS keeps the conversations of the last few days in view and can pick them up in the greeting — can be turned off with a single switch."
+          },
+          {
+            "title": "Tone to fit the moment",
+            "status": "live",
+            "desc": "Shorter when it sounds urgent; calmer in the evening; now and then a passing remark."
+          },
+          {
+            "title": "Combined requests split up",
+            "status": "live",
+            "desc": "Several questions in one sentence are broken down and answered one after another."
+          },
+          {
+            "title": "Thinking budget per question",
+            "status": "live",
+            "desc": "The language model gets a fixed cap on thinking and, if needed, a second attempt; empty answers are counted and reported."
+          },
+          {
+            "title": "More precise nearby search",
+            "status": "live",
+            "desc": "“Near …” is no longer confused with “near me”."
           }
         ]
       },
@@ -880,7 +910,7 @@
             "desc": "Our own meta search now queries three sources instead of one — median response 0.64 instead of up to 4 seconds."
           },
           {
-            "title": "Offline library with 84 archives",
+            "title": "Offline library with 86 archives",
             "status": "live",
             "desc": "New ones include English Wikipedia with images, Greek Wikipedia, Wikisource, Wikivoyage, expert forums, a medical encyclopedia and textbooks."
           },
@@ -928,6 +958,31 @@
             "title": "Retest of the failed questions",
             "status": "done",
             "desc": "Of 118 questions that failed in the last quality run, 98 now pass after the improvements."
+          },
+          {
+            "title": "Two new offline archives",
+            "status": "live",
+            "desc": "A physics and astronomy textbook and a children’s encyclopedia were added; the library now holds 86 archives."
+          },
+          {
+            "title": "Self-test doubled",
+            "status": "live",
+            "desc": "40 instead of 20 questions per run; what was wrong is learned together with its source."
+          },
+          {
+            "title": "Daily programming task",
+            "status": "live",
+            "desc": "JARVIS solves one task every day and the code is checked automatically; the result appears in the learning report, the HUD and on the wall panel."
+          },
+          {
+            "title": "Learning without the GPU server",
+            "status": "live",
+            "desc": "With the GPU server off, test questions run through the full answer path on an economical machine — sample: 193 of 200 correct."
+          },
+          {
+            "title": "Fallback mode more accurate",
+            "status": "done",
+            "desc": "Of 161 calculation and unit questions that failed in fallback mode, 159 are correct after the rebuild."
           }
         ],
         "note": "Deliberately no weight training: fine-tuning teaches style, not reliable facts, and can push out what was learned. Sourced, retrievable knowledge is safer — data for a later fine-tune is still being collected."
@@ -1004,6 +1059,16 @@
             "title": "Weekly error analysis",
             "status": "live",
             "desc": "Once a week an evaluation of failed tool calls arrives as a chat message."
+          },
+          {
+            "title": "Chat agent uses tools more directly",
+            "status": "live",
+            "desc": "Two tools are offered without a detour; the hit rate in the tool test rose from 74 to 95 %."
+          },
+          {
+            "title": "Everyday load test",
+            "status": "done",
+            "desc": "Planning a complete day trip exercised 11 of 12 tools; a bug found along the way was fixed."
           }
         ]
       },
@@ -1084,6 +1149,11 @@
             "title": "Chat interface updated",
             "status": "live",
             "desc": "New version with security fixes; database backed up first, all chats and models unchanged afterwards."
+          },
+          {
+            "title": "Model comparison with a tool test",
+            "status": "done",
+            "desc": "Four candidates competed against the main model; none was better, and all were removed again."
           }
         ]
       },
@@ -1233,7 +1303,7 @@
           {
             "title": "Offline library on a fast SSD",
             "status": "live",
-            "desc": "The 84 archives now live locally, checksum-verified and mirrored daily — encyclopedia lookups in 0.1–0.5 seconds."
+            "desc": "The 86 archives now live locally, checksum-verified and mirrored daily — encyclopedia lookups in 0.1–0.5 seconds."
           },
           {
             "title": "Restore tested again",
@@ -1254,6 +1324,26 @@
             "title": "Blocklists measured, not guessed",
             "status": "done",
             "desc": "20 candidate lists were evaluated against two weeks of real queries; overly aggressive lists were rejected."
+          },
+          {
+            "title": "Large update package",
+            "status": "done",
+            "desc": "Base system, ingress server, monitoring, backup, model service and further components are up to date — each step rolled out and measured individually."
+          },
+          {
+            "title": "Controlled restart of all machines",
+            "status": "done",
+            "desc": "Each machine was drained, restarted and checked one at a time; the overall system stayed reachable."
+          },
+          {
+            "title": "Updates after seven days",
+            "status": "live",
+            "desc": "New releases are adopted after a waiting period of seven instead of fourteen days."
+          },
+          {
+            "title": "Backup exercised again",
+            "status": "done",
+            "desc": "Backup and restore were tested on a real service; a larger restore came back complete."
           }
         ]
       },
@@ -1349,6 +1439,11 @@
             "title": "Second DNS server in testing",
             "status": "wip",
             "desc": "Runs alongside the current filter for comparison, with the same lists; the decision follows after the test phase."
+          },
+          {
+            "title": "Internal security review",
+            "status": "done",
+            "desc": "The whole system was reviewed from the inside in several passes and then hardened further: stricter separation of services, fewer rights for helper programs, an additional protective layer on all machines."
           }
         ]
       },
@@ -1564,6 +1659,26 @@
             "title": "Brief DNS outage during the rebuild",
             "status": "fixed",
             "desc": "The filter dropped out briefly when encryption was switched on; fixed, and new building blocks are now tested separately first."
+          },
+          {
+            "title": "Empty answers after long thinking",
+            "status": "fixed",
+            "desc": "The model thought too long on some questions; with the thinking budget, none of 400 calls in the retest came back empty."
+          },
+          {
+            "title": "New archives were not loaded",
+            "status": "fixed",
+            "desc": "The knowledge server did not pick up new archives; reloading was rebuilt."
+          },
+          {
+            "title": "Updates went unnoticed",
+            "status": "fixed",
+            "desc": "For some components no updates were being proposed any more; cause found, backlog cleared."
+          },
+          {
+            "title": "Unsourced traffic statements",
+            "status": "fixed",
+            "desc": "JARVIS gave traffic information without a source; fixed."
           }
         ]
       },
@@ -1605,6 +1720,10 @@
           {
             "title": "JARVIS by phone call",
             "status": "planned"
+          },
+          {
+            "title": "Bring fallback mode closer to normal operation",
+            "status": "planned"
           }
         ]
       }
@@ -1617,23 +1736,23 @@
     "metricsTitle": "Measurements",
     "metrics": [
       {
-        "value": "96.4 %",
-        "label": "Latest quality run (sample of the question catalogue)"
+        "value": "98.7 %",
+        "label": "Question catalogue with GPU server"
       },
       {
-        "value": "97.6 %",
-        "label": "Hold-out set of 999 new questions"
+        "value": "100 %",
+        "label": "Daily quality run (193 cases)"
       },
       {
-        "value": "~1.0 s",
-        "label": "Until the first spoken text"
+        "value": "< 2.7 s",
+        "label": "Response time in 90 % of cases"
       },
       {
-        "value": "1.1 M",
-        "label": "Blocked addresses in the DNS filter"
+        "value": "45",
+        "label": "Automatic status checks, all green"
       },
       {
-        "value": "84",
+        "value": "86",
         "label": "Archives in the offline library"
       }
     ]
