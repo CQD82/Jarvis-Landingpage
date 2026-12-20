@@ -1284,6 +1284,11 @@
             "title": "Comprobaciones de estado más estrictas",
             "status": "done",
             "desc": "Varias comprobaciones miden ahora con más rigor; una que siempre salía en verde por error se ha reparado."
+          },
+          {
+            "title": "Filtro de publicidad de la red doméstica actualizado",
+            "status": "done",
+            "desc": "El servicio funciona con una versión nueva; después se comprobaron la resolución de nombres y las listas de bloqueo."
           }
         ]
       },
@@ -1443,7 +1448,7 @@
           {
             "title": "JARVIS atiende el teléfono",
             "status": "live",
-            "desc": "JARVIS atiende las llamadas de la línea fija, se presenta como asistente automático, toma nota de la petición o pasa la llamada al teléfono de casa. No da ninguna información sobre el hogar."
+            "desc": "JARVIS atiende las llamadas de la línea fija, se presenta como asistente automático y pregunta el nombre y el motivo. Lo importante y lo urgente lo pasa al teléfono de casa; en los demás casos toma un mensaje. No da ninguna información sobre el hogar."
           },
           {
             "title": "Nota de llamada sin grabación",
@@ -1457,8 +1462,28 @@
           },
           {
             "title": "Alemán al teléfono",
+            "status": "live",
+            "desc": "La recepción responde en alemán con la voz de JARVIS, con frases pregrabadas y revisadas una a una. Si quien llama habla inglés, JARVIS cambia al inglés, y vuelve después al alemán."
+          },
+          {
+            "title": "Las llamadas comerciales se quedan fuera",
+            "status": "live",
+            "desc": "Publicidad, encuestas y llamadas de venta no se pasan; JARVIS pide en su lugar un mensaje y anota la sospecha en la nota de llamada."
+          },
+          {
+            "title": "Sin conexión con un buzón de voz",
+            "status": "live",
+            "desc": "Cuando una llamada se desvía a un móvil, JARVIS solo conecta tras una breve confirmación de la persona llamada. Por ahora comprobado con pruebas automáticas; la llamada de prueba real sigue pendiente."
+          },
+          {
+            "title": "Conversación libre en alemán al teléfono",
             "status": "wip",
-            "desc": "Al teléfono JARVIS todavía habla inglés; las frases fijas en alemán para la recepción se están generando y revisando por si tienen ruidos."
+            "desc": "Con el servidor GPU en marcha, JARVIS habla libremente en alemán al teléfono y responde a las preguntas. En pruebas y, por ahora, solo para llamadas de prueba."
+          },
+          {
+            "title": "Nombre y número de contacto",
+            "status": "wip",
+            "desc": "Antes de colgar, JARVIS pregunta el nombre y, si se desea que devuelvan la llamada, el número, que repite para confirmarlo. Funciona en pruebas y por ahora solo se ha comprobado automáticamente."
           }
         ]
       },
@@ -1639,6 +1664,26 @@
             "title": "Una comprobación bienintencionada empeoraba las respuestas",
             "status": "fixed",
             "desc": "Una verificación adicional de fuentes en modo de emergencia descartaba más respuestas correctas que erróneas; ahora solo funciona como observación silenciosa."
+          },
+          {
+            "title": "Se pasó una llamada comercial",
+            "status": "fixed",
+            "desc": "Una llamada comercial que pedía ser conectada pasó; la detección se amplió y ahora tiene prioridad."
+          },
+          {
+            "title": "Larga espera en la conversación libre por teléfono",
+            "status": "fixed",
+            "desc": "El modelo de conversación y la voz se cargaban uno tras otro; ahora se cargan a la vez: unos segundos en lugar de más de medio minuto."
+          },
+          {
+            "title": "La llamada no terminaba",
+            "status": "fixed",
+            "desc": "Tras la despedida la línea seguía abierta; corregido."
+          },
+          {
+            "title": "Falsa alarma con el servidor GPU apagado",
+            "status": "fixed",
+            "desc": "Un servicio nuevo se declaraba averiado cuando el servidor GPU estaba apagado según lo previsto; corregido."
           }
         ]
       },
@@ -1662,7 +1707,7 @@
             "status": "planned"
           },
           {
-            "title": "Voz alemana para JARVIS",
+            "title": "Voz alemana también en casa",
             "status": "planned"
           },
           {
@@ -1675,6 +1720,10 @@
           },
           {
             "title": "Acercar el modo de emergencia al funcionamiento normal",
+            "status": "planned"
+          },
+          {
+            "title": "Conversación telefónica libre en alemán para todas las llamadas",
             "status": "planned"
           }
         ]
