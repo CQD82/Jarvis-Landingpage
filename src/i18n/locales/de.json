@@ -36,7 +36,7 @@
       "label": "Nodes im Cluster"
     },
     {
-      "value": "~340",
+      "value": "~330",
       "label": "Pods im Betrieb"
     },
     {
@@ -370,7 +370,7 @@
     "totalLabel": "Geschätzte Dauerlast",
     "monthlyLabel": "Hochgerechnet pro Monat",
     "wolTitle": "Nachtabschaltung & Wake-on-LAN",
-    "wolBody": "Die GPU-Workstation hat mit über 300 W Spitzenlast den größten Einzelverbrauch im Cluster. Inzwischen schaltet sie sich nachts automatisch ab, sobald niemand im Raum ist und die GPU ruht. Geweckt wird sie per Wake-on-LAN — bei Anwesenheit oder per Sprachbefehl. Bis sie bereit ist, antwortet JARVIS im Notbetrieb.",
+    "wolBody": "Die GPU-Workstation hat mit über 300 W Spitzenlast den größten Einzelverbrauch im Cluster. Sie läuft deshalb nur noch bei Bedarf: Sie wird per Wake-on-LAN geweckt, wenn sie gebraucht wird, und schaltet sich nach einer Stunde Leerlauf von selbst ab. Bis sie bereit ist, antwortet JARVIS im Notbetrieb.",
     "upsTitle": "Unterbrechungsfreie Stromversorgung",
     "upsBody": "Eine USV puffert kurze Stromausfälle und Spannungsschwankungen ab. Ihr eigener Dauerverbrauch — Inverter-Standby plus Erhaltungsladung — liegt bei rund 5 W. Als Nächstes soll sie die Nodes bei längeren Ausfällen automatisch und kontrolliert herunterfahren.",
     "shareLabel": "Anteil",
@@ -381,7 +381,7 @@
     "savingsResult": "Möglicher Durchschnitt",
     "savings": [
       {
-        "label": "GPU-Workstation per Wake-on-LAN nachts und in ruhigen Phasen schlafen lassen",
+        "label": "GPU-Workstation nur bei Bedarf per Wake-on-LAN wecken, sonst ausgeschaltet lassen",
         "w": 65
       },
       {
@@ -470,7 +470,7 @@
       },
       {
         "name": "GPU-Tier",
-        "role": "GPU-Workstation — hält tagsüber das Sprachmodell geladen, erster Satz nach rund einer Sekunde; nachts schläft sie und wird per Wake-on-LAN geweckt."
+        "role": "GPU-Workstation — läuft nur bei Bedarf: Sie wird per Wake-on-LAN geweckt und schaltet nach einer Stunde Leerlauf ab; in der übrigen Zeit antwortet der Notbetrieb."
       },
       {
         "name": "CPU-Tier",
@@ -506,7 +506,7 @@
       {
         "chip": "Stromverbrauch",
         "q": "Wie viel Strom verbraucht das Rack?",
-        "a": "Im Wochenmittel rund hundertzwanzig Watt, gemessen — etwa fünfundzwanzig Euro im Monat. Nachts schaltet sich der GPU-Server ab, wenn niemand im Raum ist.",
+        "a": "Im Wochenmittel rund hundertzwanzig Watt, gemessen — etwa fünfundzwanzig Euro im Monat. Der GPU-Server läuft nur bei Bedarf und schaltet sich nach einer Stunde Leerlauf ab.",
         "route": "Strommessung"
       },
       {
@@ -572,7 +572,7 @@
       },
       {
         "title": "GPU-Stufe",
-        "desc": "Die Workstation mit der 16-GB-Grafikkarte ist abgenommen und hält das Sprachmodell für schnelle Antworten geladen."
+        "desc": "Die Workstation mit der 16-GB-Grafikkarte ist abgenommen und trägt Sprachmodell, Agenten und Bildmodelle."
       },
       {
         "title": "Edge-KI",
@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "Neu seit dem Go-Live",
     "title": "Was seit dem 10. November dazugekommen ist",
-    "description": "Fünf Wochen Produktivbetrieb, über 150 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 16. Dezember.",
+    "description": "Sechs Wochen Produktivbetrieb, über 160 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 20. Dezember.",
     "counter": "{{live}} von {{total}} Neuerungen bereits im Betrieb — eigene Zählung, zusätzlich zu den Kernfunktionen oben",
     "comfyCaption": "Komplett lokal erzeugt: Testbild der Bildgenerierung — ein lokales Bildmodell auf der eigenen GPU, inzwischen in rund 16 Sekunden.",
     "note": "Weitere Oberflächen liegen hinter einer Anmeldung mit Zwei-Faktor und werden hier bewusst nicht gezeigt.",
@@ -853,6 +853,11 @@
             "title": "Umgebungssuche genauer",
             "status": "live",
             "desc": "„In der Nähe von …“ wird nicht mehr mit „in meiner Nähe“ verwechselt."
+          },
+          {
+            "title": "Antwort beginnt früher",
+            "status": "live",
+            "desc": "Auch wenn JARVIS erst nachschlägt, wird die Antwort schon beim Entstehen vorgelesen — der erste Text kommt im Mittel nach 1,5 statt 1,8 Sekunden."
           }
         ]
       },
@@ -943,6 +948,16 @@
             "title": "Notbetrieb treffsicherer",
             "status": "done",
             "desc": "Von 161 Rechen- und Einheitenaufgaben, die im Notbetrieb scheiterten, sind nach dem Umbau 159 richtig."
+          },
+          {
+            "title": "Qualitätstest misst wie im Alltag",
+            "status": "live",
+            "desc": "Die Testfragen gehen jetzt über denselben Weg wie gesprochene Fragen; zusätzlich wird gemessen, wie schnell der erste Text kommt."
+          },
+          {
+            "title": "Notbetrieb neu gemessen",
+            "status": "done",
+            "desc": "Ohne GPU-Server stieg die Trefferquote im Fragenkatalog von 83,0 auf 91,2 %."
           }
         ],
         "note": "Bewusst kein Gewichtstraining: Feintuning lehrt Stil, aber keine verlässlichen Fakten und kann Gelerntes verdrängen. Nachschlagbares, belegtes Wissen ist sicherer — die Daten für ein späteres Feintuning werden trotzdem gesammelt."
@@ -981,34 +996,14 @@
             "desc": "Ein 30-tägiger Test soll klären, wie ausgehende Mails zuverlässiger ankommen."
           },
           {
-            "title": "Paper-Trading-Sandbox (simuliert)",
-            "status": "live",
-            "desc": "Fünf Handelsrunden mit verschiedenen Stilen testen, ob ein lokales Sprachmodell mit echten Marktdaten sinnvoll entscheidet — rein virtuell, kein echtes Geld."
-          },
-          {
-            "title": "Feste Regeln im Code",
-            "status": "live",
-            "desc": "Gebühren, Verlustgrenzen und Stops sind im Code erzwungen, nicht nur im Prompt beschrieben."
-          },
-          {
-            "title": "Breite Recherchebasis",
-            "status": "live",
-            "desc": "Finanzmedien, Notenbanken, Wirtschaftstermine und Unternehmensmeldungen; wichtige Eilmeldungen gehen sofort an alle Runden."
-          },
-          {
-            "title": "Handels-Leiste im HUD",
-            "status": "live",
-            "desc": "Jede Runde mit Stil, Handelszeit und Fortschritt, dazu ein Countdown zum nächsten großen Wirtschaftstermin."
+            "title": "Paper-Trading-Sandbox (beendet)",
+            "status": "done",
+            "desc": "Fünf simulierte Handelsrunden prüften, ob ein lokales Sprachmodell mit echten Marktdaten sinnvoll entscheidet. Das Experiment ist beendet und ausgewertet: Alle Runden lagen am Ende leicht im Minus — rein virtuell, es wurde nie echtes Geld eingesetzt."
           },
           {
             "title": "Gemeinsames Gedächtnis der Agenten",
             "status": "live",
             "desc": "Ein eigener Dienst verwaltet Haushaltsnotizen: kurz, pro Tag begrenzt, ohne Zugangsdaten — Schreiben nur nach Rückfrage."
-          },
-          {
-            "title": "Paper-Trading mit strengeren Regeln",
-            "status": "live",
-            "desc": "Die simulierten Runden laufen neu mit fest verankerten Regeln und einem Welt-Aktienindex als Vergleich — weiterhin kein echtes Geld."
           },
           {
             "title": "Eigenes Testkontingent",
@@ -1116,9 +1111,9 @@
         "title": "Energie & Betrieb",
         "items": [
           {
-            "title": "Nachtabschaltung des GPU-Servers",
+            "title": "GPU-Server nur noch bei Bedarf",
             "status": "live",
-            "desc": "Abschaltung, sobald niemand im Raum ist und die GPU ruht; Wecken beim Betreten des Raums oder per Sprachbefehl, die Startzeit überbrückt der Notbetrieb."
+            "desc": "Kein festes Einschalten mehr: Der GPU-Server wird geweckt, wenn er gebraucht wird, und schaltet nach einer Stunde Leerlauf von selbst ab. In der übrigen Zeit antwortet JARVIS im Notbetrieb."
           },
           {
             "title": "Echte Strommessung",
@@ -1236,11 +1231,6 @@
             "desc": "Der Objektspeicher wurde vergrößert, ein Alarm warnt ab 80 % Füllstand."
           },
           {
-            "title": "GPU-Server mit festem Nachtplan",
-            "status": "live",
-            "desc": "Feste Zeiten für Wecken und Abschalten; Dienste warten die Nachtpause ab — weniger Strom, schnellerer Start."
-          },
-          {
             "title": "Steuerknoten entlastet",
             "status": "live",
             "desc": "Aufräumen der Cluster-Datenbank senkte den Speicherbedarf von bis zu 6,7 auf rund 1,2 GiB."
@@ -1284,6 +1274,16 @@
             "title": "Datensicherung erneut durchgespielt",
             "status": "done",
             "desc": "Sicherung und Wiederherstellung wurden an einem echten Dienst geprüft; eine größere Rücksicherung kam vollständig zurück."
+          },
+          {
+            "title": "Datensicherung erneuert",
+            "status": "live",
+            "desc": "Die Sicherung läuft auf neuem Stand; Test- und Vollsicherung liefen fehlerfrei durch."
+          },
+          {
+            "title": "Statusprüfungen verschärft",
+            "status": "done",
+            "desc": "Mehrere Prüfungen messen jetzt strenger; eine, die fälschlich immer grün war, wurde repariert."
           }
         ]
       },
@@ -1369,6 +1369,11 @@
             "title": "Interne Sicherheitsprüfung",
             "status": "done",
             "desc": "Das Gesamtsystem wurde in mehreren Durchgängen von innen geprüft und danach zusätzlich abgesichert: strengere Trennung der Dienste, weniger Rechte für Hilfsprogramme, eine weitere Schutzschicht auf allen Rechnern."
+          },
+          {
+            "title": "Zweite Runde Absicherung",
+            "status": "done",
+            "desc": "Eine weitere Schutzschicht auf allen kleinen Rechnern, strengere Grenzen für die Dienste und getrennte Zugänge der Rechner untereinander."
           }
         ]
       },
@@ -1434,6 +1439,26 @@
             "title": "Vision-Tracker fertig",
             "status": "live",
             "desc": "Die Kamera folgt der Person im Raum per Schwenken, Neigen und Zoom; die Nachführung wurde nachgestellt und im Alltag bestätigt."
+          },
+          {
+            "title": "JARVIS geht ans Telefon",
+            "status": "live",
+            "desc": "JARVIS nimmt Anrufe auf dem Festnetz entgegen, meldet sich als automatischer Assistent, nimmt ein Anliegen auf oder stellt an das Haustelefon durch. Über den Haushalt gibt er dabei keine Auskunft."
+          },
+          {
+            "title": "Anrufnotiz ohne Aufzeichnung",
+            "status": "live",
+            "desc": "Nach jedem Anruf von außen kommt eine kurze schriftliche Zusammenfassung; Ton und Wortlaut werden nicht gespeichert."
+          },
+          {
+            "title": "Anrufe im Auftrag",
+            "status": "live",
+            "desc": "Auf ausdrücklichen Auftrag ruft JARVIS selbst an, etwa für eine Reservierung — mit Tageslimit, Sperrliste und dem Hinweis im ersten Satz, dass eine KI spricht."
+          },
+          {
+            "title": "Deutsch am Telefon",
+            "status": "wip",
+            "desc": "Am Telefon spricht JARVIS noch Englisch; die festen deutschen Sätze für den Empfang werden gerade erzeugt und auf Störgeräusche geprüft."
           }
         ]
       },
@@ -1599,6 +1624,21 @@
             "title": "Unbelegte Aussagen zur Verkehrslage",
             "status": "fixed",
             "desc": "JARVIS nannte Verkehrsangaben ohne Quelle; behoben."
+          },
+          {
+            "title": "Erster Testanruf blieb stumm",
+            "status": "fixed",
+            "desc": "Die Verbindung stand, aber es kam kein Ton; nach einem Umbau der Anbindung war er da."
+          },
+          {
+            "title": "Statusprüfung war blind grün",
+            "status": "fixed",
+            "desc": "Eine Prüfung meldete Erfolg, ohne wirklich zu messen; repariert."
+          },
+          {
+            "title": "Gut gemeinte Prüfung verschlechterte Antworten",
+            "status": "fixed",
+            "desc": "Eine zusätzliche Belegprüfung im Notbetrieb verwarf mehr richtige als falsche Antworten; sie läuft nur noch als stille Beobachtung mit."
           }
         ]
       },
@@ -1634,10 +1674,6 @@
             "status": "planned"
           },
           {
-            "title": "JARVIS per Telefonanruf",
-            "status": "planned"
-          },
-          {
             "title": "Notbetrieb weiter an den Hauptbetrieb heranführen",
             "status": "planned"
           }
@@ -1656,16 +1692,16 @@
         "label": "Fragenkatalog mit GPU-Server"
       },
       {
-        "value": "100 %",
-        "label": "Täglicher Qualitätslauf (193 Fälle)"
+        "value": "91,2 %",
+        "label": "Fragenkatalog im Notbetrieb (vorher 83,0 %)"
       },
       {
-        "value": "< 2,7 s",
-        "label": "Antwortzeit in 90 % der Fälle"
+        "value": "1,5 s",
+        "label": "Bis zum ersten Text einer Antwort, im Mittel"
       },
       {
         "value": "45",
-        "label": "Automatische Statusprüfungen, alle grün"
+        "label": "Automatische Statusprüfungen"
       },
       {
         "value": "86",

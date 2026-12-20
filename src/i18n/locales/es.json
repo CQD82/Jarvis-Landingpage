@@ -36,7 +36,7 @@
       "label": "Nodos en el clúster"
     },
     {
-      "value": "~340",
+      "value": "~330",
       "label": "Pods en marcha"
     },
     {
@@ -370,7 +370,7 @@
     "totalLabel": "Carga continua estimada",
     "monthlyLabel": "Proyección mensual",
     "wolTitle": "Apagado nocturno y Wake-on-LAN",
-    "wolBody": "La estación GPU es el mayor consumidor individual del clúster, con más de 300 W en pico. Ahora se apaga sola por la noche cuando no hay nadie en la sala y la GPU está en reposo, y se despierta por Wake-on-LAN, al detectar presencia o por voz. Mientras tanto, JARVIS responde en modo de emergencia.",
+    "wolBody": "La estación GPU es el mayor consumidor individual del clúster, con más de 300 W en pico. Por eso ya solo funciona a demanda: se despierta por Wake-on-LAN cuando hace falta y se apaga sola tras una hora de inactividad. Mientras tanto, JARVIS responde en modo de emergencia.",
     "upsTitle": "Sistema de alimentación ininterrumpida",
     "upsBody": "Un SAI absorbe cortes breves y oscilaciones de tensión. Su propio consumo continuo, entre la espera del inversor y la carga de mantenimiento, ronda los 5 W. El siguiente paso es que apague los nodos de forma automática y controlada en cortes largos.",
     "shareLabel": "Cuota",
@@ -381,7 +381,7 @@
     "savingsResult": "Media alcanzable",
     "savings": [
       {
-        "label": "Suspender la estación GPU de noche y en fases tranquilas mediante Wake-on-LAN",
+        "label": "Despertar la estación GPU por Wake-on-LAN solo cuando hace falta; el resto del tiempo, apagada",
         "w": 65
       },
       {
@@ -470,7 +470,7 @@
       },
       {
         "name": "Nivel GPU",
-        "role": "Estación GPU: mantiene el modelo de lenguaje cargado durante el día, primera frase en un segundo aproximadamente; por la noche duerme y se despierta por Wake-on-LAN."
+        "role": "Estación GPU: solo funciona a demanda; se despierta por Wake-on-LAN y se apaga tras una hora de inactividad; el resto del tiempo responde el modo de emergencia."
       },
       {
         "name": "Nivel CPU",
@@ -506,7 +506,7 @@
       {
         "chip": "Consumo",
         "q": "¿Cuánta energía consume el rack?",
-        "a": "Unos ciento veinte vatios de media semanal, medidos: unos veinticinco euros al mes. Por la noche el servidor GPU se apaga si no hay nadie en la sala.",
+        "a": "Unos ciento veinte vatios de media semanal, medidos: unos veinticinco euros al mes. El servidor GPU solo funciona a demanda y se apaga tras una hora de inactividad.",
         "route": "Medición eléctrica"
       },
       {
@@ -572,7 +572,7 @@
       },
       {
         "title": "Nivel GPU",
-        "desc": "La estación con la tarjeta gráfica de 16 GB está validada y mantiene cargado el modelo de voz para respuestas rápidas."
+        "desc": "La estación con la tarjeta gráfica de 16 GB está validada y sostiene el modelo de lenguaje, los agentes y los modelos de imágenes."
       },
       {
         "title": "IA en el borde",
@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "Novedades desde la puesta en marcha",
     "title": "Lo que se ha añadido desde el 10 de noviembre",
-    "description": "Cinco semanas en producción, más de 150 novedades: todo local, sin IA en la nube. Este es el estado a 16 de diciembre.",
+    "description": "Seis semanas en producción, más de 160 novedades: todo local, sin IA en la nube. Este es el estado a 20 de diciembre.",
     "counter": "{{live}} de {{total}} novedades ya en marcha: un recuento aparte, además de las funciones básicas de arriba",
     "comfyCaption": "Generada completamente en local: imagen de prueba de la generación de imágenes — un modelo de imágenes local en nuestra propia GPU, ahora en unos 16 segundos.",
     "note": "Otras interfaces están protegidas con inicio de sesión de doble factor y no se muestran aquí a propósito.",
@@ -853,6 +853,11 @@
             "title": "Búsqueda cercana más precisa",
             "status": "live",
             "desc": "«Cerca de …» ya no se confunde con «cerca de mí»."
+          },
+          {
+            "title": "La respuesta empieza antes",
+            "status": "live",
+            "desc": "Aunque JARVIS tenga que consultar primero, la respuesta se lee mientras se escribe; el primer texto llega de media a los 1,5 en lugar de 1,8 segundos."
           }
         ]
       },
@@ -943,6 +948,16 @@
             "title": "Modo de emergencia más certero",
             "status": "done",
             "desc": "De 161 preguntas de cálculo y unidades que fallaban en modo de emergencia, 159 son correctas tras la reforma."
+          },
+          {
+            "title": "La prueba de calidad mide como en el día a día",
+            "status": "live",
+            "desc": "Las preguntas de prueba siguen ahora el mismo camino que las preguntas habladas; además se mide cuánto tarda el primer texto."
+          },
+          {
+            "title": "Modo de emergencia medido de nuevo",
+            "status": "done",
+            "desc": "Sin el servidor GPU, la tasa de acierto en el catálogo de preguntas subió del 83,0 al 91,2 %."
           }
         ],
         "note": "Deliberadamente sin entrenar pesos: el ajuste fino enseña estilo, no hechos fiables, y puede desplazar lo aprendido. El conocimiento consultable y con fuente es más seguro; aun así se recogen datos para un ajuste fino posterior."
@@ -981,34 +996,14 @@
             "desc": "Una prueba de 30 días debe aclarar cómo llega el correo saliente con más fiabilidad."
           },
           {
-            "title": "Sandbox de trading ficticio (simulado)",
-            "status": "live",
-            "desc": "Cinco rondas de trading con estilos distintos prueban si un modelo de lenguaje local decide con sensatez con datos de mercado reales: totalmente virtual, sin dinero real."
-          },
-          {
-            "title": "Reglas fijas en el código",
-            "status": "live",
-            "desc": "Comisiones, límites de pérdida y stops se imponen en el código, no solo en el prompt."
-          },
-          {
-            "title": "Amplia base de investigación",
-            "status": "live",
-            "desc": "Medios financieros, bancos centrales, calendario económico y comunicados de empresas; las noticias urgentes llegan al instante a todas las rondas."
-          },
-          {
-            "title": "Barra de trading en el HUD",
-            "status": "live",
-            "desc": "Cada ronda con estilo, horario y progreso, más una cuenta atrás hasta la próxima gran cita económica."
+            "title": "Sandbox de paper trading (finalizado)",
+            "status": "done",
+            "desc": "Cinco rondas simuladas de trading comprobaron si un modelo de lenguaje local decide con sentido usando datos reales de mercado. El experimento ha terminado y se ha evaluado: todas las rondas acabaron ligeramente en negativo; fue puramente virtual y nunca se usó dinero real."
           },
           {
             "title": "Memoria común de los agentes",
             "status": "live",
             "desc": "Un servicio propio gestiona las notas del hogar: cortas, limitadas por día, sin credenciales; escribir solo tras confirmación."
-          },
-          {
-            "title": "Trading ficticio con reglas más estrictas",
-            "status": "live",
-            "desc": "Las rondas simuladas se reiniciaron con reglas fijas en el código y un índice bursátil mundial como referencia; sigue sin dinero real."
           },
           {
             "title": "Cuota de pruebas propia",
@@ -1116,9 +1111,9 @@
         "title": "Energía y operación",
         "items": [
           {
-            "title": "Apagado nocturno del servidor GPU",
+            "title": "Servidor GPU solo a demanda",
             "status": "live",
-            "desc": "Se apaga en cuanto no hay nadie en la sala y la GPU está en reposo; se despierta al entrar alguien o por voz, y el modo de emergencia cubre el arranque."
+            "desc": "Ya no hay encendido a hora fija: el servidor GPU se despierta cuando hace falta y se apaga solo tras una hora de inactividad. El resto del tiempo JARVIS responde en modo de emergencia."
           },
           {
             "title": "Medición real del consumo",
@@ -1236,11 +1231,6 @@
             "desc": "Se amplió el almacenamiento de objetos y una alerta avisa a partir del 80 %."
           },
           {
-            "title": "Servidor GPU con horario nocturno fijo",
-            "status": "live",
-            "desc": "Horas fijas de encendido y apagado; los servicios esperan la pausa nocturna: menos energía y arranque más rápido."
-          },
-          {
             "title": "Nodos de control aliviados",
             "status": "live",
             "desc": "Limpiar la base de datos del clúster redujo la memoria de hasta 6,7 a unos 1,2 GiB."
@@ -1284,6 +1274,16 @@
             "title": "Copia de seguridad ensayada de nuevo",
             "status": "done",
             "desc": "La copia y la restauración se probaron en un servicio real; una restauración mayor volvió completa."
+          },
+          {
+            "title": "Copia de seguridad renovada",
+            "status": "live",
+            "desc": "La copia funciona con una versión nueva; la copia de prueba y la completa terminaron sin errores."
+          },
+          {
+            "title": "Comprobaciones de estado más estrictas",
+            "status": "done",
+            "desc": "Varias comprobaciones miden ahora con más rigor; una que siempre salía en verde por error se ha reparado."
           }
         ]
       },
@@ -1369,6 +1369,11 @@
             "title": "Revisión de seguridad interna",
             "status": "done",
             "desc": "Todo el sistema se revisó desde dentro en varias pasadas y después se reforzó: separación más estricta de los servicios, menos permisos para los programas auxiliares y una capa de protección adicional en todos los equipos."
+          },
+          {
+            "title": "Segunda ronda de refuerzo",
+            "status": "done",
+            "desc": "Una capa de protección adicional en todos los equipos pequeños, límites más estrictos para los servicios y accesos separados entre los equipos."
           }
         ]
       },
@@ -1434,6 +1439,26 @@
             "title": "Rastreador visual terminado",
             "status": "live",
             "desc": "La cámara sigue a la persona en la sala con giro, inclinación y zoom; el seguimiento se reajustó y se confirmó en el uso diario."
+          },
+          {
+            "title": "JARVIS atiende el teléfono",
+            "status": "live",
+            "desc": "JARVIS atiende las llamadas de la línea fija, se presenta como asistente automático, toma nota de la petición o pasa la llamada al teléfono de casa. No da ninguna información sobre el hogar."
+          },
+          {
+            "title": "Nota de llamada sin grabación",
+            "status": "live",
+            "desc": "Tras cada llamada externa llega un breve resumen por escrito; no se guarda ni el audio ni lo dicho."
+          },
+          {
+            "title": "Llamadas por encargo",
+            "status": "live",
+            "desc": "Por encargo expreso, JARVIS llama él mismo, por ejemplo para una reserva, con límite diario, lista de bloqueo y el aviso en la primera frase de que habla una IA."
+          },
+          {
+            "title": "Alemán al teléfono",
+            "status": "wip",
+            "desc": "Al teléfono JARVIS todavía habla inglés; las frases fijas en alemán para la recepción se están generando y revisando por si tienen ruidos."
           }
         ]
       },
@@ -1599,6 +1624,21 @@
             "title": "Afirmaciones de tráfico sin fuente",
             "status": "fixed",
             "desc": "JARVIS daba datos de tráfico sin fuente; resuelto."
+          },
+          {
+            "title": "La primera llamada de prueba quedó muda",
+            "status": "fixed",
+            "desc": "La conexión se estableció pero no había audio; tras rehacer la conexión, ya lo hubo."
+          },
+          {
+            "title": "Comprobación de estado en verde a ciegas",
+            "status": "fixed",
+            "desc": "Una comprobación indicaba éxito sin medir de verdad; reparada."
+          },
+          {
+            "title": "Una comprobación bienintencionada empeoraba las respuestas",
+            "status": "fixed",
+            "desc": "Una verificación adicional de fuentes en modo de emergencia descartaba más respuestas correctas que erróneas; ahora solo funciona como observación silenciosa."
           }
         ]
       },
@@ -1634,10 +1674,6 @@
             "status": "planned"
           },
           {
-            "title": "JARVIS por llamada telefónica",
-            "status": "planned"
-          },
-          {
             "title": "Acercar el modo de emergencia al funcionamiento normal",
             "status": "planned"
           }
@@ -1656,16 +1692,16 @@
         "label": "Catálogo de preguntas con servidor GPU"
       },
       {
-        "value": "100 %",
-        "label": "Prueba de calidad diaria (193 casos)"
+        "value": "91,2 %",
+        "label": "Catálogo de preguntas en modo de emergencia (antes 83,0 %)"
       },
       {
-        "value": "< 2,7 s",
-        "label": "Tiempo de respuesta en el 90 % de los casos"
+        "value": "1,5 s",
+        "label": "Hasta el primer texto de una respuesta, de media"
       },
       {
         "value": "45",
-        "label": "Comprobaciones de estado automáticas, todas en verde"
+        "label": "Comprobaciones de estado automáticas"
       },
       {
         "value": "86",

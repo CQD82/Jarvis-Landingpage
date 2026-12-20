@@ -36,7 +36,7 @@
       "label": "Nodes in the cluster"
     },
     {
-      "value": "~340",
+      "value": "~330",
       "label": "Pods running"
     },
     {
@@ -370,7 +370,7 @@
     "totalLabel": "Estimated continuous load",
     "monthlyLabel": "Projected per month",
     "wolTitle": "Night shutdown & Wake-on-LAN",
-    "wolBody": "The GPU workstation has the largest single draw in the cluster at over 300 W peak. It now switches itself off at night once nobody is in the room and the GPU is idle, and wakes via Wake-on-LAN — on presence or by voice. Until it is ready, JARVIS answers in fallback mode.",
+    "wolBody": "The GPU workstation has the largest single draw in the cluster at over 300 W peak. It therefore only runs on demand: it is woken via Wake-on-LAN when needed and switches itself off after one hour of idling. Until it is ready, JARVIS answers in fallback mode.",
     "upsTitle": "Uninterruptible Power Supply",
     "upsBody": "A UPS rides out brief outages and voltage dips. Its own continuous draw — inverter standby plus trickle charging — is around 5 W. Next, it will shut the nodes down automatically and cleanly during longer outages.",
     "shareLabel": "Share",
@@ -381,7 +381,7 @@
     "savingsResult": "Achievable average",
     "savings": [
       {
-        "label": "Let the GPU workstation sleep at night and in quiet phases via Wake-on-LAN",
+        "label": "Wake the GPU workstation via Wake-on-LAN only when needed, otherwise leave it off",
         "w": 65
       },
       {
@@ -470,7 +470,7 @@
       },
       {
         "name": "GPU Tier",
-        "role": "GPU workstation — keeps the language model loaded during the day, first sentence after about one second; at night it sleeps and is woken via Wake-on-LAN."
+        "role": "GPU workstation — runs on demand only: it is woken via Wake-on-LAN and shuts down after one hour of idling; the rest of the time fallback mode answers."
       },
       {
         "name": "CPU Tier",
@@ -506,7 +506,7 @@
       {
         "chip": "Power draw",
         "q": "How much power does the rack use?",
-        "a": "About one hundred and twenty watts on a weekly average, measured — roughly twenty-five euros a month. At night the GPU server switches off when nobody is in the room.",
+        "a": "About one hundred and twenty watts on a weekly average, measured — roughly twenty-five euros a month. The GPU server only runs on demand and switches off after one hour of idling.",
         "route": "Power metering"
       },
       {
@@ -572,7 +572,7 @@
       },
       {
         "title": "GPU tier",
-        "desc": "The workstation with the 16 GB graphics card is signed off and keeps the voice model loaded for fast replies."
+        "desc": "The workstation with the 16 GB graphics card has been accepted and carries the language model, agents and image models."
       },
       {
         "title": "Edge AI",
@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "Five weeks in production, more than 150 new additions — all local, no cloud AI. Here is the state as of 16 December.",
+    "description": "Six weeks in production, more than 160 new additions — all local, no cloud AI. Here is the state as of 20 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
     "comfyCaption": "Generated entirely locally: a test image from the image generation — a local image model on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
@@ -853,6 +853,11 @@
             "title": "More precise nearby search",
             "status": "live",
             "desc": "“Near …” is no longer confused with “near me”."
+          },
+          {
+            "title": "Answers start sooner",
+            "status": "live",
+            "desc": "Even when JARVIS has to look something up first, the answer is read out while it is being written — the first text arrives after 1.5 instead of 1.8 seconds on average."
           }
         ]
       },
@@ -943,6 +948,16 @@
             "title": "Fallback mode more accurate",
             "status": "done",
             "desc": "Of 161 calculation and unit questions that failed in fallback mode, 159 are correct after the rebuild."
+          },
+          {
+            "title": "Quality test measures like everyday use",
+            "status": "live",
+            "desc": "Test questions now take the same path as spoken questions; in addition, the time to the first text is measured."
+          },
+          {
+            "title": "Fallback mode re-measured",
+            "status": "done",
+            "desc": "Without the GPU server, the hit rate in the question catalogue rose from 83.0 to 91.2 %."
           }
         ],
         "note": "Deliberately no weight training: fine-tuning teaches style, not reliable facts, and can push out what was learned. Sourced, retrievable knowledge is safer — data for a later fine-tune is still being collected."
@@ -981,34 +996,14 @@
             "desc": "A 30-day test is to show how outgoing mail arrives more reliably."
           },
           {
-            "title": "Paper-trading sandbox (simulated)",
-            "status": "live",
-            "desc": "Five trading rounds in different styles test whether a local language model makes sensible decisions with real market data — purely virtual, no real money."
-          },
-          {
-            "title": "Hard rules in code",
-            "status": "live",
-            "desc": "Fees, loss limits and stops are enforced in code, not just described in the prompt."
-          },
-          {
-            "title": "Broad research base",
-            "status": "live",
-            "desc": "Financial media, central banks, economic calendars and company filings; important breaking news reaches all rounds immediately."
-          },
-          {
-            "title": "Trading bar in the HUD",
-            "status": "live",
-            "desc": "Each round with style, trading hours and progress, plus a countdown to the next major economic event."
+            "title": "Paper-trading sandbox (finished)",
+            "status": "done",
+            "desc": "Five simulated trading rounds tested whether a local language model makes sensible decisions with real market data. The experiment has ended and been evaluated: all rounds finished slightly in the red — purely virtual, no real money was ever used."
           },
           {
             "title": "Shared memory for the agents",
             "status": "live",
             "desc": "A dedicated service manages household notes: short, limited per day, no credentials — writing only after confirmation."
-          },
-          {
-            "title": "Paper trading with stricter rules",
-            "status": "live",
-            "desc": "The simulated rounds restarted with hard-coded rules and a world stock index as benchmark — still no real money."
           },
           {
             "title": "Separate test quota",
@@ -1116,9 +1111,9 @@
         "title": "Energy & operations",
         "items": [
           {
-            "title": "Night shutdown of the GPU server",
+            "title": "GPU server on demand only",
             "status": "live",
-            "desc": "Switches off once nobody is in the room and the GPU is idle; wakes when someone enters or by voice, with fallback mode bridging the start-up."
+            "desc": "No more fixed switch-on: the GPU server is woken when it is needed and shuts itself down after one hour of idling. The rest of the time JARVIS answers in fallback mode."
           },
           {
             "title": "Real power measurement",
@@ -1236,11 +1231,6 @@
             "desc": "Object storage was enlarged, an alert warns from 80 % usage."
           },
           {
-            "title": "GPU server on a fixed night schedule",
-            "status": "live",
-            "desc": "Fixed times for wake-up and shutdown; services wait out the night break — less power, faster start."
-          },
-          {
             "title": "Control-plane nodes relieved",
             "status": "live",
             "desc": "Cleaning up the cluster database cut memory use from up to 6.7 to about 1.2 GiB."
@@ -1284,6 +1274,16 @@
             "title": "Backup exercised again",
             "status": "done",
             "desc": "Backup and restore were tested on a real service; a larger restore came back complete."
+          },
+          {
+            "title": "Backup renewed",
+            "status": "live",
+            "desc": "The backup runs on a new release; test and full backups completed without errors."
+          },
+          {
+            "title": "Status checks tightened",
+            "status": "done",
+            "desc": "Several checks now measure more strictly; one that was wrongly always green has been repaired."
           }
         ]
       },
@@ -1369,6 +1369,11 @@
             "title": "Internal security review",
             "status": "done",
             "desc": "The whole system was reviewed from the inside in several passes and then hardened further: stricter separation of services, fewer rights for helper programs, an additional protective layer on all machines."
+          },
+          {
+            "title": "Second round of hardening",
+            "status": "done",
+            "desc": "A further protective layer on all small machines, stricter limits for the services and separate access between the machines."
           }
         ]
       },
@@ -1434,6 +1439,26 @@
             "title": "Vision tracker finished",
             "status": "live",
             "desc": "The camera follows the person in the room with pan, tilt and zoom; tracking was re-tuned and confirmed in everyday use."
+          },
+          {
+            "title": "JARVIS answers the phone",
+            "status": "live",
+            "desc": "JARVIS takes calls on the landline, introduces itself as an automated assistant, takes a message or puts the call through to the house phone. It gives no information about the household."
+          },
+          {
+            "title": "Call note without recording",
+            "status": "live",
+            "desc": "After every outside call a short written summary arrives; neither audio nor wording is stored."
+          },
+          {
+            "title": "Calls on request",
+            "status": "live",
+            "desc": "On explicit request JARVIS makes a call itself, for example for a reservation — with a daily limit, a blocklist and a notice in the first sentence that an AI is speaking."
+          },
+          {
+            "title": "German on the phone",
+            "status": "wip",
+            "desc": "On the phone JARVIS still speaks English; the fixed German phrases for the reception are being generated and checked for noise."
           }
         ]
       },
@@ -1599,6 +1624,21 @@
             "title": "Unsourced traffic statements",
             "status": "fixed",
             "desc": "JARVIS gave traffic information without a source; fixed."
+          },
+          {
+            "title": "First test call stayed silent",
+            "status": "fixed",
+            "desc": "The connection was up but there was no audio; after reworking the connection it was there."
+          },
+          {
+            "title": "Status check was blindly green",
+            "status": "fixed",
+            "desc": "One check reported success without really measuring; repaired."
+          },
+          {
+            "title": "Well-meant check made answers worse",
+            "status": "fixed",
+            "desc": "An additional source check in fallback mode discarded more correct than wrong answers; it now only runs as a silent observer."
           }
         ]
       },
@@ -1634,10 +1674,6 @@
             "status": "planned"
           },
           {
-            "title": "JARVIS by phone call",
-            "status": "planned"
-          },
-          {
             "title": "Bring fallback mode closer to normal operation",
             "status": "planned"
           }
@@ -1656,16 +1692,16 @@
         "label": "Question catalogue with GPU server"
       },
       {
-        "value": "100 %",
-        "label": "Daily quality run (193 cases)"
+        "value": "91.2 %",
+        "label": "Question catalogue in fallback mode (previously 83.0 %)"
       },
       {
-        "value": "< 2.7 s",
-        "label": "Response time in 90 % of cases"
+        "value": "1.5 s",
+        "label": "Until the first text of an answer, on average"
       },
       {
         "value": "45",
-        "label": "Automatic status checks, all green"
+        "label": "Automatic status checks"
       },
       {
         "value": "86",

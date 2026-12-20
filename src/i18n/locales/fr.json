@@ -36,7 +36,7 @@
       "label": "Nœuds dans le cluster"
     },
     {
-      "value": "~340",
+      "value": "~330",
       "label": "Pods en service"
     },
     {
@@ -370,7 +370,7 @@
     "totalLabel": "Charge continue estimée",
     "monthlyLabel": "Projection mensuelle",
     "wolTitle": "Extinction nocturne & Wake-on-LAN",
-    "wolBody": "La station GPU est le plus gros consommateur du cluster avec plus de 300 W en pointe. Elle s’éteint désormais automatiquement la nuit dès que personne n’est dans la pièce et que le GPU est inactif, puis se réveille par Wake-on-LAN — à la détection de présence ou à la voix. En attendant, JARVIS répond en mode secours.",
+    "wolBody": "La station GPU est le plus gros consommateur du cluster avec plus de 300 W en pointe. Elle ne fonctionne donc plus qu’à la demande : elle est réveillée par Wake-on-LAN quand on en a besoin et s’éteint d’elle-même après une heure d’inactivité. En attendant, JARVIS répond en mode secours.",
     "upsTitle": "Alimentation sans interruption",
     "upsBody": "Un onduleur absorbe les coupures brèves et les variations de tension. Sa propre consommation — veille de l’onduleur et charge d’entretien — est d’environ 5 W. Prochaine étape : arrêter automatiquement et proprement les nœuds lors de coupures prolongées.",
     "shareLabel": "Part",
@@ -381,7 +381,7 @@
     "savingsResult": "Moyenne atteignable",
     "savings": [
       {
-        "label": "Mettre la station GPU en veille la nuit et aux heures creuses via Wake-on-LAN",
+        "label": "Ne réveiller la station GPU par Wake-on-LAN qu’à la demande, la laisser éteinte sinon",
         "w": 65
       },
       {
@@ -470,7 +470,7 @@
       },
       {
         "name": "Niveau GPU",
-        "role": "Station GPU — garde le modèle de langage chargé en journée, première phrase en une seconde environ ; la nuit, elle dort et se réveille par Wake-on-LAN."
+        "role": "Station GPU — ne fonctionne qu’à la demande : réveillée par Wake-on-LAN, elle s’éteint après une heure d’inactivité ; le reste du temps, le mode secours répond."
       },
       {
         "name": "Niveau CPU",
@@ -506,7 +506,7 @@
       {
         "chip": "Consommation",
         "q": "Combien consomme le rack ?",
-        "a": "Environ cent vingt watts en moyenne sur la semaine, mesurés — soit vingt-cinq euros par mois. La nuit, le serveur GPU s’éteint quand personne n’est dans la pièce.",
+        "a": "Environ cent vingt watts en moyenne sur la semaine, mesurés — soit vingt-cinq euros par mois. Le serveur GPU ne fonctionne qu’à la demande et s’éteint après une heure d’inactivité.",
         "route": "Mesure électrique"
       },
       {
@@ -572,7 +572,7 @@
       },
       {
         "title": "Niveau GPU",
-        "desc": "La station avec la carte graphique de 16 Go est validée et garde le modèle vocal chargé pour des réponses rapides."
+        "desc": "La station avec la carte graphique 16 Go est validée et porte le modèle de langage, les agents et les modèles d’images."
       },
       {
         "title": "IA en périphérie",
@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "Nouveau depuis la mise en service",
     "title": "Ce qui a été ajouté depuis le 10 novembre",
-    "description": "Cinq semaines en production, plus de 150 nouveautés — tout en local, sans IA cloud. Voici l’état au 16 décembre.",
+    "description": "Six semaines en production, plus de 160 nouveautés — tout en local, sans IA cloud. Voici l’état au 20 décembre.",
     "counter": "{{live}} nouveautés sur {{total}} déjà en service — un décompte distinct, en plus des fonctions de base ci-dessus",
     "comfyCaption": "Généré entièrement en local : image de test de la génération d’images — un modèle d’images local sur notre propre GPU, désormais en 16 secondes environ.",
     "note": "Les autres interfaces sont protégées par une connexion à deux facteurs et ne sont volontairement pas montrées ici.",
@@ -853,6 +853,11 @@
             "title": "Recherche à proximité plus précise",
             "status": "live",
             "desc": "« Près de … » n’est plus confondu avec « près de moi »."
+          },
+          {
+            "title": "La réponse commence plus tôt",
+            "status": "live",
+            "desc": "Même quand JARVIS doit d’abord chercher, la réponse est lue pendant qu’elle s’écrit — le premier texte arrive en moyenne après 1,5 au lieu de 1,8 seconde."
           }
         ]
       },
@@ -943,6 +948,16 @@
             "title": "Mode de secours plus précis",
             "status": "done",
             "desc": "Sur 161 questions de calcul et d’unités échouées en mode de secours, 159 sont justes après la refonte."
+          },
+          {
+            "title": "Le test qualité mesure comme au quotidien",
+            "status": "live",
+            "desc": "Les questions de test suivent désormais le même chemin que les questions parlées ; on mesure en plus le délai jusqu’au premier texte."
+          },
+          {
+            "title": "Mode secours remesuré",
+            "status": "done",
+            "desc": "Sans serveur GPU, le taux de réussite au catalogue de questions est passé de 83,0 à 91,2 %."
           }
         ],
         "note": "Volontairement pas d’entraînement des poids : le fine-tuning enseigne le style, pas des faits fiables, et peut effacer l’acquis. Un savoir sourcé et consultable est plus sûr — les données pour un futur fine-tuning sont tout de même collectées."
@@ -981,34 +996,14 @@
             "desc": "Un test de 30 jours doit montrer comment les mails sortants arrivent plus sûrement."
           },
           {
-            "title": "Bac à sable de trading fictif (simulé)",
-            "status": "live",
-            "desc": "Cinq tours de trading de styles différents testent si un modèle de langage local décide judicieusement avec de vraies données de marché — purement virtuel, sans argent réel."
-          },
-          {
-            "title": "Règles fixes dans le code",
-            "status": "live",
-            "desc": "Frais, limites de perte et stops sont imposés par le code, pas seulement décrits dans le prompt."
-          },
-          {
-            "title": "Large base de recherche",
-            "status": "live",
-            "desc": "Médias financiers, banques centrales, calendrier économique et communiqués d’entreprises ; les dépêches importantes parviennent aussitôt à tous les tours."
-          },
-          {
-            "title": "Barre de trading dans l’HUD",
-            "status": "live",
-            "desc": "Chaque tour avec style, horaires et progression, plus un compte à rebours jusqu’au prochain grand rendez-vous économique."
+            "title": "Bac à sable de paper trading (terminé)",
+            "status": "done",
+            "desc": "Cinq tours de trading simulés ont testé si un modèle de langage local décide de façon sensée avec de vraies données de marché. L’expérience est terminée et évaluée : tous les tours ont fini légèrement en perte — purement virtuel, aucun argent réel n’a jamais été engagé."
           },
           {
             "title": "Mémoire commune des agents",
             "status": "live",
             "desc": "Un service dédié gère les notes du foyer : courtes, limitées par jour, sans identifiants — écriture uniquement après confirmation."
-          },
-          {
-            "title": "Trading fictif avec règles plus strictes",
-            "status": "live",
-            "desc": "Les tours simulés ont redémarré avec des règles codées en dur et un indice boursier mondial comme référence — toujours sans argent réel."
           },
           {
             "title": "Quota de test séparé",
@@ -1116,9 +1111,9 @@
         "title": "Énergie & exploitation",
         "items": [
           {
-            "title": "Extinction nocturne du serveur GPU",
+            "title": "Serveur GPU uniquement à la demande",
             "status": "live",
-            "desc": "Extinction dès que personne n’est dans la pièce et que le GPU est inactif ; réveil à l’entrée dans la pièce ou à la voix, le mode secours couvre le démarrage."
+            "desc": "Plus d’allumage à heure fixe : le serveur GPU est réveillé quand on en a besoin et s’éteint de lui-même après une heure d’inactivité. Le reste du temps, JARVIS répond en mode secours."
           },
           {
             "title": "Mesure réelle de la consommation",
@@ -1236,11 +1231,6 @@
             "desc": "Le stockage objet a été agrandi, une alerte prévient dès 80 % de remplissage."
           },
           {
-            "title": "Serveur GPU avec horaire de nuit fixe",
-            "status": "live",
-            "desc": "Horaires fixes de réveil et d’arrêt ; les services attendent la pause nocturne — moins d’énergie, démarrage plus rapide."
-          },
-          {
             "title": "Nœuds de contrôle soulagés",
             "status": "live",
             "desc": "Le nettoyage de la base du cluster a réduit la mémoire de 6,7 à environ 1,2 Gio."
@@ -1284,6 +1274,16 @@
             "title": "Sauvegarde de nouveau éprouvée",
             "status": "done",
             "desc": "Sauvegarde et restauration ont été testées sur un vrai service ; une restauration plus importante est revenue complète."
+          },
+          {
+            "title": "Sauvegarde renouvelée",
+            "status": "live",
+            "desc": "La sauvegarde tourne sur une nouvelle version ; sauvegarde de test et sauvegarde complète se sont déroulées sans erreur."
+          },
+          {
+            "title": "Contrôles d’état renforcés",
+            "status": "done",
+            "desc": "Plusieurs contrôles mesurent désormais plus strictement ; un contrôle qui était toujours vert à tort a été réparé."
           }
         ]
       },
@@ -1369,6 +1369,11 @@
             "title": "Audit de sécurité interne",
             "status": "done",
             "desc": "L’ensemble du système a été examiné de l’intérieur en plusieurs passes puis renforcé : séparation plus stricte des services, moins de droits pour les programmes auxiliaires, une couche de protection supplémentaire sur toutes les machines."
+          },
+          {
+            "title": "Deuxième phase de durcissement",
+            "status": "done",
+            "desc": "Une couche de protection supplémentaire sur toutes les petites machines, des limites plus strictes pour les services et des accès séparés entre les machines."
           }
         ]
       },
@@ -1434,6 +1439,26 @@
             "title": "Suivi visuel terminé",
             "status": "live",
             "desc": "La caméra suit la personne dans la pièce par panoramique, inclinaison et zoom ; le suivi a été réajusté et confirmé au quotidien."
+          },
+          {
+            "title": "JARVIS répond au téléphone",
+            "status": "live",
+            "desc": "JARVIS prend les appels sur la ligne fixe, se présente comme un assistant automatique, note une demande ou transfère vers le téléphone de la maison. Il ne donne aucune information sur le foyer."
+          },
+          {
+            "title": "Note d’appel sans enregistrement",
+            "status": "live",
+            "desc": "Après chaque appel extérieur, un bref résumé écrit arrive ; ni le son ni les propos ne sont conservés."
+          },
+          {
+            "title": "Appels sur demande",
+            "status": "live",
+            "desc": "Sur demande explicite, JARVIS appelle lui-même, par exemple pour une réservation — avec une limite quotidienne, une liste de blocage et l’indication, dès la première phrase, qu’une IA parle."
+          },
+          {
+            "title": "L’allemand au téléphone",
+            "status": "wip",
+            "desc": "Au téléphone, JARVIS parle encore anglais ; les phrases fixes en allemand pour l’accueil sont en cours de génération et de vérification des bruits parasites."
           }
         ]
       },
@@ -1599,6 +1624,21 @@
             "title": "Affirmations sur le trafic sans source",
             "status": "fixed",
             "desc": "JARVIS donnait des informations de circulation sans source ; corrigé."
+          },
+          {
+            "title": "Premier appel de test resté muet",
+            "status": "fixed",
+            "desc": "La connexion était établie mais sans son ; après une refonte du raccordement, il était là."
+          },
+          {
+            "title": "Contrôle d’état vert à l’aveugle",
+            "status": "fixed",
+            "desc": "Un contrôle signalait un succès sans réellement mesurer ; réparé."
+          },
+          {
+            "title": "Une vérification bien intentionnée dégradait les réponses",
+            "status": "fixed",
+            "desc": "Une vérification supplémentaire des sources en mode secours écartait plus de bonnes réponses que de mauvaises ; elle ne tourne plus qu’en observation silencieuse."
           }
         ]
       },
@@ -1634,10 +1674,6 @@
             "status": "planned"
           },
           {
-            "title": "JARVIS par appel téléphonique",
-            "status": "planned"
-          },
-          {
             "title": "Rapprocher le mode de secours du fonctionnement normal",
             "status": "planned"
           }
@@ -1656,16 +1692,16 @@
         "label": "Catalogue de questions avec serveur GPU"
       },
       {
-        "value": "100 %",
-        "label": "Test qualité quotidien (193 cas)"
+        "value": "91,2 %",
+        "label": "Catalogue de questions en mode secours (auparavant 83,0 %)"
       },
       {
-        "value": "< 2,7 s",
-        "label": "Temps de réponse dans 90 % des cas"
+        "value": "1,5 s",
+        "label": "Jusqu’au premier texte d’une réponse, en moyenne"
       },
       {
         "value": "45",
-        "label": "Contrôles d’état automatiques, tous au vert"
+        "label": "Contrôles d’état automatiques"
       },
       {
         "value": "86",
