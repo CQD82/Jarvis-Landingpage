@@ -1284,6 +1284,11 @@
             "title": "Status checks tightened",
             "status": "done",
             "desc": "Several checks now measure more strictly; one that was wrongly always green has been repaired."
+          },
+          {
+            "title": "Home-network ad filter updated",
+            "status": "done",
+            "desc": "The service runs on a new release; name resolution and blocklists were checked afterwards."
           }
         ]
       },
@@ -1443,7 +1448,7 @@
           {
             "title": "JARVIS answers the phone",
             "status": "live",
-            "desc": "JARVIS takes calls on the landline, introduces itself as an automated assistant, takes a message or puts the call through to the house phone. It gives no information about the household."
+            "desc": "JARVIS takes calls on the landline, introduces itself as an automated assistant and asks for name and reason. Important and urgent matters are put through to the house phone; otherwise it takes a message. It gives no information about the household."
           },
           {
             "title": "Call note without recording",
@@ -1457,8 +1462,28 @@
           },
           {
             "title": "German on the phone",
+            "status": "live",
+            "desc": "The reception answers in German in the JARVIS voice, using pre-recorded, individually checked sentences. If the caller speaks English, JARVIS switches to English — and back again."
+          },
+          {
+            "title": "Sales calls stay outside",
+            "status": "live",
+            "desc": "Advertising, surveys and sales calls are not put through; JARVIS asks for a message instead and notes the suspicion in the call note."
+          },
+          {
+            "title": "No connecting to a voicemail",
+            "status": "live",
+            "desc": "When a call is forwarded to a mobile phone, JARVIS only connects after a brief confirmation by the person called. So far checked with automated tests; the real test call is still pending."
+          },
+          {
+            "title": "Free German conversation on the phone",
             "status": "wip",
-            "desc": "On the phone JARVIS still speaks English; the fixed German phrases for the reception are being generated and checked for noise."
+            "desc": "When the GPU server is running, JARVIS speaks freely in German on the phone and responds to follow-up questions. A trial, for now enabled for test calls only."
+          },
+          {
+            "title": "Name and callback number",
+            "status": "wip",
+            "desc": "Before hanging up, JARVIS asks for the name and, if a callback is wanted, the number, which it reads back to confirm. Running as a trial and so far only tested automatically."
           }
         ]
       },
@@ -1639,6 +1664,26 @@
             "title": "Well-meant check made answers worse",
             "status": "fixed",
             "desc": "An additional source check in fallback mode discarded more correct than wrong answers; it now only runs as a silent observer."
+          },
+          {
+            "title": "Sales call was put through",
+            "status": "fixed",
+            "desc": "A sales call asking to be connected got through; detection was extended and now takes priority."
+          },
+          {
+            "title": "Long wait in free phone conversation",
+            "status": "fixed",
+            "desc": "Conversation model and voice loaded one after the other; they now load at the same time — a few seconds instead of a good half minute."
+          },
+          {
+            "title": "Call was not ended",
+            "status": "fixed",
+            "desc": "After the goodbye the line stayed open; fixed."
+          },
+          {
+            "title": "False alarm with GPU server switched off",
+            "status": "fixed",
+            "desc": "A new service reported itself as faulty when the GPU server was off as planned; fixed."
           }
         ]
       },
@@ -1662,7 +1707,7 @@
             "status": "planned"
           },
           {
-            "title": "German voice for JARVIS",
+            "title": "German voice at home too",
             "status": "planned"
           },
           {
@@ -1675,6 +1720,10 @@
           },
           {
             "title": "Bring fallback mode closer to normal operation",
+            "status": "planned"
+          },
+          {
+            "title": "Free German phone conversation for all callers",
             "status": "planned"
           }
         ]

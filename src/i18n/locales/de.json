@@ -1284,6 +1284,11 @@
             "title": "Statusprüfungen verschärft",
             "status": "done",
             "desc": "Mehrere Prüfungen messen jetzt strenger; eine, die fälschlich immer grün war, wurde repariert."
+          },
+          {
+            "title": "Werbefilter fürs Heimnetz aktualisiert",
+            "status": "done",
+            "desc": "Der Dienst läuft auf neuem Stand; Namensauflösung und Sperrlisten wurden danach geprüft."
           }
         ]
       },
@@ -1443,7 +1448,7 @@
           {
             "title": "JARVIS geht ans Telefon",
             "status": "live",
-            "desc": "JARVIS nimmt Anrufe auf dem Festnetz entgegen, meldet sich als automatischer Assistent, nimmt ein Anliegen auf oder stellt an das Haustelefon durch. Über den Haushalt gibt er dabei keine Auskunft."
+            "desc": "JARVIS nimmt Anrufe auf dem Festnetz entgegen, meldet sich als automatischer Assistent und fragt nach Namen und Anliegen. Wichtiges und Dringendes stellt er an das Haustelefon durch, sonst nimmt er eine Nachricht auf. Über den Haushalt gibt er dabei keine Auskunft."
           },
           {
             "title": "Anrufnotiz ohne Aufzeichnung",
@@ -1457,8 +1462,28 @@
           },
           {
             "title": "Deutsch am Telefon",
+            "status": "live",
+            "desc": "Der Empfang meldet sich auf Deutsch in der JARVIS-Stimme, mit fest aufgenommenen und einzeln geprüften Sätzen. Spricht der Anrufer Englisch, wechselt JARVIS ins Englische — und wieder zurück."
+          },
+          {
+            "title": "Werbeanrufe bleiben draußen",
+            "status": "live",
+            "desc": "Werbung, Umfragen und Verkaufsanrufe werden nicht verbunden; JARVIS bittet stattdessen um eine Nachricht und vermerkt den Verdacht in der Anrufnotiz."
+          },
+          {
+            "title": "Kein Verbinden mit einer Mailbox",
+            "status": "live",
+            "desc": "Wird ein Anruf an ein Mobiltelefon weitergeleitet, verbindet JARVIS erst nach einer kurzen Bestätigung des Angerufenen. Bisher mit automatischen Tests geprüft, der echte Testanruf steht noch aus."
+          },
+          {
+            "title": "Freies deutsches Gespräch am Telefon",
             "status": "wip",
-            "desc": "Am Telefon spricht JARVIS noch Englisch; die festen deutschen Sätze für den Empfang werden gerade erzeugt und auf Störgeräusche geprüft."
+            "desc": "Läuft der GPU-Server, formuliert JARVIS am Telefon frei auf Deutsch und geht auf Rückfragen ein. Im Versuch und vorerst nur für Testanrufe freigeschaltet."
+          },
+          {
+            "title": "Name und Rückrufnummer",
+            "status": "wip",
+            "desc": "Vor dem Auflegen fragt JARVIS nach dem Namen und bei Rückrufwunsch nach der Nummer, die er zur Kontrolle zurückliest. Läuft im Versuch und ist bisher nur automatisch getestet."
           }
         ]
       },
@@ -1639,6 +1664,26 @@
             "title": "Gut gemeinte Prüfung verschlechterte Antworten",
             "status": "fixed",
             "desc": "Eine zusätzliche Belegprüfung im Notbetrieb verwarf mehr richtige als falsche Antworten; sie läuft nur noch als stille Beobachtung mit."
+          },
+          {
+            "title": "Werbeanruf wurde verbunden",
+            "status": "fixed",
+            "desc": "Ein Werbeanruf mit Durchstellwunsch kam durch; die Erkennung wurde erweitert und hat jetzt Vorrang."
+          },
+          {
+            "title": "Lange Wartezeit im freien Telefongespräch",
+            "status": "fixed",
+            "desc": "Gesprächsmodell und Stimme luden nacheinander; jetzt laden sie gleichzeitig — statt gut einer halben Minute dauert es nur noch wenige Sekunden."
+          },
+          {
+            "title": "Gespräch wurde nicht beendet",
+            "status": "fixed",
+            "desc": "Nach der Verabschiedung blieb die Leitung offen; behoben."
+          },
+          {
+            "title": "Fehlalarm bei ausgeschaltetem GPU-Server",
+            "status": "fixed",
+            "desc": "Ein neuer Dienst meldete sich als gestört, wenn der GPU-Server planmäßig aus war; behoben."
           }
         ]
       },
@@ -1662,7 +1707,7 @@
             "status": "planned"
           },
           {
-            "title": "Deutsche Stimme für JARVIS",
+            "title": "Deutsche Stimme auch zu Hause",
             "status": "planned"
           },
           {
@@ -1675,6 +1720,10 @@
           },
           {
             "title": "Notbetrieb weiter an den Hauptbetrieb heranführen",
+            "status": "planned"
+          },
+          {
+            "title": "Freies deutsches Telefongespräch für alle Anrufer",
             "status": "planned"
           }
         ]
