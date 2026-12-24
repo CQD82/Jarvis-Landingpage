@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "Neu seit dem Go-Live",
     "title": "Was seit dem 10. November dazugekommen ist",
-    "description": "Sechs Wochen Produktivbetrieb, über 160 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 20. Dezember.",
+    "description": "Sechs Wochen Produktivbetrieb, über 180 Neuerungen — alles lokal, ohne Cloud-KI. Hier der Stand vom 24. Dezember.",
     "counter": "{{live}} von {{total}} Neuerungen bereits im Betrieb — eigene Zählung, zusätzlich zu den Kernfunktionen oben",
     "comfyCaption": "Komplett lokal erzeugt: Testbild der Bildgenerierung — ein lokales Bildmodell auf der eigenen GPU, inzwischen in rund 16 Sekunden.",
     "note": "Weitere Oberflächen liegen hinter einer Anmeldung mit Zwei-Faktor und werden hier bewusst nicht gezeigt.",
@@ -858,6 +858,11 @@
             "title": "Antwort beginnt früher",
             "status": "live",
             "desc": "Auch wenn JARVIS erst nachschlägt, wird die Antwort schon beim Entstehen vorgelesen — der erste Text kommt im Mittel nach 1,5 statt 1,8 Sekunden."
+          },
+          {
+            "title": "Keine Begrüßung im leeren Raum",
+            "status": "wip",
+            "desc": "Die Personenerkennung meldete vereinzelt fälschlich eine Person; ein Raum gilt jetzt erst nach mehreren Treffern in Folge als betreten. Die Wirkung wird noch beobachtet."
           }
         ]
       },
@@ -1024,6 +1029,11 @@
             "title": "Lasttest aus dem Alltag",
             "status": "done",
             "desc": "Eine komplette Ausflugsplanung sprach 11 von 12 Werkzeugen an; ein dabei gefundener Fehler wurde behoben."
+          },
+          {
+            "title": "Schwere Aufgaben an ein gründlicheres Modell",
+            "status": "ready",
+            "desc": "Der Assistent im Messenger kann aufwendige Fragen an ein zweites, gründlicheres Modell abgeben. Eingerichtet, im Alltag noch nicht beobachtet."
           }
         ]
       },
@@ -1104,6 +1114,31 @@
             "title": "Chat-Oberfläche aktualisiert",
             "status": "live",
             "desc": "Neue Version mit Sicherheitskorrekturen; Datenbank vorher gesichert, alle Chats und Modelle danach unverändert."
+          },
+          {
+            "title": "Kurze Videos aus Text oder Bild",
+            "status": "live",
+            "desc": "JARVIS erzeugt kurze Videos aus einer Beschreibung oder einem Startbild — auf dem eigenen GPU-Server, nichts geht in eine Cloud. Ein Clip braucht einige Minuten Rechenzeit."
+          },
+          {
+            "title": "Video von Foto zu Foto",
+            "status": "live",
+            "desc": "Zwei bis fünf Fotos werden mit erzeugten Übergängen zu einem kurzen Video verbunden. Die Varianten mit vier und fünf Fotos sind bisher nur mit Testbildern geprüft."
+          },
+          {
+            "title": "Lange Videos aus einem Fotoordner",
+            "status": "wip",
+            "desc": "Fotos und ein Musikstück in einen Ordner legen, JARVIS baut daraus ein Video mit KI-Übergängen. Gebaut, aber bisher nur mit Testbildern geprüft — der erste Lauf mit echten Fotos steht aus."
+          },
+          {
+            "title": "Neuere Bildmodelle",
+            "status": "ready",
+            "desc": "Zusätzliche Einträge zum Erzeugen und Bearbeiten von Bildern mit einem neueren Modell; ältere, ungenutzte Bildmodelle wurden entfernt. Eingerichtet, im Alltag noch nicht erprobt."
+          },
+          {
+            "title": "Schnelleres Standardmodell im Chat",
+            "status": "live",
+            "desc": "Nach einem direkten Vergleich antwortet im Chat das schnellere Modell; das gründlichere bleibt für komplexe Aufgaben wählbar."
           }
         ]
       },
@@ -1289,6 +1324,36 @@
             "title": "Werbefilter fürs Heimnetz aktualisiert",
             "status": "done",
             "desc": "Der Dienst läuft auf neuem Stand; Namensauflösung und Sperrlisten wurden danach geprüft."
+          },
+          {
+            "title": "Sicherheitsupdates ohne Wartezeit",
+            "status": "live",
+            "desc": "Wichtige Sicherheitsaktualisierungen werden ohne die übliche Wartefrist eingespielt, sobald die automatische Prüfung grün ist. Die erste selbstständige Übernahme steht noch aus."
+          },
+          {
+            "title": "Große Versionssprünge nur auf Antrag",
+            "status": "live",
+            "desc": "Größere Sprünge bei zentralen Bausteinen werden nicht automatisch übernommen, sondern zur Entscheidung vorgelegt."
+          },
+          {
+            "title": "Aktualisierungsrunde ohne Ausfall",
+            "status": "done",
+            "desc": "Das Betriebssystem aller Cluster-Rechner und zahlreiche Dienste wurden aktualisiert — ohne Ausfall."
+          },
+          {
+            "title": "Sicherungskopie unabhängig vom GPU-Server",
+            "status": "done",
+            "desc": "Die zweite Kopie der Datensicherung läuft jetzt auch, wenn der GPU-Server ausgeschaltet ist."
+          },
+          {
+            "title": "Schlankere Überwachung",
+            "status": "done",
+            "desc": "Rund zwei Drittel der gesammelten Messdaten waren ungenutzt und werden schon beim Einsammeln verworfen."
+          },
+          {
+            "title": "Absturzaufzeichnung für den GPU-Server",
+            "status": "live",
+            "desc": "Nach mehreren plötzlichen Ausfällen unter Last werden die letzten Systemmeldungen laufend auf einem zweiten Rechner mitgeschrieben; die Ursache wird noch gesucht."
           }
         ]
       },
@@ -1484,6 +1549,11 @@
             "title": "Name und Rückrufnummer",
             "status": "wip",
             "desc": "Vor dem Auflegen fragt JARVIS nach dem Namen und bei Rückrufwunsch nach der Nummer, die er zur Kontrolle zurückliest. Läuft im Versuch und ist bisher nur automatisch getestet."
+          },
+          {
+            "title": "Übersicht für Anrufe",
+            "status": "live",
+            "desc": "Eine eigene Übersicht zeigt Anrufe, durchgestellte Gespräche und Werbeanrufe; dazu kommen ein Abschnitt im Wochenbericht und ein Alarm, falls der Telefondienst ausfällt."
           }
         ]
       },
@@ -1684,6 +1754,21 @@
             "title": "Fehlalarm bei ausgeschaltetem GPU-Server",
             "status": "fixed",
             "desc": "Ein neuer Dienst meldete sich als gestört, wenn der GPU-Server planmäßig aus war; behoben."
+          },
+          {
+            "title": "Begrüßung im Raum fiel aus",
+            "status": "fixed",
+            "desc": "Nach einem kurzen Aussetzer der Kamera blieben Begrüßung und Kamerafolge aus; die Kamera wird jetzt von selbst wiedergefunden."
+          },
+          {
+            "title": "Mehrere Fotos wurden abgewiesen",
+            "status": "fixed",
+            "desc": "Anfragen mit mehreren großen Fotos und lange Gespräche mit vielen Bildern brachen ab; beides behoben."
+          },
+          {
+            "title": "Bilderzeugung startete nach einem Update nicht",
+            "status": "fixed",
+            "desc": "Fehlende Bausteine werden beim Start jetzt selbst nachgezogen."
           }
         ]
       },
@@ -1724,6 +1809,10 @@
           },
           {
             "title": "Freies deutsches Telefongespräch für alle Anrufer",
+            "status": "planned"
+          },
+          {
+            "title": "Alarm, wenn die Kamera länger kein Bild liefert",
             "status": "planned"
           }
         ]
