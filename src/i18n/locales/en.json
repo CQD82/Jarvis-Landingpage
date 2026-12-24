@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "New since go-live",
     "title": "What has been added since 10 November",
-    "description": "Six weeks in production, more than 160 new additions — all local, no cloud AI. Here is the state as of 20 December.",
+    "description": "Six weeks in production, more than 180 new additions — all local, no cloud AI. Here is the state as of 24 December.",
     "counter": "{{live}} of {{total}} new features already running — a separate count, on top of the core functions above",
     "comfyCaption": "Generated entirely locally: a test image from the image generation — a local image model on our own GPU, now in about 16 seconds.",
     "note": "Further interfaces sit behind a two-factor sign-in and are deliberately not shown here.",
@@ -858,6 +858,11 @@
             "title": "Answers start sooner",
             "status": "live",
             "desc": "Even when JARVIS has to look something up first, the answer is read out while it is being written — the first text arrives after 1.5 instead of 1.8 seconds on average."
+          },
+          {
+            "title": "No greeting in an empty room",
+            "status": "wip",
+            "desc": "Person detection occasionally reported a person by mistake; a room now only counts as entered after several hits in a row. The effect is still being observed."
           }
         ]
       },
@@ -1024,6 +1029,11 @@
             "title": "Everyday load test",
             "status": "done",
             "desc": "Planning a complete day trip exercised 11 of 12 tools; a bug found along the way was fixed."
+          },
+          {
+            "title": "Hard tasks go to a more thorough model",
+            "status": "ready",
+            "desc": "The assistant in the messenger can hand demanding questions to a second, more thorough model. Set up, not yet observed in everyday use."
           }
         ]
       },
@@ -1104,6 +1114,31 @@
             "title": "Chat interface updated",
             "status": "live",
             "desc": "New version with security fixes; database backed up first, all chats and models unchanged afterwards."
+          },
+          {
+            "title": "Short videos from text or image",
+            "status": "live",
+            "desc": "JARVIS generates short videos from a description or a starting image — on its own GPU server, nothing goes to a cloud. A clip takes a few minutes of computing time."
+          },
+          {
+            "title": "Video from photo to photo",
+            "status": "live",
+            "desc": "Two to five photos are joined into a short video with generated transitions. The variants with four and five photos have so far only been checked with test images."
+          },
+          {
+            "title": "Long videos from a photo folder",
+            "status": "wip",
+            "desc": "Put photos and a piece of music into a folder and JARVIS builds a video with AI transitions. Built, but so far only checked with test images — the first run with real photos is still pending."
+          },
+          {
+            "title": "Newer image models",
+            "status": "ready",
+            "desc": "Additional entries for generating and editing images with a newer model; older, unused image models were removed. Set up, not yet proven in everyday use."
+          },
+          {
+            "title": "Faster default model in chat",
+            "status": "live",
+            "desc": "After a direct comparison the faster model answers in chat; the more thorough one remains selectable for complex tasks."
           }
         ]
       },
@@ -1289,6 +1324,36 @@
             "title": "Home-network ad filter updated",
             "status": "done",
             "desc": "The service runs on a new release; name resolution and blocklists were checked afterwards."
+          },
+          {
+            "title": "Security updates without waiting",
+            "status": "live",
+            "desc": "Important security updates are applied without the usual waiting period as soon as the automatic check is green. The first unattended rollout is still to come."
+          },
+          {
+            "title": "Major version jumps on request only",
+            "status": "live",
+            "desc": "Larger jumps in core components are no longer adopted automatically but submitted for a decision."
+          },
+          {
+            "title": "Update round without downtime",
+            "status": "done",
+            "desc": "The operating system of all cluster machines and numerous services were updated — without downtime."
+          },
+          {
+            "title": "Backup copy independent of the GPU server",
+            "status": "done",
+            "desc": "The second copy of the backup now also runs when the GPU server is switched off."
+          },
+          {
+            "title": "Leaner monitoring",
+            "status": "done",
+            "desc": "Around two thirds of the collected metrics were unused and are now discarded at collection time."
+          },
+          {
+            "title": "Crash recording for the GPU server",
+            "status": "live",
+            "desc": "After several sudden failures under load, the latest system messages are continuously written to a second machine; the cause is still being investigated."
           }
         ]
       },
@@ -1484,6 +1549,11 @@
             "title": "Name and callback number",
             "status": "wip",
             "desc": "Before hanging up, JARVIS asks for the name and, if a callback is wanted, the number, which it reads back to confirm. Running as a trial and so far only tested automatically."
+          },
+          {
+            "title": "Call overview",
+            "status": "live",
+            "desc": "A dedicated overview shows calls, connected calls and sales calls; plus a section in the weekly report and an alert if the phone service fails."
           }
         ]
       },
@@ -1684,6 +1754,21 @@
             "title": "False alarm with GPU server switched off",
             "status": "fixed",
             "desc": "A new service reported itself as faulty when the GPU server was off as planned; fixed."
+          },
+          {
+            "title": "Greeting in the room failed",
+            "status": "fixed",
+            "desc": "After a brief camera dropout, greeting and camera tracking stopped; the camera is now found again automatically."
+          },
+          {
+            "title": "Multiple photos were rejected",
+            "status": "fixed",
+            "desc": "Requests with several large photos and long conversations with many images broke off; both fixed."
+          },
+          {
+            "title": "Image generation did not start after an update",
+            "status": "fixed",
+            "desc": "Missing components are now pulled in automatically at start-up."
           }
         ]
       },
@@ -1724,6 +1809,10 @@
           },
           {
             "title": "Free German phone conversation for all callers",
+            "status": "planned"
+          },
+          {
+            "title": "Alert when the camera delivers no image for a while",
             "status": "planned"
           }
         ]

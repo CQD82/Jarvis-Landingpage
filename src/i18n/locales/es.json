@@ -653,7 +653,7 @@
   "updates": {
     "eyebrow": "Novedades desde la puesta en marcha",
     "title": "Lo que se ha añadido desde el 10 de noviembre",
-    "description": "Seis semanas en producción, más de 160 novedades: todo local, sin IA en la nube. Este es el estado a 20 de diciembre.",
+    "description": "Seis semanas en producción, más de 180 novedades: todo local, sin IA en la nube. Este es el estado a 24 de diciembre.",
     "counter": "{{live}} de {{total}} novedades ya en marcha: un recuento aparte, además de las funciones básicas de arriba",
     "comfyCaption": "Generada completamente en local: imagen de prueba de la generación de imágenes — un modelo de imágenes local en nuestra propia GPU, ahora en unos 16 segundos.",
     "note": "Otras interfaces están protegidas con inicio de sesión de doble factor y no se muestran aquí a propósito.",
@@ -858,6 +858,11 @@
             "title": "La respuesta empieza antes",
             "status": "live",
             "desc": "Aunque JARVIS tenga que consultar primero, la respuesta se lee mientras se escribe; el primer texto llega de media a los 1,5 en lugar de 1,8 segundos."
+          },
+          {
+            "title": "Sin saludo en una sala vacía",
+            "status": "wip",
+            "desc": "La detección de personas avisaba a veces por error; ahora una sala solo cuenta como ocupada tras varias detecciones seguidas. El efecto sigue en observación."
           }
         ]
       },
@@ -1024,6 +1029,11 @@
             "title": "Prueba de carga cotidiana",
             "status": "done",
             "desc": "Planificar una excursión completa activó 11 de 12 herramientas; un error detectado por el camino quedó resuelto."
+          },
+          {
+            "title": "Las tareas difíciles pasan a un modelo más exhaustivo",
+            "status": "ready",
+            "desc": "El asistente del servicio de mensajería puede delegar las preguntas exigentes en un segundo modelo, más exhaustivo. Configurado, aún no observado en el día a día."
           }
         ]
       },
@@ -1104,6 +1114,31 @@
             "title": "Interfaz de chat actualizada",
             "status": "live",
             "desc": "Nueva versión con correcciones de seguridad; base de datos copiada antes, chats y modelos intactos después."
+          },
+          {
+            "title": "Vídeos cortos a partir de texto o imagen",
+            "status": "live",
+            "desc": "JARVIS genera vídeos cortos a partir de una descripción o de una imagen inicial, en su propio servidor GPU; nada sale a la nube. Un clip necesita unos minutos de cálculo."
+          },
+          {
+            "title": "Vídeo de foto a foto",
+            "status": "live",
+            "desc": "De dos a cinco fotos se unen con transiciones generadas para formar un vídeo corto. Las variantes con cuatro y cinco fotos solo se han comprobado con imágenes de prueba."
+          },
+          {
+            "title": "Vídeos largos a partir de una carpeta de fotos",
+            "status": "wip",
+            "desc": "Se dejan fotos y una pieza de música en una carpeta y JARVIS monta un vídeo con transiciones por IA. Construido, pero comprobado solo con imágenes de prueba; la primera ejecución con fotos reales está pendiente."
+          },
+          {
+            "title": "Modelos de imagen más recientes",
+            "status": "ready",
+            "desc": "Entradas adicionales para crear y editar imágenes con un modelo más reciente; se retiraron los modelos antiguos sin uso. Configurado, aún sin probar en el día a día."
+          },
+          {
+            "title": "Modelo por defecto más rápido en el chat",
+            "status": "live",
+            "desc": "Tras una comparación directa, en el chat responde el modelo más rápido; el más exhaustivo sigue disponible para tareas complejas."
           }
         ]
       },
@@ -1289,6 +1324,36 @@
             "title": "Filtro de publicidad de la red doméstica actualizado",
             "status": "done",
             "desc": "El servicio funciona con una versión nueva; después se comprobaron la resolución de nombres y las listas de bloqueo."
+          },
+          {
+            "title": "Actualizaciones de seguridad sin espera",
+            "status": "live",
+            "desc": "Las actualizaciones de seguridad importantes se aplican sin el plazo de espera habitual en cuanto la comprobación automática está en verde. La primera aplicación autónoma aún está por llegar."
+          },
+          {
+            "title": "Grandes saltos de versión solo bajo petición",
+            "status": "live",
+            "desc": "Los saltos grandes en componentes centrales ya no se adoptan automáticamente, sino que se presentan para decidir."
+          },
+          {
+            "title": "Ronda de actualizaciones sin interrupciones",
+            "status": "done",
+            "desc": "Se actualizaron el sistema operativo de todos los equipos del clúster y numerosos servicios, sin interrupciones."
+          },
+          {
+            "title": "Copia de seguridad independiente del servidor GPU",
+            "status": "done",
+            "desc": "La segunda copia de la copia de seguridad funciona ahora también con el servidor GPU apagado."
+          },
+          {
+            "title": "Monitorización más ligera",
+            "status": "done",
+            "desc": "Alrededor de dos tercios de las métricas recogidas no se usaban y ahora se descartan al recogerlas."
+          },
+          {
+            "title": "Registro de caídas del servidor GPU",
+            "status": "live",
+            "desc": "Tras varios fallos repentinos bajo carga, los últimos mensajes del sistema se escriben de forma continua en un segundo equipo; la causa aún se está buscando."
           }
         ]
       },
@@ -1484,6 +1549,11 @@
             "title": "Nombre y número de contacto",
             "status": "wip",
             "desc": "Antes de colgar, JARVIS pregunta el nombre y, si se desea que devuelvan la llamada, el número, que repite para confirmarlo. Funciona en pruebas y por ahora solo se ha comprobado automáticamente."
+          },
+          {
+            "title": "Resumen de llamadas",
+            "status": "live",
+            "desc": "Un panel propio muestra llamadas, llamadas transferidas y llamadas comerciales; además hay un apartado en el informe semanal y una alerta si falla el servicio telefónico."
           }
         ]
       },
@@ -1684,6 +1754,21 @@
             "title": "Falsa alarma con el servidor GPU apagado",
             "status": "fixed",
             "desc": "Un servicio nuevo se declaraba averiado cuando el servidor GPU estaba apagado según lo previsto; corregido."
+          },
+          {
+            "title": "El saludo en la sala dejó de funcionar",
+            "status": "fixed",
+            "desc": "Tras un breve corte de la cámara se detuvieron el saludo y el seguimiento; ahora la cámara se recupera sola."
+          },
+          {
+            "title": "Se rechazaban varias fotos",
+            "status": "fixed",
+            "desc": "Las peticiones con varias fotos grandes y las conversaciones largas con muchas imágenes se interrumpían; ambas cosas están corregidas."
+          },
+          {
+            "title": "La generación de imágenes no arrancaba tras una actualización",
+            "status": "fixed",
+            "desc": "Los componentes que faltan se recuperan ahora automáticamente al arrancar."
           }
         ]
       },
@@ -1724,6 +1809,10 @@
           },
           {
             "title": "Conversación telefónica libre en alemán para todas las llamadas",
+            "status": "planned"
+          },
+          {
+            "title": "Alerta cuando la cámara no entrega imagen durante un tiempo",
             "status": "planned"
           }
         ]
